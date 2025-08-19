@@ -142,10 +142,20 @@
     right: 0;
     height: 5px;
     background: var(--accent);
-    bottom: 50px;
+    bottom: 0;
     transform: scaleX(0);
     transform-origin: center;
     z-index: 40;
+  }
+
+  /* Hide scrollbar */
+  html {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+  }
+
+  html::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
   }
 
   /* Animation classes for GSAP */
