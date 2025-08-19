@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { scroll, animate } from "motion";
 import { Database, BarChart3, Presentation, Globe } from "lucide-react";
 
@@ -6,9 +6,33 @@ export default function HeroServices() {
   const sectionRef = useRef<HTMLElement>(null);
   const leftColRef = useRef<HTMLDivElement>(null);
   const rightColRef = useRef<HTMLDivElement>(null);
+  const [activeService, setActiveService] = useState(0);
 
   useEffect(() => {
     if (!sectionRef.current || !leftColRef.current || !rightColRef.current) return;
+
+    // Scroll-jacking with service highlighting
+    const handleScroll = () => {
+      const section = sectionRef.current;
+      if (!section) return;
+
+      const rect = section.getBoundingClientRect();
+      const windowHeight = window.innerHeight;
+      const sectionHeight = rect.height;
+      
+      // Check if section is in viewport
+      if (rect.top <= 0 && rect.bottom >= windowHeight) {
+        // Calculate progress through the section (0 to 1)
+        const progress = Math.abs(rect.top) / (sectionHeight - windowHeight);
+        const clampedProgress = Math.max(0, Math.min(1, progress));
+        
+        // Determine which service should be active (0-3)
+        const serviceIndex = Math.floor(clampedProgress * 4);
+        const activeIndex = Math.min(3, Math.max(0, serviceIndex));
+        
+        setActiveService(activeIndex);
+      }
+    };
 
     // Parallax effect on left column (hero content)
     const leftAnimation = animate(
@@ -35,9 +59,14 @@ export default function HeroServices() {
       offset: ["start end", "end start"]
     });
 
+    // Add scroll event listener for service highlighting
+    window.addEventListener('scroll', handleScroll);
+    handleScroll(); // Initial call
+
     return () => {
       cancelLeft();
       cancelRight();
+      window.removeEventListener('scroll', handleScroll);
     };
   }, []);
 
@@ -95,24 +124,44 @@ export default function HeroServices() {
 
           {/* Right Column - Services */}
           <div ref={rightColRef} className="space-y-8">
-            {services.map((service, index) => (
-              <div 
-                key={service.title} 
-                className="flex items-start gap-4 group"
-                data-index={index}
-              >
-                <div className="flex-shrink-0">
-                  <div className="w-12 h-12 bg-accent/10 border-2 border-accent/20 rounded-full flex items-center justify-center hover:bg-accent hover:border-accent transition-all duration-200 group-hover:bg-accent group-hover:border-accent">
-                    <service.icon className="w-6 h-6 text-accent group-hover:text-white transition-colors duration-200" strokeWidth={1.5} />
+            {services.map((service, index) => {
+              const isActive = activeService === index;
+              return (
+                <div 
+                  key={service.title} 
+                  className={`flex items-start gap-4 group transition-all duration-500 ${
+                    isActive ? 'scale-105' : 'scale-100 opacity-60'
+                  }`}
+                  data-index={index}
+                >
+                  <div className="flex-shrink-0">
+                    <div className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-500 ${
+                      isActive 
+                        ? 'bg-accent border-2 border-accent' 
+                        : 'bg-accent/10 border-2 border-accent/20 hover:bg-accent hover:border-accent'
+                    }`}>
+                      <service.icon 
+                        className={`w-6 h-6 transition-colors duration-500 ${
+                          isActive 
+                            ? 'text-white' 
+                            : 'text-accent group-hover:text-white'
+                        }`} 
+                        strokeWidth={1.5} 
+                      />
+                    </div>
+                  </div>
+                  
+                  <div className="flex-1 min-w-0">
+                    <h3 className={`font-bold mb-2 tracking-tight transition-all duration-500 ${
+                      isActive ? 'text-2xl' : 'text-xl'
+                    }`}>
+                      {service.title}
+                    </h3>
+                    <p className="text-muted-foreground leading-relaxed">{service.description}</p>
                   </div>
                 </div>
-                
-                <div className="flex-1 min-w-0">
-                  <h3 className="text-xl font-bold mb-2 tracking-tight">{service.title}</h3>
-                  <p className="text-muted-foreground leading-relaxed">{service.description}</p>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
