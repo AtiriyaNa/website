@@ -39,24 +39,6 @@ export default function Navigation() {
     e.preventDefault();
     const target = document.getElementById(targetId);
     
-    // If Contact is clicked, show arrow pointing to button
-    if (targetId === 'hero') {
-      setTimeout(() => {
-        const arrow = document.getElementById('contact-arrow');
-        if (arrow) {
-          arrow.classList.remove('hidden');
-          arrow.classList.add('animate-bounce');
-          // Hide arrow after 3 seconds
-          setTimeout(() => {
-            if (arrow) {
-              arrow.classList.add('hidden');
-              arrow.classList.remove('animate-bounce');
-            }
-          }, 3000);
-        }
-      }, 1000);
-    }
-    
     if (target) {
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       
@@ -68,6 +50,32 @@ export default function Navigation() {
         });
       } else {
         target.scrollIntoView({ behavior: 'auto', block: 'start' });
+      }
+      
+      // If Contact is clicked, show arrow pointing to button
+      if (targetId === 'hero') {
+        setTimeout(() => {
+          try {
+            const arrow = document.getElementById('contact-arrow');
+            if (arrow) {
+              arrow.classList.remove('hidden');
+              arrow.classList.add('animate-bounce');
+              // Hide arrow after 3 seconds
+              setTimeout(() => {
+                try {
+                  if (arrow) {
+                    arrow.classList.add('hidden');
+                    arrow.classList.remove('animate-bounce');
+                  }
+                } catch (err) {
+                  console.log('Error hiding arrow:', err);
+                }
+              }, 3000);
+            }
+          } catch (err) {
+            console.log('Error showing arrow:', err);
+          }
+        }, 1200);
       }
     }
     
