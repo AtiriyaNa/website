@@ -136,7 +136,7 @@ export default function HeroServices() {
                         className={`w-7 h-7 transition-all duration-700 ease-out ${
                           isActive 
                             ? 'text-white' 
-                            : 'text-accent group-hover:text-white'
+                            : 'text-[#76dd85] group-hover:text-white'
                         }`} 
                         strokeWidth={1.5} 
                       />
