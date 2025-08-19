@@ -38,36 +38,38 @@ export default function Services() {
   ];
 
   return (
-    <section id="services" className="relative">
-      <div className="max-w-[800px] mx-auto px-6">
-        <div className="h-screen flex items-center justify-center">
-          <h2 className="text-4xl md:text-6xl font-bold text-center fade-up">Services</h2>
-        </div>
-        
-        {services.map((service, index) => (
-          <div 
-            key={service.title} 
-            className="min-h-screen flex items-center justify-center py-20"
-            data-service={index}
-          >
-            <div className="text-center max-w-2xl service-card" data-index={index}>
-              <div className="mb-8">
-                <service.icon className="w-16 h-16 mx-auto mb-6 text-accent" strokeWidth={1} />
-              </div>
-              
-              <h3 className="text-5xl md:text-7xl font-bold mb-8 tracking-tight">{service.title}</h3>
-              <p className="text-xl md:text-2xl text-muted-foreground mb-12 leading-relaxed">{service.description}</p>
-              
-              <div className="space-y-4 text-lg">
-                {service.outcomes.map((outcome, idx) => (
-                  <div key={idx} className="opacity-70 service-outcome" data-outcome={idx}>
-                    {outcome}
+    <section id="services" className="h-screen relative overflow-hidden">
+      <div className="absolute inset-0 flex items-center justify-center">
+        <div className="w-full max-w-6xl px-6">
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 fade-up">Services</h2>
+          
+          <div className="relative h-96">
+            <div className="carousel-container flex items-center justify-center h-full">
+              {services.map((service, index) => (
+                <div 
+                  key={service.title} 
+                  className="service-card absolute w-80 text-center transition-all duration-700 ease-out"
+                  data-index={index}
+                >
+                  <div className="mb-6">
+                    <service.icon className="w-12 h-12 mx-auto text-accent" strokeWidth={1.5} />
                   </div>
-                ))}
-              </div>
+                  
+                  <h3 className="text-3xl font-bold mb-4 tracking-tight">{service.title}</h3>
+                  <p className="text-lg text-muted-foreground mb-6 leading-relaxed">{service.description}</p>
+                  
+                  <div className="space-y-2 text-sm opacity-80">
+                    {service.outcomes.map((outcome, idx) => (
+                      <div key={idx} className="service-outcome">
+                        {outcome}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
-        ))}
+        </div>
       </div>
     </section>
   );

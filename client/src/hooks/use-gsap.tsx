@@ -56,61 +56,56 @@ export function useGSAP() {
         });
       }
 
-      // Services scroll animations
+      // Services carousel scroll animation
+      const servicesSection = document.getElementById('services');
       const serviceCards = document.querySelectorAll('.service-card');
-      serviceCards.forEach((card, index) => {
-        const serviceTitle = card.querySelector('h3');
-        const serviceDescription = card.querySelector('p');
-        const serviceIcon = card.querySelector('svg');
-        const serviceOutcomes = card.querySelectorAll('.service-outcome');
-
-        // Set initial states
-        window.gsap.set([serviceTitle, serviceDescription, serviceIcon], { 
-          opacity: 0, 
-          y: 50 
-        });
-        window.gsap.set(serviceOutcomes, { 
-          opacity: 0, 
-          y: 30 
+      
+      if (servicesSection && serviceCards.length > 0) {
+        // Set initial positions and states
+        serviceCards.forEach((card, index) => {
+          const offset = (index - 1) * 350; // Center the middle card
+          window.gsap.set(card, {
+            x: offset,
+            scale: index === 1 ? 1 : 0.8,
+            opacity: index === 1 ? 1 : 0.6,
+            zIndex: index === 1 ? 10 : 1
+          });
         });
 
-        // Create timeline for each service
-        const tl = window.gsap.timeline({
+        // Create carousel scroll trigger
+        window.gsap.to(serviceCards, {
+          x: (index) => {
+            // Calculate positions for each scroll stage
+            return `+=${-350 * 2}`; // Move all cards left by 2 positions
+          },
+          scale: 1,
+          opacity: 1,
+          ease: "none",
           scrollTrigger: {
-            trigger: card,
-            start: "top 80%",
-            end: "bottom 20%",
-            toggleActions: "play none none reverse"
+            trigger: servicesSection,
+            start: "top center",
+            end: "bottom center",
+            scrub: 1,
+            onUpdate: (self) => {
+              const progress = self.progress;
+              
+              serviceCards.forEach((card, index) => {
+                // Calculate which card should be highlighted based on scroll progress
+                const activeIndex = Math.round(progress * 2); // 0, 1, or 2
+                const isActive = index === activeIndex;
+                
+                window.gsap.to(card, {
+                  scale: isActive ? 1 : 0.8,
+                  opacity: isActive ? 1 : 0.6,
+                  zIndex: isActive ? 10 : 1,
+                  duration: 0.3,
+                  ease: "power2.out"
+                });
+              });
+            }
           }
         });
-
-        // Animate in sequence
-        tl.to(serviceIcon, {
-          opacity: 1,
-          y: 0,
-          duration: 0.6,
-          ease: "power2.out"
-        })
-        .to(serviceTitle, {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          ease: "power2.out"
-        }, "-=0.3")
-        .to(serviceDescription, {
-          opacity: 1,
-          y: 0,
-          duration: 0.6,
-          ease: "power2.out"
-        }, "-=0.4")
-        .to(serviceOutcomes, {
-          opacity: 1,
-          y: 0,
-          duration: 0.5,
-          stagger: 0.1,
-          ease: "power2.out"
-        }, "-=0.2");
-      });
+      }
     };
 
     setupAnimations();
