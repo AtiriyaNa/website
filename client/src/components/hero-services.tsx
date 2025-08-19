@@ -32,8 +32,11 @@ export default function HeroServices() {
             activeServiceRef.current += 1;
             setActiveService(activeServiceRef.current);
           } else {
-            // Exit and continue scroll
-            window.scrollBy(0, 500);
+            // Snap to portfolio section
+            const portfolioSection = document.getElementById('portfolio');
+            if (portfolioSection) {
+              portfolioSection.scrollIntoView({ behavior: 'smooth' });
+            }
           }
         } else {
           // Scrolling up
