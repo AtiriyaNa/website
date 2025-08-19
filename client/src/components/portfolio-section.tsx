@@ -35,168 +35,167 @@ interface PortfolioItem {
 
 const portfolioItems: PortfolioItem[] = [
   {
-    id: "acme-dashboard-report",
-    title: "ACME Dashboard Analytics Report",
+    id: "saudi-arabia-sports-report",
+    title: "Saudi Arabia Sports Business & Tech Report",
     type: 'pdf',
     thumbnail: {
-      type: 'preview',
-      src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=140",
-      alt: "Dashboard analytics report preview"
+      type: 'custom',
+      src: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=140",
+      alt: "Saudi Arabia sports landscape"
     },
     content: {
-      src: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf",
-      description: "Executive dashboard analytics that reduced reporting time by 75%"
+      src: "/attached_assets/report-1_1755599430631.pdf",
+      description: "Comprehensive analysis of Saudi Arabia's $8.4B sports market and Vision 2030 transformation"
     },
     position: { x: 20, y: 30 },
     pages: [
       {
-        src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=1200",
-        alt: "Dashboard overview cover page",
+        src: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=1200",
+        alt: "Saudi Arabia sports ecosystem overview",
+        width: 1600,
+        height: 1200
+      },
+      {
+        src: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=1200",
+        alt: "Vision 2030 and sports market growth",
+        width: 1600,
+        height: 1200
+      },
+      {
+        src: "https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=1200",
+        alt: "Investment overview and key metrics",
+        width: 1600,
+        height: 1200
+      }
+    ],
+    tags: ["Sports Business", "Saudi Arabia", "Market Analysis"]
+  },
+  {
+    id: "global-sportstech-report",
+    title: "Global SportsTech Ecosystem Report 2025",
+    type: 'pdf',
+    thumbnail: {
+      type: 'custom',
+      src: "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=140",
+      alt: "Global sports technology ecosystem"
+    },
+    content: {
+      src: "/attached_assets/report-2_1755599430639.pdf",
+      description: "8th edition covering $58B global SportsTech investment trends and emerging opportunities"
+    },
+    position: { x: 280, y: 60 },
+    pages: [
+      {
+        src: "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=1200",
+        alt: "Global SportsTech ecosystem overview",
         width: 1600,
         height: 1200
       },
       {
         src: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=1200",
-        alt: "Analytics metrics and KPIs",
-        width: 1600,
-        height: 1200
-      },
-      {
-        src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=1200",
-        alt: "Performance recommendations",
-        width: 1600,
-        height: 1200
-      }
-    ],
-    tags: ["Analytics", "Dashboard", "Reporting"]
-  },
-  {
-    id: "board-pitch-deck",
-    title: "Series A Pitch Deck",
-    type: 'pdf',
-    thumbnail: {
-      type: 'custom',
-      src: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=140",
-      alt: "Pitch deck thumbnail"
-    },
-    content: {
-      src: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf",
-      description: "Series A pitch deck that secured $2.5M funding"
-    },
-    position: { x: 250, y: 80 },
-    pages: [
-      {
-        src: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=1200",
-        alt: "Pitch deck cover slide",
-        width: 1600,
-        height: 1200
-      },
-      {
-        src: "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=1200",
-        alt: "Market opportunity and traction",
+        alt: "Investment trends and funding analysis",
         width: 1600,
         height: 1200
       },
       {
         src: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=1200",
-        alt: "Financial projections",
-        width: 1600,
-        height: 1200
-      }
-    ],
-    tags: ["Pitch Deck", "Fundraising", "Strategy"]
-  },
-  {
-    id: "startup-microsite",
-    title: "Startup Launch Site",
-    type: 'web',
-    thumbnail: {
-      type: 'preview',
-      src: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=140",
-      alt: "Startup microsite preview"
-    },
-    content: {
-      src: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-      url: "https://example.com",
-      description: "High-converting landing page that generated 500+ leads"
-    },
-    position: { x: 150, y: 200 }
-  },
-  {
-    id: "financial-analysis",
-    title: "Financial Analysis Dashboard",
-    type: 'image',
-    thumbnail: {
-      type: 'preview',
-      src: "https://images.unsplash.com/photo-1607863680198-23d4b2565df0?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=140",
-      alt: "Financial analysis preview"
-    },
-    content: {
-      src: "https://images.unsplash.com/photo-1607863680198-23d4b2565df0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-      description: "Automated financial reporting that saved 20+ hours monthly"
-    },
-    position: { x: 350, y: 150 }
-  },
-  {
-    id: "marketing-report",
-    title: "Marketing Performance Report",
-    type: 'pdf',
-    thumbnail: {
-      type: 'custom',
-      src: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=140",
-      alt: "Marketing report cover"
-    },
-    content: {
-      src: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf",
-      description: "Comprehensive marketing analysis with conversion insights"
-    },
-    position: { x: 50, y: 300 },
-    pages: [
-      {
-        src: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=1200",
-        alt: "Marketing report executive summary",
+        alt: "Emerging leagues and tech-enabled venues",
         width: 1600,
         height: 1200
       },
       {
-        src: "https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=1200",
-        alt: "Campaign performance metrics",
+        src: "https://images.unsplash.com/photo-1586953208448-b95a79798f07?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=1200",
+        alt: "APAC market growth and opportunities",
         width: 1600,
         height: 1200
       }
     ],
-    tags: ["Marketing", "Analytics", "Performance"]
+    tags: ["SportsTech", "Global Market", "Investment Trends"]
   },
   {
-    id: "saas-demo-site",
-    title: "SaaS Product Demo",
+    id: "india-sports-report",
+    title: "India Sports Business & Tech Report 2025",
+    type: 'pdf',
+    thumbnail: {
+      type: 'custom',
+      src: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=140&sat=-100&hue=30",
+      alt: "India sports market analysis"
+    },
+    content: {
+      src: "/attached_assets/report-3_1755599430639.pdf",
+      description: "Deep dive into India's emergence as the world's 2nd largest SportsTech market by investment"
+    },
+    position: { x: 80, y: 280 },
+    pages: [
+      {
+        src: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=1200&sat=-100&hue=30",
+        alt: "India sports business ecosystem",
+        width: 1600,
+        height: 1200
+      },
+      {
+        src: "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=1200&sat=-100&hue=30",
+        alt: "SportsTech investment breakdown",
+        width: 1600,
+        height: 1200
+      },
+      {
+        src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=1200&sat=-100&hue=30",
+        alt: "Market opportunities and key takeaways",
+        width: 1600,
+        height: 1200
+      }
+    ],
+    tags: ["India Market", "SportsTech", "Investment Analysis"]
+  },
+  {
+    id: "fintech-dashboard",
+    title: "FinTech Analytics Dashboard",
+    type: 'image',
+    thumbnail: {
+      type: 'preview',
+      src: "https://images.unsplash.com/photo-1607863680198-23d4b2565df0?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=140",
+      alt: "Financial analytics dashboard"
+    },
+    content: {
+      src: "https://images.unsplash.com/photo-1607863680198-23d4b2565df0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+      description: "Real-time financial analytics platform with automated reporting and insights"
+    },
+    position: { x: 320, y: 190 },
+    tags: ["Dashboard", "Analytics", "FinTech"]
+  },
+  {
+    id: "ecommerce-platform",
+    title: "E-commerce Platform",
     type: 'web',
     thumbnail: {
       type: 'preview',
-      src: "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=140",
-      alt: "SaaS demo interface"
+      src: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=140",
+      alt: "E-commerce platform interface"
     },
     content: {
-      src: "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+      src: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
       url: "https://example.com/demo",
-      description: "Interactive demo that increased trial signups by 67%"
+      description: "Custom e-commerce solution with advanced analytics and conversion optimization"
     },
-    position: { x: 300, y: 250 }
+    position: { x: 150, y: 340 },
+    tags: ["E-commerce", "Web App", "Conversion"]
   },
   {
-    id: "data-visualization",
+    id: "data-viz-suite",
     title: "Data Visualization Suite",
     type: 'image',
     thumbnail: {
       type: 'custom',
-      src: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=140",
-      alt: "Data visualization thumbnail"
+      src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=140",
+      alt: "Data visualization interface"
     },
     content: {
-      src: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-      description: "E-commerce analytics platform with 23% conversion improvement"
+      src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+      description: "Interactive data visualization tools for business intelligence and reporting"
     },
-    position: { x: 180, y: 350 }
+    position: { x: 200, y: 150 },
+    tags: ["Data Viz", "Business Intelligence", "Analytics"]
   }
 ];
 
