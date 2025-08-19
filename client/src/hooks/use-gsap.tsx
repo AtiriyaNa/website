@@ -105,6 +105,58 @@ export function useGSAP() {
           }
         });
       }
+
+      // Process scroll-jacking carousel
+      const processSection = document.getElementById('process');
+      const processCards = document.querySelectorAll('.process-card');
+      
+      if (processSection && processCards.length > 0) {
+        // Set initial states - first card highlighted
+        processCards.forEach((card, index) => {
+          window.gsap.set(card, {
+            scale: 1.0, // No scaling at all
+            opacity: index === 0 ? 1 : 0.3,
+            transformOrigin: "center center"
+          });
+        });
+
+        // Create scroll-jacking animation with pin
+        window.gsap.timeline({
+          scrollTrigger: {
+            trigger: processSection,
+            start: "top top",
+            end: "+=400%", // 4x the viewport height for 4 stages
+            pin: true, // Freeze the section
+            scrub: 1,
+            onUpdate: (self) => {
+              const progress = self.progress;
+              
+              // Determine which card should be highlighted based on progress
+              // 0-0.25: card 0, 0.25-0.5: card 1, 0.5-0.75: card 2, 0.75-1: card 3
+              let activeIndex = 0;
+              if (progress > 0.75) {
+                activeIndex = 3;
+              } else if (progress > 0.5) {
+                activeIndex = 2;
+              } else if (progress > 0.25) {
+                activeIndex = 1;
+              }
+              
+              // Update each card's appearance
+              processCards.forEach((card, index) => {
+                const isActive = index === activeIndex;
+                
+                window.gsap.to(card, {
+                  scale: 1.0, // No scaling at all
+                  opacity: isActive ? 1 : 0.3,
+                  duration: 0.5,
+                  ease: "power2.out"
+                });
+              });
+            }
+          }
+        });
+      }
     };
 
     setupAnimations();

@@ -25,20 +25,29 @@ export default function Process() {
   ];
 
   return (
-    <section id="process" className="py-20 px-6 border-t border-border">
-      <div className="max-w-[1040px] mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold mb-16 fade-up">Process</h2>
-        
-        <div className="grid md:grid-cols-4 gap-8">
-          {steps.map((step) => (
-            <div key={step.title} className="text-center fade-up">
-              <div className="w-16 h-16 bg-accent rounded-full mx-auto mb-6 flex items-center justify-center">
-                <step.icon className="w-8 h-8" />
+    <section id="process" className="h-screen relative overflow-hidden border-t border-border">
+      <div className="flex items-center justify-center h-full">
+        <div className="w-full max-w-7xl px-6">
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-20 fade-up">Process</h2>
+          
+          <div className="flex items-center justify-center gap-12">
+            {steps.map((step, index) => (
+              <div 
+                key={step.title} 
+                className="process-card w-72 text-center flex-shrink-0"
+                data-index={index}
+              >
+                <div className="mb-8">
+                  <div className="w-20 h-20 bg-accent rounded-full mx-auto mb-6 flex items-center justify-center">
+                    <step.icon className="w-10 h-10" strokeWidth={1.5} />
+                  </div>
+                </div>
+                
+                <h3 className="text-3xl font-bold mb-6 tracking-tight">{step.title}</h3>
+                <p className="text-lg text-muted-foreground leading-relaxed">{step.description}</p>
               </div>
-              <h3 className="text-xl font-bold mb-4">{step.title}</h3>
-              <p className="text-muted-foreground">{step.description}</p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>
