@@ -95,7 +95,7 @@ const MiniGridPopover = ({
                 onViewAllClick();
                 onClose();
               }}
-              className="aspect-square w-16 rounded-md bg-emerald-600 hover:bg-emerald-500 flex items-center justify-center text-white text-xs font-semibold transition-all hover:scale-[1.03] focus-visible:ring-2 focus-visible:ring-emerald-400"
+              className="aspect-square w-16 rounded-md bg-neutral-100 hover:bg-neutral-200 border border-neutral-300 hover:border-neutral-400 flex items-center justify-center text-neutral-700 hover:text-neutral-900 text-xs font-medium transition-all hover:scale-[1.03] focus-visible:ring-2 focus-visible:ring-neutral-400"
             >
               View
             </button>
