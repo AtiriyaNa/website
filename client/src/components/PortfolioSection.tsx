@@ -110,7 +110,7 @@ export default function PortfolioSection() {
         </div>
         
         {/* Footer text */}
-        <div className="mt-16 sm:mt-20 text-center">
+        <div className="mt-16 sm:mt-20 text-center pb-2">
           <p className="text-xs pt-[0px] pb-[0px] mt-[0px] mb-[0px] ml-[-19px] mr-[-19px] text-[#ffffff] font-semibold">
             Developed by Atiriya Narayan. Updated Aug 2025
           </p>
