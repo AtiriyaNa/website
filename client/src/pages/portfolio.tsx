@@ -26,6 +26,21 @@ export default function Portfolio() {
       {/* Footer */}
       <footer className="py-8 px-6 border-t border-border">
         <div className="max-w-[1040px] mx-auto text-center text-muted-foreground text-sm">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
+            <a 
+              href="#contact" 
+              className="btn-primary inline-flex items-center justify-center px-6 py-3 text-sm focus-ring"
+            >
+              Book a 20-min intro
+            </a>
+            <span className="text-muted-foreground hidden sm:block">|</span>
+            <a 
+              href="mailto:atiriyana@gmail.com" 
+              className="btn-primary inline-flex items-center justify-center px-6 py-3 text-sm focus-ring"
+            >
+              atiriyana@gmail.com
+            </a>
+          </div>
           <div className="flex items-center justify-center space-x-4 mb-4">
             <a 
               href="https://www.linkedin.com/in/atiriyanarayan/" 
