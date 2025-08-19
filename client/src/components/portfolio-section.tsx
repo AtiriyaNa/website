@@ -150,9 +150,11 @@ export default function PortfolioSection() {
   }, []);
 
   const handleDragStart = (e: React.DragEvent, item: PortfolioItem) => {
+    if (isMobile) return;
     setDraggedItem(item);
     setIsDragging(true);
     e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', item.id);
   };
 
   const handleDragEnd = () => {
@@ -169,9 +171,15 @@ export default function PortfolioSection() {
     e.preventDefault();
     if (draggedItem) {
       setSelectedItem(draggedItem);
+      // Add smooth transition
+      setTimeout(() => {
+        setIsDragging(false);
+        setDraggedItem(null);
+      }, 100);
+    } else {
+      setIsDragging(false);
+      setDraggedItem(null);
     }
-    setIsDragging(false);
-    setDraggedItem(null);
   };
 
   const handleThumbnailClick = (item: PortfolioItem) => {
