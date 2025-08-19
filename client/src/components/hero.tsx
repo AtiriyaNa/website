@@ -7,7 +7,7 @@ export default function Hero() {
             id="hero-headline"
             className="text-4xl md:text-5xl lg:text-6xl font-bold mb-8 fade-up leading-tight tracking-tight"
           >
-            I help small teams turn messy data, deck ideas, and web concepts into crisp deliverables—fast and on brand.
+            I help small teams turn messy data, deck ideas, and web concepts into <span className="text-accent">crisp deliverables</span>—fast and on brand.
           </h1>
           
           <div className="flex flex-col sm:flex-row items-center gap-4 fade-up">
