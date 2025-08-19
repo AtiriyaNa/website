@@ -18,42 +18,77 @@ export default function PortfolioSection() {
   useEffect(() => {
     if (!sectionRef.current) return;
 
-    let canScroll = true;
+    let isPinned = false;
+    let exitTimer: NodeJS.Timeout | null = null;
 
     const handleWheel = (e: WheelEvent) => {
       const section = sectionRef.current;
       if (!section) return;
 
       const rect = section.getBoundingClientRect();
-      const inView = rect.top <= 0 && rect.bottom >= window.innerHeight;
+      const viewHeight = window.innerHeight;
       
-      if (inView) {
+      // Check if section is in viewport (more precise detection)
+      const isInView = rect.top <= 100 && rect.bottom >= viewHeight - 100;
+      
+      if (isInView) {
         e.preventDefault();
+        e.stopPropagation();
         
-        if (!canScroll) return;
-        canScroll = false;
+        if (!isPinned) {
+          isPinned = true;
+          // Pin the section by scrolling to its top
+          const offsetTop = section.offsetTop;
+          window.scrollTo({ top: offsetTop, behavior: 'smooth' });
+        }
         
-        // Allow exit after a slight delay to pin the section
-        setTimeout(() => {
+        // Clear any existing exit timer
+        if (exitTimer) {
+          clearTimeout(exitTimer);
+        }
+        
+        // Set exit timer for deliberate scrolling
+        exitTimer = setTimeout(() => {
+          isPinned = false;
           if (e.deltaY > 0) {
-            // Scrolling down - exit to footer
-            window.scrollBy(0, window.innerHeight);
+            // Scroll down to next section
+            window.scrollBy({ top: viewHeight, behavior: 'smooth' });
           } else {
-            // Scrolling up - exit to hero
-            window.scrollBy(0, -window.innerHeight);
+            // Scroll up to previous section
+            window.scrollBy({ top: -viewHeight, behavior: 'smooth' });
           }
-        }, 1000);
-        
-        setTimeout(() => {
-          canScroll = true;
-        }, 1000);
+        }, 800);
+      } else {
+        isPinned = false;
+        if (exitTimer) {
+          clearTimeout(exitTimer);
+          exitTimer = null;
+        }
+      }
+    };
+
+    const handleTouchStart = (e: TouchEvent) => {
+      // Prevent touch scrolling when section is pinned
+      const section = sectionRef.current;
+      if (!section) return;
+      
+      const rect = section.getBoundingClientRect();
+      const isInView = rect.top <= 100 && rect.bottom >= window.innerHeight - 100;
+      
+      if (isInView && isPinned) {
+        e.preventDefault();
       }
     };
 
     document.addEventListener('wheel', handleWheel, { passive: false });
+    document.addEventListener('touchstart', handleTouchStart, { passive: false });
 
     return () => {
       document.removeEventListener('wheel', handleWheel);
+      document.removeEventListener('touchstart', handleTouchStart);
+      if (exitTimer) {
+        clearTimeout(exitTimer);
+      }
     };
   }, []);
 
