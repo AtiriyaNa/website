@@ -7,47 +7,68 @@ export type Project = {
   images: string[];            // additional portrait images for viewer
 };
 
+import report1Page7 from '@assets/report-1_page-0007_1755619529862.jpg';
+import report1Page8 from '@assets/report-1_page-0008_1755619529867.jpg';
+import report1Page10 from '@assets/report-1_page-0010_1755619529867.jpg';
+import report1Page11 from '@assets/report-1_page-0011_1755619529867.jpg';
+import report1Page14 from '@assets/report-1_page-0014_1755619529869.jpg';
+import report1Page16 from '@assets/report-1_page-0016_1755619529870.jpg';
+import report2Page6 from '@assets/report-2_page-0006_1755619529870.jpg';
+import report2Page7 from '@assets/report-2_page-0007_1755619529871.jpg';
+import report2Page10 from '@assets/report-2_page-0010_1755619529871.jpg';
+import report2Page13 from '@assets/report-2_page-0013_1755619529871.jpg';
+import report2Page16 from '@assets/report-2_page-0016_1755619529872.jpg';
+import report2Page17 from '@assets/report-2_page-0017_1755619529872.jpg';
+import report2Page23 from '@assets/report-2_page-0023_1755619529872.jpg';
+import report3Page3 from '@assets/report-3_page-0003_1755619529873.jpg';
+import report3Page4 from '@assets/report-3_page-0004_1755619529873.jpg';
+import report3Page6 from '@assets/report-3_page-0006_1755619529873.jpg';
+import report3Page12 from '@assets/report-3_page-0012_1755619529873.jpg';
+import report3Page18 from '@assets/report-3_page-0018_1755619529874.jpg';
+import report3Page27 from '@assets/report-3_page-0027_1755619529874.jpg';
+import report3Page30 from '@assets/report-3_page-0030_1755619529874.jpg';
+
 export const DATA: Project[] = [
   // Reports
   { 
     id: "report-1", 
     category: "reports", 
-    cover: "report-1_page-0007.jpg",
+    cover: report1Page7,
     images: [
-      "report-1_page-0007.jpg",
-      "report-1_page-0008.jpg",
-      "report-1_page-0010.jpg",
-      "report-1_page-0011.jpg",
-      "report-1_page-0014.jpg",
-      "report-1_page-0016.jpg"
+      report1Page7,
+      report1Page8,
+      report1Page10,
+      report1Page11,
+      report1Page14,
+      report1Page16
     ] 
   },
   { 
     id: "report-2", 
     category: "reports", 
-    cover: "report-2_page-0006.jpg",
+    cover: report2Page6,
     images: [
-      "report-2_page-0006.jpg",
-      "report-2_page-0007.jpg",
-      "report-2_page-0010.jpg",
-      "report-2_page-0013.jpg",
-      "report-2_page-0016.jpg",
-      "report-2_page-0017.jpg",
-      "report-2_page-0023.jpg"
+      report2Page6,
+      report2Page7,
+      report2Page10,
+      report2Page13,
+      report2Page16,
+      report2Page17,
+      report2Page23
     ] 
   },
   { 
     id: "report-3", 
     category: "reports", 
-    cover: "report-3_page-0003.jpg",
+    cover: report3Page3,
     images: [
-      "report-3_page-0003.jpg",
-      "report-3_page-0004.jpg",
-      "report-3_page-0006.jpg",
-      "report-3_page-0012.jpg",
-      "report-3_page-0018.jpg",
-      "report-3_page-0027.jpg",
-      "report-3_page-0030.jpg"
+      report3Page3,
+      report3Page4,
+      report3Page6,
+      report3Page12,
+      report3Page18,
+      report3Page27,
+      report3Page30
     ] 
   },
 
