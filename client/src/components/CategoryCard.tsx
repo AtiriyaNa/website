@@ -13,10 +13,10 @@ const CategoryCard = ({ category, openness, onClick, onViewClick, isActive = fal
   const projects = getCategoryProjects(category);
   const covers = projects.slice(0, 5); // Up to 5 covers
 
-  const categoryLabels = {
-    reports: 'Rpt',
-    presentations: 'Pres', 
-    applications: 'App'
+  const categoryTitles = {
+    reports: 'Reports',
+    presentations: 'Presentations',
+    applications: 'Applications'
   };
 
   const categoryDescriptions = {
@@ -37,6 +37,13 @@ const CategoryCard = ({ category, openness, onClick, onViewClick, isActive = fal
           isActive ? 'ring-2 ring-emerald-400 shadow-2xl' : 'hover:bg-neutral-900/90'
         }`}
       >
+        {/* Category header at top */}
+        <div className="absolute top-4 left-4 right-16 z-20">
+          <h3 className="text-white font-semibold text-lg">
+            {categoryTitles[category]}
+          </h3>
+        </div>
+
         {/* View button in top right */}
         <button
           onClick={(e) => {
@@ -75,12 +82,6 @@ const CategoryCard = ({ category, openness, onClick, onViewClick, isActive = fal
                   decoding="async"
                 />
                 
-                {/* Subtle category chip on first image */}
-                {idx === 2 && (
-                  <div className="absolute top-2 left-2 bg-neutral-900/80 text-white text-xs px-2 py-1 rounded backdrop-blur-sm">
-                    {categoryLabels[category]}
-                  </div>
-                )}
               </div>
             );
           })}
