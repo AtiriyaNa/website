@@ -135,36 +135,42 @@ export default function PortfolioSection() {
     return (
       <div 
         className={`relative cursor-pointer transition-all duration-500 ${
-          isActive ? 'scale-110' : 'scale-90 opacity-70'
+          isActive ? 'scale-105' : 'scale-95 opacity-80'
         }`}
         onClick={onClick}
       >
-        <div className="relative w-80 h-64">
-          {/* Bouquet effect - fanned images */}
-          {topImages.map((item, index) => (
-            <div
-              key={item.id}
-              className={`absolute w-48 h-36 rounded-lg overflow-hidden shadow-lg transition-all duration-500 ${
-                isActive ? 'shadow-2xl' : 'shadow-md'
-              }`}
-              style={{
-                transform: `rotate(${(index - 1) * (isActive ? 15 : 8)}deg) translateY(${index * (isActive ? -8 : -4)}px)`,
-                left: `${50 + (index - 1) * (isActive ? 25 : 15)}px`,
-                top: `${20 + index * (isActive ? 10 : 5)}px`,
-                zIndex: 3 - index
-              }}
-            >
-              <img
-                src={item.image}
-                alt=""
-                className="w-full h-full object-cover"
-              />
+        {/* Rectangular card background */}
+        <div 
+          className="w-80 h-64 rounded-xl p-6 shadow-lg transition-all duration-500"
+          style={{ backgroundColor: '#65c975' }}
+        >
+          <div className="relative w-full h-full">
+            {/* Bouquet effect - fanned images */}
+            {topImages.map((item, index) => (
+              <div
+                key={item.id}
+                className={`absolute w-40 h-28 rounded-lg overflow-hidden shadow-lg transition-all duration-500 ${
+                  isActive ? 'shadow-2xl' : 'shadow-md'
+                }`}
+                style={{
+                  transform: `rotate(${(index - 1) * (isActive ? 12 : 6)}deg) translateY(${index * (isActive ? -6 : -3)}px)`,
+                  left: `${60 + (index - 1) * (isActive ? 20 : 12)}px`,
+                  top: `${15 + index * (isActive ? 8 : 4)}px`,
+                  zIndex: 3 - index
+                }}
+              >
+                <img
+                  src={item.image}
+                  alt=""
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            ))}
+            
+            {/* Category title */}
+            <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 bg-white/90 text-black px-4 py-2 rounded-lg shadow-md">
+              <h3 className="text-lg font-semibold">{category.title}</h3>
             </div>
-          ))}
-          
-          {/* Category title */}
-          <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 bg-black/80 text-white px-4 py-2 rounded-lg">
-            <h3 className="text-lg font-semibold">{category.title}</h3>
           </div>
         </div>
       </div>
@@ -174,7 +180,7 @@ export default function PortfolioSection() {
   return (
     <section ref={sectionRef} id="portfolio" className="min-h-screen pt-24 relative" style={{ backgroundColor: '#76dd85' }}>
       <div className="max-w-[1200px] mx-auto p-6">
-        <div className="mb-12 text-center">
+        <div className="mb-8">
           <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">Portfolio</h1>
         </div>
 
@@ -230,33 +236,40 @@ export default function PortfolioSection() {
         <div className="fixed inset-0 z-50 flex items-center justify-center">
           {/* Blurred background */}
           <div 
-            className="absolute inset-0 backdrop-blur-lg bg-black/50"
+            className="absolute inset-0 backdrop-blur-md bg-black/30"
             onClick={closeCategory}
           />
           
-          {/* Grid content */}
-          <div className="relative z-10 max-w-4xl mx-auto p-6">
+          {/* Grid content - smaller and more elegant */}
+          <div className="relative z-10 max-w-2xl mx-auto p-4">
             <button
               onClick={closeCategory}
-              className="absolute -top-4 -right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center text-black hover:bg-gray-100 transition-colors"
+              className="absolute -top-3 -right-3 w-8 h-8 bg-white rounded-full flex items-center justify-center text-black hover:bg-gray-100 transition-colors shadow-lg z-20"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
             
-            <div className="grid grid-cols-3 gap-4">
-              {portfolioData.find(cat => cat.id === expandedCategory)?.items.map((item) => (
-                <div
-                  key={item.id}
-                  className="aspect-square rounded-lg overflow-hidden cursor-pointer hover:scale-105 transition-transform shadow-lg"
-                  onClick={() => openItem(item.url)}
-                >
-                  <img
-                    src={item.image}
-                    alt=""
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              ))}
+            {/* Elegant white container */}
+            <div className="bg-white rounded-2xl p-6 shadow-2xl transform transition-all duration-300">
+              <h3 className="text-2xl font-bold text-gray-800 mb-4 text-center">
+                {portfolioData.find(cat => cat.id === expandedCategory)?.title}
+              </h3>
+              
+              <div className="grid grid-cols-3 gap-3">
+                {portfolioData.find(cat => cat.id === expandedCategory)?.items.map((item) => (
+                  <div
+                    key={item.id}
+                    className="aspect-square rounded-xl overflow-hidden cursor-pointer hover:scale-105 transition-transform shadow-md hover:shadow-lg"
+                    onClick={() => openItem(item.url)}
+                  >
+                    <img
+                      src={item.image}
+                      alt=""
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
