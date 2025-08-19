@@ -2,17 +2,16 @@ import { useState, useRef, useEffect } from 'react';
 import CategoryCard from './CategoryCard';
 import ViewerPanel from './ViewerPanel';
 import ImageViewerModal from './ImageViewerModal';
-import useSectionOpen from '../hooks/useSectionOpen';
 import { CATEGORIES, getCategoryProjects, Project, Category } from '../data/portfolio';
 
 export default function PortfolioSection() {
   const [activeCategory, setActiveCategory] = useState<Category>('presentations'); // Start with middle
   const [hoveredCategory, setHoveredCategory] = useState<Category | null>(null);
+  const [hoveredCard, setHoveredCard] = useState<Category | null>(null);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [imageViewerOpen, setImageViewerOpen] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const cardRefs = useRef<{ [key in Category]?: HTMLElement }>({});
-  const openness = useSectionOpen(sectionRef);
 
   // Scroll pinning effect - DISABLED FOR DEBUGGING
   // useEffect(() => {
@@ -39,6 +38,11 @@ export default function PortfolioSection() {
 
   const handleCardHover = (category: Category | null) => {
     setHoveredCategory(category);
+    setHoveredCard(category);
+  };
+
+  const getCardOpenness = (category: Category): number => {
+    return hoveredCard === category ? 1.0 : 0.0;
   };
 
   const currentActiveCategory = hoveredCategory || activeCategory;
@@ -79,7 +83,7 @@ export default function PortfolioSection() {
                       >
                         <CategoryCard
                           category={category}
-                          openness={openness}
+                          openness={getCardOpenness(category)}
                           onClick={() => handleCardClick(category)}
                           onViewClick={() => handleViewClick(category)}
                           isActive={isActive}
