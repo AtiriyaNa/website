@@ -11,7 +11,7 @@ export default function Navigation() {
   const navItems = [
     { href: "#hero-services", label: "Services" },
     { href: "#portfolio", label: "Portfolio" },
-    { href: "#hero-services", label: "Contact" },
+    { href: "#hero-services-contact", label: "Contact" },
   ];
 
   useEffect(() => {
@@ -44,6 +44,33 @@ export default function Navigation() {
   const handleNavClick = (e: MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault();
     if (typeof window === "undefined" || typeof document === "undefined") return;
+
+    // Handle contact special case
+    if (targetId === "hero-services-contact") {
+      const target = document.getElementById("hero-services");
+      if (!target) return;
+      
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      
+      try {
+        const y = target.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({
+          top: y,
+          behavior: prefersReducedMotion ? "auto" : "smooth",
+        });
+      } catch (err) {
+        console.error("scroll failed:", err);
+        target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
+      }
+      
+      // Trigger arrow display after scroll
+      setTimeout(() => {
+        window.dispatchEvent(new CustomEvent('showBookingArrow'));
+      }, 800); // Wait for scroll to complete
+      
+      setIsMobileMenuOpen(false);
+      return;
+    }
 
     const target = document.getElementById(targetId);
     if (!target) return;
