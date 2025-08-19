@@ -1,0 +1,109 @@
+Goal
+Redesign the Portfolio section into a minimal, high-impact layout:
+- Three portrait “bouquet” cards: Reports, Presentations, Applications.
+- Each card fans a few portrait covers (2:3 or 3:4) and has zero big text on the card surface.
+- On card click, a small floating **mini-grid popover** appears near the card with tiny squares (thumbnails) for projects in that category.
+- Clicking a mini-grid item opens a **viewer panel on the right** with the project’s portrait images (no PDF/iframe).
+- Remove the large “Reports / Presentations / Applications” labels and the big gallery titles. Keep the global “Portfolio” heading.
+- Polished animations when switching categories (cards slide left/right depending on direction). Bouquet opens slightly with page scroll.
+
+Tech
+- React + TypeScript + TailwindCSS
+- Framer Motion for transitions (tabs & popovers). No GSAP needed.
+- Images only (WebP/PNG) under /public/images/...
+- Respect prefers-reduced-motion.
+
+Deliverables (files)
+1) components/PortfolioSection.tsx      // wrapper: left carousel + right viewer
+2) components/CategoryCard.tsx          // portrait bouquet card
+3) components/MiniGridPopover.tsx       // anchored mini grid near the card
+4) components/ViewerPanel.tsx           // right-side viewer, portrait images
+5) hooks/useSectionOpen.ts              // map section visibility → openness (0.15→0.8)
+6) data/portfolio.ts                    // categories & projects (images only)
+
+Design & Layout
+- Section bg: #76dd85.
+- Grid: [carousel | viewer] on desktop; single column on mobile (viewer below).
+- Card size (portrait): aspect-[2/3] (or aspect-[3/4]) with rounded-xl, dark surface (bg-neutral-900/80) and subtle inner glow when active.
+- Bouquet = 3–5 portrait covers, slightly fanned:
+    angle = 8–12deg * open * idx
+    x = 14–20px * open * idx
+    y = |idx| * 3–5px * (1 - open)
+- No big titles on cards. Optional tiny category chip in the top-left of each cover (e.g., “Rpt”, “Pres”, “App”) — keep subtle.
+
+Mini-Grid Popover (near card)
+- Trigger: click the card (or a small “⋯” button on the card’s corner).
+- Popover anchors to the card’s right edge (or left edge for the rightmost card).
+- Content: 2–3 columns of tiny square thumbnails (aspect-square, 56–72px), scrollable if overflow; each shows a project cover.
+- Animations:
+    - Appear: scale 0.96 → 1, opacity 0 → 1 (200–250ms, ease [0.22,1,0.36,1]).
+    - Disappear on outside click or Esc.
+- On item click: close popover, set selectedProject → open ViewerPanel.
+
+Viewer Panel
+- Header: only small category label; **no project title**.
+- Main: portrait image gallery (object-contain, max-h).
+- Filmstrip: small thumbnails; active thumb has emerald ring.
+- Controls: Prev/Next buttons; Left/Right keys switch slides when viewer is focused.
+- All images: loading="lazy" decoding="async"; reserve size with aspect to avoid CLS.
+
+Animations
+- Category switching (left carousel):
+    - Keep fixed order: ["reports","presentations","applications"].
+    - Compute direction from prev→next index.
+    - Animate container with Framer Motion (AnimatePresence):
+        initial: { x: dir>0 ? "100%" : "-100%", opacity: 0 }
+        animate: { x: "0%", opacity: 1 }
+        exit:    { x: dir>0 ? "-100%" : "100%", opacity: 0 }
+        transition: { duration: 0.45, ease: [0.22,1,0.36,1] }
+- Bouquet “open” uses useSectionOpen(sectionRef) to interpolate 0.15→0.8.
+- Reduced motion: open=0.2; disable transitions/springs.
+
+Data Model
+type Category = "reports" | "presentations" | "applications";
+
+export type Project = {
+  id: string;
+  category: Category;
+  cover: string;               // portrait cover image (2:3 or 3:4)
+  images: string[];            // additional portrait images for viewer
+};
+
+export const DATA: Project[] = [
+  // Example (replace with real assets)
+  { id: "dealflow", category: "reports", cover: "/images/reports/dealflow/cover.webp",
+    images: ["/images/reports/dealflow/02.webp","/images/reports/dealflow/03.webp"] },
+  { id: "marketmap", category: "reports", cover: "/images/reports/marketmap/cover.webp",
+    images: ["/images/reports/marketmap/02.webp"] },
+  // ...
+];
+
+Key Implementation Notes
+- CategoryCard.tsx:
+  - portrait container: className="relative aspect-[2/3] rounded-2xl bg-neutral-900/80 border border-neutral-800 overflow-hidden"
+  - map up to 5 covers into absolutely-positioned <img> with inline transform from "open"
+  - add a transparent button layer that opens MiniGridPopover
+
+- MiniGridPopover.tsx:
+  - position: absolute; compute placement based on card bounds (left/right).
+  - <motion.div> with enter/exit animations; focus trap not required.
+  - grid: className="grid grid-cols-3 gap-2 p-3 bg-neutral-900 rounded-xl border border-neutral-800 shadow-2xl"
+  - each thumb: aspect-square w-16 rounded-md overflow-hidden hover:scale-[1.03]
+
+- ViewerPanel.tsx:
+  - wrapper: rounded-2xl bg-neutral-900/90 border border-neutral-800 shadow-2xl min-h-[520px]
+  - header: small label only (e.g., “Reports”)
+  - main: center image with object-contain; fade between slides (opacity 0→1, 200ms)
+  - filmstrip: horizontal scroll of tiny portraits; click to select; active ring-2 ring-emerald-400
+
+- Accessibility:
+  - alt for all images; Esc closes popover; arrow keys cycle slides.
+  - focus-visible rings on interactive elements.
+
+Acceptance Criteria
+1) Cards are portrait, with portrait images (2:3 or 3:4), clean and minimal—no big text labels.
+2) Clicking a card opens a small floating mini-grid near that card; clicking outside closes it.
+3) Mini-grid shows tiny square thumbnails for projects in that category; clicking one opens it in the viewer panel to the right.
+4) Switching between categories slides the cards left/right depending on direction.
+5) Bouquet fans open slightly with scroll; respectful reduced-motion fallback.
+6) No PDFs/iframes; images load fast (lazy, decoding async) and layout is stable.

@@ -1,0 +1,79 @@
+import { motion } from 'framer-motion';
+import { Project, getCategoryProjects, Category } from '../data/portfolio';
+
+interface CategoryCardProps {
+  category: Category;
+  openness: number;
+  onClick: () => void;
+  isActive?: boolean;
+}
+
+const CategoryCard = ({ category, openness, onClick, isActive = false }: CategoryCardProps) => {
+  const projects = getCategoryProjects(category);
+  const covers = projects.slice(0, 5); // Up to 5 covers
+
+  const categoryLabels = {
+    reports: 'Rpt',
+    presentations: 'Pres', 
+    applications: 'App'
+  };
+
+  return (
+    <motion.div
+      className="relative"
+      whileHover={{ scale: 1.02 }}
+      transition={{ duration: 0.2 }}
+    >
+      <button
+        onClick={onClick}
+        className={`relative aspect-[2/3] w-80 rounded-2xl bg-neutral-900/80 border border-neutral-800 overflow-hidden transition-all duration-300 ${
+          isActive ? 'ring-2 ring-emerald-400 shadow-2xl' : 'hover:bg-neutral-900/90'
+        }`}
+      >
+        {/* Bouquet effect */}
+        <div className="absolute inset-4">
+          {covers.map((project: Project, idx: number) => {
+            const angle = (8 + 4 * openness) * (idx - 2);
+            const x = (14 + 6 * openness) * (idx - 2);
+            const y = Math.abs(idx - 2) * (3 + 2 * openness) * (1 - openness);
+            
+            return (
+              <div
+                key={project.id}
+                className="absolute w-32 h-48 rounded-lg overflow-hidden shadow-lg transition-all duration-500"
+                style={{
+                  transform: `translate(${x}px, ${y}px) rotate(${angle}deg)`,
+                  left: '50%',
+                  top: '50%',
+                  marginLeft: '-64px',
+                  marginTop: '-96px',
+                  zIndex: 5 - Math.abs(idx - 2)
+                }}
+              >
+                <img
+                  src={project.cover}
+                  alt=""
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+                
+                {/* Subtle category chip on first image */}
+                {idx === 2 && (
+                  <div className="absolute top-2 left-2 bg-neutral-900/80 text-white text-xs px-2 py-1 rounded backdrop-blur-sm">
+                    {categoryLabels[category]}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Transparent overlay for better click target */}
+        <div className="absolute inset-0 bg-transparent" />
+      </button>
+    </motion.div>
+  );
+};
+
+export default CategoryCard;

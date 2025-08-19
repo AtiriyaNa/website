@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { scroll, animate } from "motion";
 import Navigation from "@/components/navigation";
-import PortfolioSection from "@/components/portfolio-section";
+import PortfolioSection from "@/components/PortfolioSection";
 import HeroServices from "@/components/hero-services";
 import { useGSAP } from "@/hooks/use-gsap";
 import { usePortfolio } from "@/hooks/use-portfolio";
