@@ -135,6 +135,19 @@
     @apply text-accent font-semibold;
   }
 
+  /* Scroll progress bar */
+  .progress {
+    position: fixed;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: var(--accent);
+    bottom: 50px;
+    transform: scaleX(0);
+    transform-origin: center;
+    z-index: 40;
+  }
+
   /* Animation classes for GSAP */
   .fade-up {
     opacity: 0;
