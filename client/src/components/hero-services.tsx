@@ -7,31 +7,70 @@ export default function HeroServices() {
   const leftColRef = useRef<HTMLDivElement>(null);
   const rightColRef = useRef<HTMLDivElement>(null);
   const [activeService, setActiveService] = useState(0);
+  const [isScrollLocked, setIsScrollLocked] = useState(false);
 
   useEffect(() => {
     if (!sectionRef.current || !leftColRef.current || !rightColRef.current) return;
 
-    // Scroll-jacking with service highlighting
-    const handleScroll = () => {
+    let scrollTimeout: NodeJS.Timeout;
+
+    // Check if section is in viewport for scroll locking
+    const checkScrollLock = () => {
       const section = sectionRef.current;
       if (!section) return;
 
       const rect = section.getBoundingClientRect();
       const windowHeight = window.innerHeight;
-      const sectionHeight = rect.height;
       
-      // Check if section is in viewport
-      if (rect.top <= 0 && rect.bottom >= windowHeight) {
-        // Calculate progress through the section (0 to 1)
-        const progress = Math.abs(rect.top) / (sectionHeight - windowHeight);
-        const clampedProgress = Math.max(0, Math.min(1, progress));
-        
-        // Determine which service should be active (0-3)
-        const serviceIndex = Math.floor(clampedProgress * 4);
-        const activeIndex = Math.min(3, Math.max(0, serviceIndex));
-        
-        setActiveService(activeIndex);
-      }
+      // Lock scroll when section is centered in viewport
+      const shouldLock = rect.top <= 100 && rect.bottom >= windowHeight - 100;
+      setIsScrollLocked(shouldLock);
+    };
+
+    // Handle wheel events for service highlighting
+    const handleWheel = (e: WheelEvent) => {
+      const section = sectionRef.current;
+      if (!section || !isScrollLocked) return;
+
+      e.preventDefault();
+      e.stopPropagation();
+
+      // Clear previous timeout
+      if (scrollTimeout) clearTimeout(scrollTimeout);
+
+      // Debounce scroll events
+      scrollTimeout = setTimeout(() => {
+        if (e.deltaY > 0) {
+          // Scrolling down - next service
+          setActiveService(prev => {
+            const next = Math.min(3, prev + 1);
+            // If we're at the last service and user scrolls down, unlock scroll
+            if (next === 3 && prev === 3) {
+              setIsScrollLocked(false);
+              // Allow natural scroll to continue
+              window.scrollBy(0, 100);
+            }
+            return next;
+          });
+        } else {
+          // Scrolling up - previous service
+          setActiveService(prev => {
+            const next = Math.max(0, prev - 1);
+            // If we're at the first service and user scrolls up, unlock scroll
+            if (next === 0 && prev === 0) {
+              setIsScrollLocked(false);
+              // Allow natural scroll to continue
+              window.scrollBy(0, -100);
+            }
+            return next;
+          });
+        }
+      }, 50);
+    };
+
+    // Regular scroll handler for checking lock state
+    const handleScroll = () => {
+      checkScrollLock();
     };
 
     // Parallax effect on left column (hero content)
@@ -59,14 +98,17 @@ export default function HeroServices() {
       offset: ["start end", "end start"]
     });
 
-    // Add scroll event listener for service highlighting
+    // Add event listeners
     window.addEventListener('scroll', handleScroll);
+    window.addEventListener('wheel', handleWheel, { passive: false });
     handleScroll(); // Initial call
 
     return () => {
       cancelLeft();
       cancelRight();
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('wheel', handleWheel);
+      if (scrollTimeout) clearTimeout(scrollTimeout);
     };
   }, []);
 
