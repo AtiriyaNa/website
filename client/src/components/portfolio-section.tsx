@@ -1,158 +1,72 @@
 import { useState, useEffect, useRef } from "react";
-import { scroll, animate } from "motion";
-import { ExternalLink, FileText, Image as ImageIcon, Globe } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
 interface PortfolioItem {
   id: string;
-  title: string;
-  type: 'pdf' | 'image' | 'web';
-  thumbnail: {
-    type: 'preview' | 'custom';
-    src: string;
-    alt: string;
-  };
-  content: {
-    src: string;
-    url?: string; // For web apps
-    description: string;
-  };
-  position: {
-    x: number;
-    y: number;
-  };
+  image: string;
+  url: string;
 }
 
-const portfolioItems: PortfolioItem[] = [
+interface Category {
+  id: string;
+  title: string;
+  items: PortfolioItem[];
+}
+
+const portfolioData: Category[] = [
   {
-    id: "acme-dashboard-report",
-    title: "ACME Dashboard Analytics Report",
-    type: 'pdf',
-    thumbnail: {
-      type: 'preview',
-      src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=140",
-      alt: "Dashboard analytics report preview"
-    },
-    content: {
-      src: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf",
-      description: "Executive dashboard analytics that reduced reporting time by 75%"
-    },
-    position: { x: 20, y: 30 }
+    id: "reports",
+    title: "Reports",
+    items: [
+      { id: "r1", image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300", url: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf" },
+      { id: "r2", image: "https://images.unsplash.com/photo-1607863680198-23d4b2565df0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300", url: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf" },
+      { id: "r3", image: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300", url: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf" },
+      { id: "r4", image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300", url: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf" },
+      { id: "r5", image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300", url: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf" },
+      { id: "r6", image: "https://images.unsplash.com/photo-1607863680198-23d4b2565df0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300", url: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf" },
+      { id: "r7", image: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300", url: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf" },
+      { id: "r8", image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300", url: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf" },
+      { id: "r9", image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300", url: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf" }
+    ]
   },
   {
-    id: "board-pitch-deck",
-    title: "Series A Pitch Deck",
-    type: 'pdf',
-    thumbnail: {
-      type: 'custom',
-      src: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=140",
-      alt: "Pitch deck thumbnail"
-    },
-    content: {
-      src: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf",
-      description: "Series A pitch deck that secured $2.5M funding"
-    },
-    position: { x: 250, y: 80 }
+    id: "presentations",
+    title: "Presentations",
+    items: [
+      { id: "p1", image: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300", url: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf" },
+      { id: "p2", image: "https://images.unsplash.com/photo-1542744094-3a31f272c490?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300", url: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf" },
+      { id: "p3", image: "https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300", url: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf" },
+      { id: "p4", image: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300", url: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf" },
+      { id: "p5", image: "https://images.unsplash.com/photo-1542744094-3a31f272c490?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300", url: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf" },
+      { id: "p6", image: "https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300", url: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf" },
+      { id: "p7", image: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300", url: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf" },
+      { id: "p8", image: "https://images.unsplash.com/photo-1542744094-3a31f272c490?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300", url: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf" },
+      { id: "p9", image: "https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300", url: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf" }
+    ]
   },
   {
-    id: "startup-microsite",
-    title: "Startup Launch Site",
-    type: 'web',
-    thumbnail: {
-      type: 'preview',
-      src: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=140",
-      alt: "Startup microsite preview"
-    },
-    content: {
-      src: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-      url: "https://example.com",
-      description: "High-converting landing page that generated 500+ leads"
-    },
-    position: { x: 150, y: 200 }
-  },
-  {
-    id: "financial-analysis",
-    title: "Financial Analysis Dashboard",
-    type: 'image',
-    thumbnail: {
-      type: 'preview',
-      src: "https://images.unsplash.com/photo-1607863680198-23d4b2565df0?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=140",
-      alt: "Financial analysis preview"
-    },
-    content: {
-      src: "https://images.unsplash.com/photo-1607863680198-23d4b2565df0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-      description: "Automated financial reporting that saved 20+ hours monthly"
-    },
-    position: { x: 350, y: 150 }
-  },
-  {
-    id: "marketing-report",
-    title: "Marketing Performance Report",
-    type: 'pdf',
-    thumbnail: {
-      type: 'custom',
-      src: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=140",
-      alt: "Marketing report cover"
-    },
-    content: {
-      src: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf",
-      description: "Comprehensive marketing analysis with conversion insights"
-    },
-    position: { x: 50, y: 300 }
-  },
-  {
-    id: "saas-demo-site",
-    title: "SaaS Product Demo",
-    type: 'web',
-    thumbnail: {
-      type: 'preview',
-      src: "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=140",
-      alt: "SaaS demo interface"
-    },
-    content: {
-      src: "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-      url: "https://example.com/demo",
-      description: "Interactive demo that increased trial signups by 67%"
-    },
-    position: { x: 300, y: 250 }
-  },
-  {
-    id: "data-visualization",
-    title: "Data Visualization Suite",
-    type: 'image',
-    thumbnail: {
-      type: 'custom',
-      src: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=140",
-      alt: "Data visualization thumbnail"
-    },
-    content: {
-      src: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-      description: "E-commerce analytics platform with 23% conversion improvement"
-    },
-    position: { x: 180, y: 350 }
+    id: "applications",
+    title: "Applications",
+    items: [
+      { id: "a1", image: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300", url: "https://example.com" },
+      { id: "a2", image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300", url: "https://example.com" },
+      { id: "a3", image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300", url: "https://example.com" },
+      { id: "a4", image: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300", url: "https://example.com" },
+      { id: "a5", image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300", url: "https://example.com" },
+      { id: "a6", image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300", url: "https://example.com" },
+      { id: "a7", image: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300", url: "https://example.com" },
+      { id: "a8", image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300", url: "https://example.com" },
+      { id: "a9", image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300", url: "https://example.com" }
+    ]
   }
 ];
 
 export default function PortfolioSection() {
-  const [selectedItem, setSelectedItem] = useState<PortfolioItem | null>(null);
-  const [items, setItems] = useState(portfolioItems);
-  const [isDragging, setIsDragging] = useState(false);
-  const [draggedItem, setDraggedItem] = useState<PortfolioItem | null>(null);
-  const dropZoneRef = useRef<HTMLDivElement>(null);
-  const [isMobile, setIsMobile] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(1); // Start with middle item
+  const [expandedCategory, setExpandedCategory] = useState<string | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
-  const gridRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
-
+  // Scroll pinning effect
   useEffect(() => {
     if (!sectionRef.current) return;
 
@@ -195,158 +109,63 @@ export default function PortfolioSection() {
     };
   }, []);
 
-  useEffect(() => {
-    if (!sectionRef.current || !titleRef.current || !gridRef.current) return;
-
-    // Parallax effect on portfolio title - moves up faster
-    const titleAnimation = animate(
-      titleRef.current,
-      { transform: ["translateY(0px)", "translateY(-60px)"] },
-      { ease: "linear" }
-    );
-
-    // Parallax effect on grid - subtle upward movement
-    const gridAnimation = animate(
-      gridRef.current,
-      { transform: ["translateY(0px)", "translateY(-20px)"] },
-      { ease: "linear" }
-    );
-
-    // Create scroll animations
-    const cancelTitle = scroll(titleAnimation, {
-      target: sectionRef.current,
-      offset: ["start end", "end start"]
-    });
-
-    const cancelGrid = scroll(gridAnimation, {
-      target: sectionRef.current,
-      offset: ["start end", "end start"]
-    });
-
-    return () => {
-      cancelTitle();
-      cancelGrid();
-    };
-  }, []);
-
-  const handleDragStart = (e: React.DragEvent, item: PortfolioItem) => {
-    if (isMobile) return;
-    setDraggedItem(item);
-    setIsDragging(true);
-    e.dataTransfer.effectAllowed = 'move';
-    e.dataTransfer.setData('text/plain', item.id);
+  const nextSlide = () => {
+    setActiveIndex((prev) => (prev + 1) % portfolioData.length);
   };
 
-  const handleDragEnd = () => {
-    setIsDragging(false);
-    setDraggedItem(null);
+  const prevSlide = () => {
+    setActiveIndex((prev) => (prev - 1 + portfolioData.length) % portfolioData.length);
   };
 
-  const handleDragOver = (e: React.DragEvent) => {
-    e.preventDefault();
-    e.dataTransfer.dropEffect = 'move';
+  const openCategory = (categoryId: string) => {
+    setExpandedCategory(categoryId);
   };
 
-  const handleDrop = (e: React.DragEvent) => {
-    e.preventDefault();
-    if (draggedItem) {
-      setSelectedItem(draggedItem);
-      // Add smooth transition
-      setTimeout(() => {
-        setIsDragging(false);
-        setDraggedItem(null);
-      }, 100);
-    } else {
-      setIsDragging(false);
-      setDraggedItem(null);
-    }
+  const closeCategory = () => {
+    setExpandedCategory(null);
   };
 
-  const handleThumbnailClick = (item: PortfolioItem) => {
-    if (isMobile) {
-      setSelectedItem(item);
-    }
+  const openItem = (url: string) => {
+    window.open(url, '_blank');
   };
 
-  const handleThumbnailMove = (itemId: string, newPosition: { x: number; y: number }) => {
-    setItems(items.map(item => 
-      item.id === itemId ? { ...item, position: newPosition } : item
-    ));
-  };
-
-  const getContentTypeIcon = (type: string) => {
-    switch (type) {
-      case 'pdf': return FileText;
-      case 'image': return ImageIcon;
-      case 'web': return Globe;
-      default: return FileText;
-    }
-  };
-
-  const renderPreview = () => {
-    if (!selectedItem) {
-      return (
-        <div className="h-full flex flex-col items-center justify-center text-center px-8">
-          <div className="w-20 h-20 rounded-full bg-white/20 mb-6 flex items-center justify-center">
-            <FileText className="w-10 h-10 text-white" />
-          </div>
-          <h3 className="text-3xl font-bold text-white mb-4">Portfolio Preview</h3>
-          <p className="text-white/80 text-lg">
-            {isMobile ? 'Tap' : 'Drag'} a portfolio item here to view it
-          </p>
-        </div>
-      );
-    }
-
-    const Icon = getContentTypeIcon(selectedItem.type);
-
+  const BouquetCard = ({ category, isActive, onClick }: { category: Category; isActive: boolean; onClick: () => void }) => {
+    const topImages = category.items.slice(0, 3);
+    
     return (
-      <div className="h-full flex flex-col">
-        <div className="flex items-center justify-between p-6 border-b border-white/20">
-          <div className="flex items-center space-x-3">
-            <Icon className="w-5 h-5 text-white" />
-            <h3 className="text-xl font-bold text-white">{selectedItem.title}</h3>
-          </div>
-          
-          {selectedItem.type === 'web' && selectedItem.content.url && (
-            <a
-              href={selectedItem.content.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center space-x-2 px-4 py-2 bg-white/20 rounded-lg text-white hover:bg-white/30 transition-colors"
+      <div 
+        className={`relative cursor-pointer transition-all duration-500 ${
+          isActive ? 'scale-110' : 'scale-90 opacity-70'
+        }`}
+        onClick={onClick}
+      >
+        <div className="relative w-80 h-64">
+          {/* Bouquet effect - fanned images */}
+          {topImages.map((item, index) => (
+            <div
+              key={item.id}
+              className={`absolute w-48 h-36 rounded-lg overflow-hidden shadow-lg transition-all duration-500 ${
+                isActive ? 'shadow-2xl' : 'shadow-md'
+              }`}
+              style={{
+                transform: `rotate(${(index - 1) * (isActive ? 15 : 8)}deg) translateY(${index * (isActive ? -8 : -4)}px)`,
+                left: `${50 + (index - 1) * (isActive ? 25 : 15)}px`,
+                top: `${20 + index * (isActive ? 10 : 5)}px`,
+                zIndex: 3 - index
+              }}
             >
-              <ExternalLink className="w-4 h-4" />
-              <span>Open Live Site</span>
-            </a>
-          )}
-        </div>
-
-        <div className="flex-1 p-6">
-          <p className="text-white/90 mb-6">{selectedItem.content.description}</p>
+              <img
+                src={item.image}
+                alt=""
+                className="w-full h-full object-cover"
+              />
+            </div>
+          ))}
           
-          {selectedItem.type === 'pdf' && (
-            <iframe
-              src={selectedItem.content.src}
-              className="w-full h-96 rounded-lg border border-white/20"
-              title={selectedItem.title}
-            />
-          )}
-          
-          {selectedItem.type === 'image' && (
-            <img
-              src={selectedItem.content.src}
-              alt={selectedItem.title}
-              className="w-full h-auto rounded-lg shadow-lg"
-            />
-          )}
-          
-          {selectedItem.type === 'web' && (
-            <img
-              src={selectedItem.content.src}
-              alt={selectedItem.title}
-              className="w-full h-auto rounded-lg shadow-lg"
-            />
-          )}
+          {/* Category title */}
+          <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 bg-black/80 text-white px-4 py-2 rounded-lg">
+            <h3 className="text-lg font-semibold">{category.title}</h3>
+          </div>
         </div>
       </div>
     );
@@ -355,83 +174,93 @@ export default function PortfolioSection() {
   return (
     <section ref={sectionRef} id="portfolio" className="min-h-screen pt-24 relative" style={{ backgroundColor: '#76dd85' }}>
       <div className="max-w-[1200px] mx-auto p-6">
-        <div className="mb-8">
-          <h1 ref={titleRef} className="text-5xl md:text-7xl font-bold text-white mb-4">Portfolio</h1>
+        <div className="mb-12 text-center">
+          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">Portfolio</h1>
         </div>
 
-        <div ref={gridRef} className="grid lg:grid-cols-2 gap-8 h-[70vh]">
-          {/* Preview Area */}
-          <div
-            ref={dropZoneRef}
-            onDragOver={handleDragOver}
-            onDrop={handleDrop}
-            className={`bg-black/10 rounded-xl border-2 border-dashed transition-all duration-200 ${
-              isDragging 
-                ? 'border-white bg-white/10 scale-105' 
-                : 'border-white/40'
-            }`}
+        {/* Carousel */}
+        <div className="relative flex items-center justify-center min-h-[400px]">
+          {/* Navigation buttons */}
+          <button
+            onClick={prevSlide}
+            className="absolute left-8 z-10 w-12 h-12 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center text-white transition-colors"
           >
-            {renderPreview()}
-          </div>
+            <ChevronLeft className="w-6 h-6" />
+          </button>
 
-          {/* Thumbnails Grid */}
-          <div className="relative bg-white/10 rounded-xl p-6 overflow-hidden">
-            <div className="absolute inset-0 p-6">
-              {items.map((item) => {
-                const Icon = getContentTypeIcon(item.type);
-                
-                return (
-                  <div
-                    key={item.id}
-                    draggable={!isMobile}
-                    onDragStart={(e) => handleDragStart(e, item)}
-                    onDragEnd={handleDragEnd}
-                    onClick={() => handleThumbnailClick(item)}
-                    className={`absolute cursor-pointer group transition-all duration-200 ${
-                      isMobile ? 'hover:scale-105' : ''
-                    } ${
-                      draggedItem?.id === item.id ? 'opacity-50' : 'hover:scale-110'
-                    }`}
-                    style={{
-                      left: `${item.position.x}px`,
-                      top: `${item.position.y}px`,
-                      width: '140px',
-                      height: '100px'
-                    }}
-                  >
-                    <div className="relative w-full h-full rounded-lg overflow-hidden bg-white shadow-lg group-hover:shadow-xl transition-all duration-200">
-                      <img
-                        src={item.thumbnail.src}
-                        alt={item.thumbnail.alt}
-                        className="w-full h-full object-cover"
-                        loading="lazy"
-                      />
-                      
-                      {/* Type indicator */}
-                      <div className="absolute top-2 right-2 w-6 h-6 bg-black/70 rounded-full flex items-center justify-center">
-                        <Icon className="w-3 h-3 text-white" />
-                      </div>
-                      
-                      {/* Title overlay */}
-                      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-2">
-                        <p className="text-white text-xs font-medium truncate">
-                          {item.title}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
+          <button
+            onClick={nextSlide}
+            className="absolute right-8 z-10 w-12 h-12 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center text-white transition-colors"
+          >
+            <ChevronRight className="w-6 h-6" />
+          </button>
+
+          {/* Carousel items */}
+          <div className="flex items-center justify-center space-x-12">
+            {portfolioData.map((category, index) => {
+              const isActive = index === activeIndex;
+              return (
+                <BouquetCard
+                  key={category.id}
+                  category={category}
+                  isActive={isActive}
+                  onClick={() => openCategory(category.id)}
+                />
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Dots indicator */}
+        <div className="flex justify-center space-x-2 mt-8">
+          {portfolioData.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => setActiveIndex(index)}
+              className={`w-3 h-3 rounded-full transition-colors ${
+                index === activeIndex ? 'bg-white' : 'bg-white/40'
+              }`}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* Expanded grid modal */}
+      {expandedCategory && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center">
+          {/* Blurred background */}
+          <div 
+            className="absolute inset-0 backdrop-blur-lg bg-black/50"
+            onClick={closeCategory}
+          />
+          
+          {/* Grid content */}
+          <div className="relative z-10 max-w-4xl mx-auto p-6">
+            <button
+              onClick={closeCategory}
+              className="absolute -top-4 -right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center text-black hover:bg-gray-100 transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            
+            <div className="grid grid-cols-3 gap-4">
+              {portfolioData.find(cat => cat.id === expandedCategory)?.items.map((item) => (
+                <div
+                  key={item.id}
+                  className="aspect-square rounded-lg overflow-hidden cursor-pointer hover:scale-105 transition-transform shadow-lg"
+                  onClick={() => openItem(item.url)}
+                >
+                  <img
+                    src={item.image}
+                    alt=""
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              ))}
             </div>
           </div>
         </div>
-        
-        {isMobile && (
-          <div className="mt-6 text-center">
-            <p className="text-white/70 text-sm">Tap any thumbnail to preview it on the left</p>
-          </div>
-        )}
-      </div>
+      )}
     </section>
   );
 }
