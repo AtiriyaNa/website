@@ -96,7 +96,7 @@ const ImageViewerModal = ({ isOpen, onClose, projects, category }: ImageViewerMo
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.9, opacity: 0 }}
           transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="relative w-full h-full flex flex-col max-w-6xl max-h-full mx-4"
+          className="relative w-full h-auto flex flex-col max-w-4xl max-h-[85vh] mx-4 my-8"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
