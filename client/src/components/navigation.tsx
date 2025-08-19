@@ -9,9 +9,9 @@ export default function Navigation() {
   const [activeSection, setActiveSection] = useState("portfolio");
 
   const navItems = [
+    { href: "#hero-services", label: "Services" },
     { href: "#portfolio", label: "Portfolio" },
-    { href: "#services", label: "Services" },
-    { href: "#hero", label: "Contact" },
+    { href: "#hero-services", label: "Contact" },
   ];
 
   useEffect(() => {
