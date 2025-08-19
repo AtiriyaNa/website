@@ -192,7 +192,7 @@ export default function HeroServices() {
                 <div className="absolute inset-0 border-2 border-green-400 rounded-2xl animate-pulse shadow-lg shadow-green-400/50 -m-4"></div>
               )}
               
-              <div className="w-full sm:w-auto flex flex-col sm:flex-row items-center gap-4 sm:gap-6 relative z-10">
+              <div className="w-full sm:w-auto flex flex-row items-center gap-4 sm:gap-6 relative z-10">
                 <a 
                   href="#contact" 
                   className={`btn-primary inline-flex items-center justify-center px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base focus-ring transition-all duration-500 w-full sm:w-auto ${
@@ -217,6 +217,11 @@ export default function HeroServices() {
                 </a>
               </div>
             </div>
+          </div>
+
+          {/* Mobile Divider */}
+          <div className="md:hidden w-full flex justify-center my-8">
+            <div className="h-px bg-border w-full max-w-xs"></div>
           </div>
 
           {/* Right Column - Services */}
