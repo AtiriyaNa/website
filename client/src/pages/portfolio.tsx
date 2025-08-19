@@ -4,6 +4,7 @@ import Navigation from "@/components/navigation";
 import Hero from "@/components/hero";
 import PortfolioSection from "@/components/portfolio-section";
 import Services from "@/components/process";
+import HeroServices from "@/components/hero-services";
 import { useGSAP } from "@/hooks/use-gsap";
 import { usePortfolio } from "@/hooks/use-portfolio";
 import { SiLinkedin } from "react-icons/si";
@@ -21,6 +22,11 @@ export default function Portfolio() {
     <div className="font-inter antialiased text-black bg-white">
       <Navigation />
       <PortfolioSection />
+      
+      {/* NEW: Combined Hero + Services Section - TEST VERSION */}
+      <HeroServices />
+      
+      {/* ORIGINAL: Separate sections (can delete after testing) */}
       <Hero />
       <Services />
       
