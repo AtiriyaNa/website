@@ -21,8 +21,9 @@ export default function Navigation() {
       const scrollY = window.pageYOffset;
       
       sections.forEach(section => {
-        const sectionTop = section.offsetTop - 100;
-        const sectionHeight = section.offsetHeight;
+        const htmlElement = section as HTMLElement;
+        const sectionTop = htmlElement.offsetTop - 100;
+        const sectionHeight = htmlElement.offsetHeight;
         const sectionId = section.getAttribute('id');
         
         if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {

@@ -1,0 +1,219 @@
+High-level goal
+
+Create a single, long, anchored page inspired by the look and interaction style of the Inter specimen site (especially the “Glyphs” section’s click-to-expand pattern). The site must feel type-first, minimal, and fast. No heavy visuals—clarity and motion polish over flash.
+
+Brand & voice
+
+Headline (hero): “I help small teams turn messy data, deck ideas, and web concepts into crisp deliverables—fast and on brand.”
+
+Tone: confident, plain-English, outcome-oriented; avoid jargon.
+
+Visual system
+
+Colors:
+
+Background: white
+
+Primary text: black
+
+Accent: #76dd85 (use as highlight, borders, chips, active states; can be a panel background with black text)
+
+Note on contrast: #76dd85 is not for small text on white. It’s excellent on black or as a light background behind black text.
+
+Typography:
+
+Use Inter via CDN, variable font preferred.
+
+Defaults: Inter for all text; strong hierarchy (bold headlines, comfortable line-height).
+
+Enable OpenType features where helpful: tabular numbers for KPIs, slashed zero where clarity matters.
+
+Layout:
+
+Max content width ~1000–1040px.
+
+Generous whitespace; thin separators (subtle rules).
+
+Left-aligned content; clean grid, 8px base spacing scale.
+
+Iconography: minimal, outlined, consistent stroke weight.
+
+Information architecture (anchors in top nav)
+
+Sticky top nav with anchors: Hero / Services / Portfolio / Process / About / Contact
+
+The URL hash should update as sections enter the viewport and when portfolio items are opened, so deep links work (e.g., #project-acme auto-opens the matching item).
+
+Sections & content
+
+Hero
+
+Value prop line (above) + primary CTA: “Book a 20-min intro”
+
+Secondary CTA: “See work”
+
+Subtle motion on headline/CTA (no parallax/video)
+
+Services (three tiles)
+
+Data: from messy spreadsheets → clean analysis → clear decisions (cleaning, quick analyses, dashboards, explanatory charts)
+
+Reports & Decks: board-ready presentations and pitch decks (structure, narrative, visuals)
+
+Web/Web Apps: small, fast marketing sites or MVPs (from idea to shipped)
+
+Each tile: 1–2 sentences + small list of outcomes. Subtle reveal on scroll.
+
+Portfolio (the “Glyphs-like” section)
+
+A vertical list of expandable items (no hard page transitions by default).
+
+Each item shows: Title + one-line outcome; click to expand inline.
+
+Expanded panel shows: Problem → Approach → Outcome (bulleted), plus 2–3 screenshots (responsive images) and one key metric if available.
+
+When an item expands:
+
+Animate height and opacity smoothly.
+
+Update the URL hash to the item’s ID.
+
+If page loads with a matching hash, auto-expand that item.
+
+Visual treatment:
+
+Collapsed state: clean row with thin divider.
+
+Expanded panel: light #76dd85 background (mixed with white if needed) with black text, subtle shadow, rounded corners.
+
+Accessibility: summary button has proper aria-expanded and aria-controls. Expanded region has appropriate role and label. Fully keyboard-operable.
+
+Include 3–6 placeholder items for now:
+
+ACME Dashboard (Data → decisions)
+
+Board Pitch Refresh (Reports & Decks)
+
+Startup Launch Microsite (Web/Web App)
+
+Add more placeholders as needed.
+
+Process
+
+Four steps: Discover → Draft → Iterate → Deliver
+
+One short sentence each; small icons OK.
+
+About
+
+3–4 sentences on approach and tools (Figma, Google Sheets, PowerPoint, Notion, HTML/CSS/JS).
+
+Small headshot placeholder (optional).
+
+Contact
+
+Short form (Name, Email, Message). Include direct email link and a scheduling link placeholder.
+
+Success state and error states are clear.
+
+Motion & interaction (CDN-based, no frameworks)
+
+Use GSAP (core + ScrollTrigger) via CDN for sequencing reveals and the portfolio expand/collapse height tween.
+
+Optional: a lightweight smooth scroll helper, but respect prefers-reduced-motion; if reduced, skip smooth scroll and complex tweens and use instant reveals.
+
+Animation style:
+
+Only transform/opacity; short durations (~0.3–0.6s).
+
+Section entrance: mask or fade + slight upshift; stagger children very lightly.
+
+Micro-interactions: button hover/press, link underline slides, focus rings visible.
+
+Hero: tasteful weight interpolation on the variable font (e.g., heavier at top → settles) if feasible without jank.
+
+Deep linking:
+
+Opening a portfolio item sets the hash (e.g., #proj-acme).
+
+Loading the page with a hash auto-opens that item and scrolls it into view accessibly.
+
+Accessibility
+
+Keyboard navigation: all interactive elements reachable; focus outlines clear; focus trapped only in modals (we prefer inline expansion, so no modal needed).
+
+Reduced motion: detect and switch to non-animated states.
+
+Color contrast: ensure all body text meets WCAG AA. Never use #76dd85 for small text on white.
+
+Images: informative alt text; decorative images marked appropriately.
+
+Performance & responsive behavior
+
+Performance budget:
+
+Keep total JS modest; only the libraries required.
+
+Optimize and lazy-load images; prefer AVIF/WebP with fallbacks.
+
+Defer non-critical scripts.
+
+Responsive:
+
+Mobile-first. Test iOS Safari and common Android sizes.
+
+Grid of screenshots collapses to 1–2 columns on small screens.
+
+Smoothness:
+
+Aim for 60fps animations; avoid layout-thrashing properties.
+
+Use ResizeObserver (or equivalent) so expanded panels resize if images load in.
+
+SEO & metadata
+
+Proper semantic headings (one h1 in hero, h2 per section).
+
+Meta description, Open Graph/Twitter tags, favicon/app icons.
+
+JSON-LD:
+
+Person (the freelancer)
+
+Service entries for each service
+
+CreativeWork for portfolio items (titles, brief descriptions)
+
+Robots and sitemap placeholders.
+
+Analytics & forms
+
+Lightweight analytics (e.g., Plausible) placeholder.
+
+Contact form: connect to a service like Formspree or EmailJS. Show success/error feedback.
+
+Structure & organization
+
+Organize assets (images) into a folder; use consistent thumbnail dimensions.
+
+Use CSS custom properties for colors, radii, spacing.
+
+Keep a single entry script for interactions and timelines.
+
+Provide a short README snippet (what to edit to add new portfolio items).
+
+Acceptance criteria (must pass)
+
+Visual style clearly echoes the Inter specimen’s minimal, type-first, long page with anchored nav and thin dividers.
+
+Portfolio items expand inline with smooth, accessible animation; hash updates; hash on load auto-opens matching item.
+
+Reduced-motion users get instant, non-animated transitions; no smooth scroll.
+
+Color usage follows contrast rules: #76dd85 never used as small text on white; OK on black or as a background with black text.
+
+Lighthouse (desktop) targets: Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 90 (with placeholder content).
+
+All interactive elements keyboard-operable and screen-reader friendly.
+
+Images are responsive and lazy-loaded; formats prefer AVIF/WebP.
