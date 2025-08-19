@@ -55,6 +55,62 @@ export function useGSAP() {
           ease: "power2.out"
         });
       }
+
+      // Services scroll animations
+      const serviceCards = document.querySelectorAll('.service-card');
+      serviceCards.forEach((card, index) => {
+        const serviceTitle = card.querySelector('h3');
+        const serviceDescription = card.querySelector('p');
+        const serviceIcon = card.querySelector('svg');
+        const serviceOutcomes = card.querySelectorAll('.service-outcome');
+
+        // Set initial states
+        window.gsap.set([serviceTitle, serviceDescription, serviceIcon], { 
+          opacity: 0, 
+          y: 50 
+        });
+        window.gsap.set(serviceOutcomes, { 
+          opacity: 0, 
+          y: 30 
+        });
+
+        // Create timeline for each service
+        const tl = window.gsap.timeline({
+          scrollTrigger: {
+            trigger: card,
+            start: "top 80%",
+            end: "bottom 20%",
+            toggleActions: "play none none reverse"
+          }
+        });
+
+        // Animate in sequence
+        tl.to(serviceIcon, {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          ease: "power2.out"
+        })
+        .to(serviceTitle, {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          ease: "power2.out"
+        }, "-=0.3")
+        .to(serviceDescription, {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          ease: "power2.out"
+        }, "-=0.4")
+        .to(serviceOutcomes, {
+          opacity: 1,
+          y: 0,
+          duration: 0.5,
+          stagger: 0.1,
+          ease: "power2.out"
+        }, "-=0.2");
+      });
     };
 
     setupAnimations();

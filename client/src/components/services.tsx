@@ -15,7 +15,7 @@ export default function Services() {
     },
     {
       icon: FileText,
-      title: "Reports & Decks",
+      title: "Presentation",
       description: "Board-ready presentations and pitch decks that tell a clear story.",
       outcomes: [
         "Narrative structure and flow",
@@ -26,7 +26,7 @@ export default function Services() {
     },
     {
       icon: Settings,
-      title: "Web & Web Apps",
+      title: "Application",
       description: "Small, fast marketing sites and MVPs from idea to shipped product.",
       outcomes: [
         "Marketing sites and landing pages",
@@ -38,30 +38,36 @@ export default function Services() {
   ];
 
   return (
-    <section id="services" className="py-20 px-6 border-t border-border">
-      <div className="max-w-[1040px] mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold mb-16 fade-up">Services</h2>
+    <section id="services" className="relative">
+      <div className="max-w-[800px] mx-auto px-6">
+        <div className="h-screen flex items-center justify-center">
+          <h2 className="text-4xl md:text-6xl font-bold text-center fade-up">Services</h2>
+        </div>
         
-        <div className="grid md:grid-cols-3 gap-8">
-          {services.map((service, index) => (
-            <div key={service.title} className="fade-up">
-              <div className="p-8 rounded-lg border border-border">
-                <div className="w-12 h-12 bg-accent rounded-lg mb-6 flex items-center justify-center">
-                  <service.icon className="w-6 h-6" />
-                </div>
-                
-                <h3 className="text-xl font-bold mb-4">{service.title}</h3>
-                <p className="text-muted-foreground mb-4">{service.description}</p>
-                
-                <ul className="text-sm space-y-2">
-                  {service.outcomes.map((outcome, idx) => (
-                    <li key={idx}>• {outcome}</li>
-                  ))}
-                </ul>
+        {services.map((service, index) => (
+          <div 
+            key={service.title} 
+            className="min-h-screen flex items-center justify-center py-20"
+            data-service={index}
+          >
+            <div className="text-center max-w-2xl service-card" data-index={index}>
+              <div className="mb-8">
+                <service.icon className="w-16 h-16 mx-auto mb-6 text-accent" strokeWidth={1} />
+              </div>
+              
+              <h3 className="text-5xl md:text-7xl font-bold mb-8 tracking-tight">{service.title}</h3>
+              <p className="text-xl md:text-2xl text-muted-foreground mb-12 leading-relaxed">{service.description}</p>
+              
+              <div className="space-y-4 text-lg">
+                {service.outcomes.map((outcome, idx) => (
+                  <div key={idx} className="opacity-70 service-outcome" data-outcome={idx}>
+                    {outcome}
+                  </div>
+                ))}
               </div>
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </div>
     </section>
   );
