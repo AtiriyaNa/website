@@ -105,27 +105,41 @@ export const DATA: Project[] = [
     cover: ddPage2,
     images: [
       ddPage2,
-      ddPage4,
+      ddPage4
+    ] 
+  },
+  { 
+    id: "design-highlights", 
+    category: "presentations", 
+    cover: ddPage5,
+    images: [
       ddPage5,
       ddPage14
     ] 
   },
   { 
-    id: "sportainment-analysis", 
+    id: "sportainment-overview", 
     category: "presentations", 
     cover: sPage2,
     images: [
       sPage2,
-      sPage3,
-      sPage9
+      sPage3
     ] 
   },
   { 
-    id: "sportainment-detailed", 
+    id: "sports-investment", 
     category: "presentations", 
-    cover: sPage10,
+    cover: sPage9,
     images: [
-      sPage10,
+      sPage9,
+      sPage10
+    ] 
+  },
+  { 
+    id: "league-analysis", 
+    category: "presentations", 
+    cover: sPage12,
+    images: [
       sPage12,
       sPage13
     ] 
