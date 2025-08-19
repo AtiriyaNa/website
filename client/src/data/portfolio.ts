@@ -28,6 +28,18 @@ import report3Page18 from '@assets/report-3_page-0018_1755619529874.jpg';
 import report3Page27 from '@assets/report-3_page-0027_1755619529874.jpg';
 import report3Page30 from '@assets/report-3_page-0030_1755619529874.jpg';
 
+// Presentation imports
+import ddPage2 from '@assets/DD Fashion Show_page-0002_1755621139337.jpg';
+import ddPage4 from '@assets/DD Fashion Show_page-0004_1755621139339.jpg';
+import ddPage5 from '@assets/DD Fashion Show_page-0005_1755621139339.jpg';
+import ddPage14 from '@assets/DD Fashion Show_page-0014_1755621139339.jpg';
+import sPage2 from '@assets/S_page-0002_1755621139340.jpg';
+import sPage3 from '@assets/S_page-0003_1755621139340.jpg';
+import sPage9 from '@assets/S_page-0009_1755621139341.jpg';
+import sPage10 from '@assets/S_page-0010_1755621139341.jpg';
+import sPage12 from '@assets/S_page-0012_1755621139341.jpg';
+import sPage13 from '@assets/S_page-0013_1755621139341.jpg';
+
 export const DATA: Project[] = [
   // Reports
   { 
@@ -88,50 +100,34 @@ export const DATA: Project[] = [
 
   // Presentations
   { 
-    id: "pitchdecka", 
+    id: "design-democracy", 
     category: "presentations", 
-    cover: "/portfolio-images/presentations/pitchdecka-cover.jpg",
+    cover: ddPage2,
     images: [
-      "/portfolio-images/presentations/pitchdecka-1.jpg",
-      "/portfolio-images/presentations/pitchdecka-2.jpg",
-      "/portfolio-images/presentations/pitchdecka-3.jpg"
+      ddPage2,
+      ddPage4,
+      ddPage5,
+      ddPage14
     ] 
   },
   { 
-    id: "brandguidea", 
+    id: "sportainment-analysis", 
     category: "presentations", 
-    cover: "/portfolio-images/presentations/brandguidea-cover.jpg",
+    cover: sPage2,
     images: [
-      "/portfolio-images/presentations/brandguidea-1.jpg",
-      "/portfolio-images/presentations/brandguidea-2.jpg",
-      "/portfolio-images/presentations/brandguidea-3.jpg"
+      sPage2,
+      sPage3,
+      sPage9
     ] 
   },
   { 
-    id: "salesdecka", 
+    id: "sportainment-detailed", 
     category: "presentations", 
-    cover: "/portfolio-images/presentations/salesdecka-cover.jpg",
+    cover: sPage10,
     images: [
-      "/portfolio-images/presentations/salesdecka-1.jpg",
-      "/portfolio-images/presentations/salesdecka-2.jpg"
-    ] 
-  },
-  { 
-    id: "keynote", 
-    category: "presentations", 
-    cover: "/portfolio-images/presentations/keynote-cover.jpg",
-    images: [
-      "/portfolio-images/presentations/keynote-1.jpg",
-      "/portfolio-images/presentations/keynote-2.jpg"
-    ] 
-  },
-  { 
-    id: "investor", 
-    category: "presentations", 
-    cover: "/portfolio-images/presentations/investor-cover.jpg",
-    images: [
-      "/portfolio-images/presentations/investor-1.jpg",
-      "/portfolio-images/presentations/investor-2.jpg"
+      sPage10,
+      sPage12,
+      sPage13
     ] 
   },
 
