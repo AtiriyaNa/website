@@ -44,15 +44,13 @@ export default function Navigation() {
       setTimeout(() => {
         const arrow = document.getElementById('contact-arrow');
         if (arrow) {
-          arrow.style.display = 'block';
-          arrow.style.opacity = '1';
+          arrow.classList.remove('hidden');
+          arrow.classList.add('animate-bounce');
           // Hide arrow after 3 seconds
           setTimeout(() => {
             if (arrow) {
-              arrow.style.opacity = '0';
-              setTimeout(() => {
-                if (arrow) arrow.style.display = 'none';
-              }, 300);
+              arrow.classList.add('hidden');
+              arrow.classList.remove('animate-bounce');
             }
           }, 3000);
         }
