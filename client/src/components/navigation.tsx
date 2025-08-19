@@ -52,31 +52,6 @@ export default function Navigation() {
         target.scrollIntoView({ behavior: 'auto', block: 'start' });
       }
       
-      // If Contact is clicked, show arrow pointing to button
-      if (targetId === 'hero') {
-        setTimeout(() => {
-          try {
-            const arrow = document.getElementById('contact-arrow');
-            if (arrow) {
-              arrow.classList.remove('hidden');
-              arrow.classList.add('animate-bounce');
-              // Hide arrow after 3 seconds
-              setTimeout(() => {
-                try {
-                  if (arrow) {
-                    arrow.classList.add('hidden');
-                    arrow.classList.remove('animate-bounce');
-                  }
-                } catch (err) {
-                  console.log('Error hiding arrow:', err);
-                }
-              }, 3000);
-            }
-          } catch (err) {
-            console.log('Error showing arrow:', err);
-          }
-        }, 1200);
-      }
     }
     
     setIsMobileMenuOpen(false);
