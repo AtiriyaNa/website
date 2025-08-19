@@ -7,50 +7,144 @@ export default function HeroServices() {
   const leftColRef = useRef<HTMLDivElement>(null);
   const rightColRef = useRef<HTMLDivElement>(null);
   const [activeService, setActiveService] = useState(0);
-  const [isThrottled, setIsThrottled] = useState(false);
+  const [scrollState, setScrollState] = useState<'normal' | 'frozen' | 'exiting'>('normal');
+  const [isTransitioning, setIsTransitioning] = useState(false);
 
   useEffect(() => {
     if (!sectionRef.current || !leftColRef.current || !rightColRef.current) return;
 
-    const handleWheel = (e: WheelEvent) => {
+    let leftCancel: (() => void) | null = null;
+    let rightCancel: (() => void) | null = null;
+
+    const enableParallax = () => {
+      if (!leftColRef.current || !rightColRef.current || !sectionRef.current) return;
+      
+      const leftAnimation = animate(
+        leftColRef.current,
+        { transform: ["translateY(0px)", "translateY(-40px)"] },
+        { ease: "linear" }
+      );
+
+      const rightAnimation = animate(
+        rightColRef.current,
+        { transform: ["translateY(0px)", "translateY(-25px)"] },
+        { ease: "linear" }
+      );
+
+      leftCancel = scroll(leftAnimation, {
+        target: sectionRef.current,
+        offset: ["start end", "end start"]
+      });
+
+      rightCancel = scroll(rightAnimation, {
+        target: sectionRef.current,
+        offset: ["start end", "end start"]
+      });
+    };
+
+    const disableParallax = () => {
+      if (leftCancel) leftCancel();
+      if (rightCancel) rightCancel();
+      leftCancel = null;
+      rightCancel = null;
+    };
+
+    const handleScroll = () => {
       const section = sectionRef.current;
-      if (!section || isThrottled) return;
+      if (!section || isTransitioning) return;
 
       const rect = section.getBoundingClientRect();
-      const isInView = rect.top <= 100 && rect.bottom >= window.innerHeight - 100;
-
-      if (isInView) {
-        e.preventDefault();
+      
+      // Precise trigger: freeze when section reaches top
+      if (scrollState === 'normal' && rect.top <= 0 && rect.bottom > window.innerHeight) {
+        setScrollState('frozen');
+        disableParallax();
         
-        // Throttle scroll events for smooth transitions
-        setIsThrottled(true);
-        setTimeout(() => setIsThrottled(false), 800); // 800ms per service
+        // Lock section in place
+        section.style.position = 'fixed';
+        section.style.top = '0';
+        section.style.left = '0';
+        section.style.right = '0';
+        section.style.zIndex = '10';
+        
+        // Prevent body scroll
+        document.body.style.overflow = 'hidden';
+      }
+    };
+
+    const handleWheel = (e: WheelEvent) => {
+      const section = sectionRef.current;
+      if (!section || isTransitioning) return;
+
+      if (scrollState === 'frozen') {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        setIsTransitioning(true);
         
         if (e.deltaY > 0) {
           // Scrolling down
-          setActiveService(prev => {
-            if (prev < 3) {
-              return prev + 1;
-            } else {
-              // Finished all services, continue scrolling
-              setTimeout(() => window.scrollBy(0, 300), 100);
-              return prev;
-            }
-          });
+          if (activeService < 3) {
+            setActiveService(prev => prev + 1);
+          } else {
+            // Exit freeze mode
+            setScrollState('exiting');
+            
+            // Restore section position
+            section.style.position = 'relative';
+            section.style.top = 'auto';
+            section.style.left = 'auto';
+            section.style.right = 'auto';
+            section.style.zIndex = 'auto';
+            
+            // Re-enable body scroll
+            document.body.style.overflow = 'auto';
+            
+            enableParallax();
+            
+            // Continue natural scroll
+            setTimeout(() => {
+              window.scrollBy(0, window.innerHeight);
+              setScrollState('normal');
+            }, 100);
+          }
         } else {
-          // Scrolling up  
-          setActiveService(prev => {
-            if (prev > 0) {
-              return prev - 1;
-            } else {
-              // Back to first service, continue scrolling
-              setTimeout(() => window.scrollBy(0, -300), 100);
-              return prev;
-            }
-          });
+          // Scrolling up
+          if (activeService > 0) {
+            setActiveService(prev => prev - 1);
+          } else {
+            // Exit freeze mode upward
+            setScrollState('exiting');
+            
+            // Restore section position
+            section.style.position = 'relative';
+            section.style.top = 'auto';
+            section.style.left = 'auto';
+            section.style.right = 'auto';
+            section.style.zIndex = 'auto';
+            
+            // Re-enable body scroll
+            document.body.style.overflow = 'auto';
+            
+            enableParallax();
+            
+            // Continue natural scroll
+            setTimeout(() => {
+              window.scrollBy(0, -window.innerHeight);
+              setScrollState('normal');
+              setActiveService(0);
+            }, 100);
+          }
         }
+        
+        setTimeout(() => setIsTransitioning(false), 600);
       }
     };
+
+    // Initialize with parallax enabled
+    if (scrollState === 'normal') {
+      enableParallax();
+    }
 
     // Parallax effect on left column (hero content)
     const leftAnimation = animate(
@@ -77,13 +171,28 @@ export default function HeroServices() {
       offset: ["start end", "end start"]
     });
 
-    // Add wheel event listener for scroll jacking
-    document.addEventListener('wheel', handleWheel, { passive: false });
+    // Add event listeners
+    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('wheel', handleWheel, { passive: false });
+    
+    // Initial call
+    handleScroll();
 
     return () => {
-      cancelLeft();
-      cancelRight();
-      document.removeEventListener('wheel', handleWheel);
+      disableParallax();
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('wheel', handleWheel);
+      
+      // Cleanup: restore normal state
+      if (sectionRef.current) {
+        const section = sectionRef.current;
+        section.style.position = 'relative';
+        section.style.top = 'auto';
+        section.style.left = 'auto';
+        section.style.right = 'auto';
+        section.style.zIndex = 'auto';
+      }
+      document.body.style.overflow = 'auto';
     };
   }, []);
 
