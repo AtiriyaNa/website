@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Database, BarChart3, Presentation, Globe } from "lucide-react";
+import Lottie from "lottie-react";
+import arrowAnimation from "@assets/43hTf9EROm_1755611865232.lottie";
 
 export default function HeroServices() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -124,42 +126,24 @@ export default function HeroServices() {
                   Book a 20-min intro
                 </a>
                 
-                {/* Pointing Arrow */}
+                {/* Pointing Lottie Arrow */}
                 {showArrow && (
                   <div 
-                    className={`absolute -top-16 -right-8 pointer-events-none transition-all duration-500 ${
-                      showArrow ? 'animate-bounce opacity-100' : 'opacity-0'
+                    className={`absolute -top-20 -right-12 pointer-events-none transition-all duration-500 ${
+                      showArrow ? 'opacity-100 scale-100' : 'opacity-0 scale-75'
                     }`}
                     style={{
-                      animation: showArrow ? 'bounceIn 0.6s ease-out, bounce 2s infinite 0.6s' : 'bounceOut 0.4s ease-in forwards'
+                      animation: showArrow ? 'bounceIn 0.6s ease-out' : 'bounceOut 0.4s ease-in forwards'
                     }}
                   >
                     <div className="relative">
-                      {/* Arrow pointing down-left */}
-                      <svg 
-                        width="60" 
-                        height="60" 
-                        viewBox="0 0 60 60" 
-                        className="text-green-400"
-                        style={{ color: '#76dd85' }}
-                      >
-                        <path 
-                          d="M20 15 L35 35 L15 35 Z" 
-                          fill="currentColor"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                        />
-                        <line 
-                          x1="27" 
-                          y1="20" 
-                          x2="27" 
-                          y2="35" 
-                          stroke="currentColor" 
-                          strokeWidth="3"
-                          strokeLinecap="round"
-                        />
-                      </svg>
-                      <div className="absolute -top-8 left-1/2 transform -translate-x-1/2 text-sm font-medium text-gray-700 whitespace-nowrap">
+                      <Lottie 
+                        animationData={arrowAnimation}
+                        loop={true}
+                        style={{ width: 100, height: 100 }}
+                        className="filter drop-shadow-lg"
+                      />
+                      <div className="absolute -top-6 left-1/2 transform -translate-x-1/2 text-sm font-bold text-white bg-green-500 px-3 py-1 rounded-full shadow-lg whitespace-nowrap">
                         Click here!
                       </div>
                     </div>
