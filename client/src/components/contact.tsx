@@ -8,10 +8,8 @@ export default function Contact() {
       <div className="max-w-[1040px] mx-auto">
         <div className="max-w-2xl mx-auto text-center">
           <div className="fade-up">
-            <h2 className="text-3xl md:text-4xl font-bold mb-8">Contact</h2>
-            
-            <div className="space-y-6">
-              <div className="flex items-center justify-center space-x-3">
+            <div className="flex items-center justify-center space-x-8">
+              <div className="flex items-center space-x-3">
                 <Mail className="w-5 h-5 text-muted-foreground" />
                 <a 
                   href="mailto:hello@example.com" 
@@ -21,7 +19,7 @@ export default function Contact() {
                 </a>
               </div>
               
-              <div className="flex items-center justify-center space-x-3">
+              <div className="flex items-center space-x-3">
                 <Calendar className="w-5 h-5 text-muted-foreground" />
                 <a 
                   href="#" 
