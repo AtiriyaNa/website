@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>Portfolio - Turning messy data and ideas into crisp deliverables</title>
+    <meta name="description" content="I help small teams turn messy data, deck ideas, and web concepts into crisp deliverables—fast and on brand.">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Portfolio - Turning messy data and ideas into crisp deliverables">
+    <meta property="og:description" content="I help small teams turn messy data, deck ideas, and web concepts into crisp deliverables—fast and on brand.">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Portfolio - Turning messy data and ideas into crisp deliverables">
+    <meta property="twitter:description" content="I help small teams turn messy data, deck ideas, and web concepts into crisp deliverables—fast and on brand.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    
+    <!-- Inter Variable Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Person",
+                "@id": "#person",
+                "name": "Portfolio Owner",
+                "jobTitle": "Data & Web Consultant",
+                "url": "https://example.com",
+                "sameAs": [],
+                "knowsAbout": ["Data Analysis", "Web Development", "Presentation Design"]
+            },
+            {
+                "@type": "Service",
+                "@id": "#data-service",
+                "serviceType": "Data Analysis",
+                "provider": {"@id": "#person"},
+                "description": "From messy spreadsheets to clean analysis and clear decisions"
+            },
+            {
+                "@type": "Service", 
+                "@id": "#reports-service",
+                "serviceType": "Report Design",
+                "provider": {"@id": "#person"},
+                "description": "Board-ready presentations and pitch decks"
+            },
+            {
+                "@type": "Service",
+                "@id": "#web-service", 
+                "serviceType": "Web Development",
+                "provider": {"@id": "#person"},
+                "description": "Small, fast marketing sites and MVPs"
+            }
+        ]
+    }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <!-- This is a replit script which adds a banner on the top of the page when opened in development mode outside the replit environment -->
+    <script type="text/javascript" src="https://replit.com/public/js/replit-dev-banner.js"></script>
+  </body>
+</html>
