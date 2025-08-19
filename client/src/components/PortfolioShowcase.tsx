@@ -2,6 +2,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 type Category = "reports" | "presentations" | "applications";
 
@@ -180,6 +181,33 @@ export default function PortfolioShowcase() {
 
   const categoryOrder: Category[] = ["reports", "presentations", "applications"];
 
+  // Navigation functions for jumping between categories
+  const jumpToNext = () => {
+    const currentIndex = categoryOrder.indexOf(activeCat);
+    const nextIndex = (currentIndex + 1) % categoryOrder.length;
+    const nextCat = categoryOrder[nextIndex];
+    setActiveCat(nextCat);
+    
+    // Scroll to the target category card
+    const targetCard = trackRef.current?.querySelector(`[data-cat="${nextCat}"]`) as HTMLElement;
+    if (targetCard && trackRef.current) {
+      targetCard.scrollIntoView({ behavior: 'smooth', inline: 'center' });
+    }
+  };
+
+  const jumpToPrev = () => {
+    const currentIndex = categoryOrder.indexOf(activeCat);
+    const prevIndex = (currentIndex - 1 + categoryOrder.length) % categoryOrder.length;
+    const prevCat = categoryOrder[prevIndex];
+    setActiveCat(prevCat);
+    
+    // Scroll to the target category card
+    const targetCard = trackRef.current?.querySelector(`[data-cat="${prevCat}"]`) as HTMLElement;
+    if (targetCard && trackRef.current) {
+      targetCard.scrollIntoView({ behavior: 'smooth', inline: 'center' });
+    }
+  };
+
   return (
     <section
       id="portfolio"
@@ -197,20 +225,52 @@ export default function PortfolioShowcase() {
 
         <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_420px] gap-8 md:gap-10 items-start">
           {/* LEFT: Category carousel */}
-          <div
-            ref={trackRef}
-            className="relative overflow-x-auto snap-x snap-mandatory flex gap-6 pb-4 -mx-4 px-4"
-          >
-            {categoryOrder.map((cat) => (
-              <CategoryCard
-                key={cat}
-                cat={cat}
-                items={groups[cat]}
-                open={open}
-                active={activeCat === cat}
-                onPickItem={(it) => setSelected(it)}
-              />
-            ))}
+          <div className="space-y-6">
+            <div
+              ref={trackRef}
+              className="relative overflow-x-auto snap-x snap-mandatory flex gap-6 pb-4 -mx-4 px-4"
+            >
+              {categoryOrder.map((cat) => (
+                <CategoryCard
+                  key={cat}
+                  cat={cat}
+                  items={groups[cat]}
+                  open={open}
+                  active={activeCat === cat}
+                  onPickItem={(it) => setSelected(it)}
+                />
+              ))}
+            </div>
+            
+            {/* Navigation arrows */}
+            <div className="flex justify-center items-center gap-4">
+              <button
+                onClick={jumpToPrev}
+                className="w-12 h-12 bg-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center hover:scale-105 focus:outline-none focus:ring-2 focus:ring-emerald-400"
+                title="Previous category"
+              >
+                <ChevronLeft className="w-6 h-6 text-neutral-800" strokeWidth={2} />
+              </button>
+              
+              <div className="flex gap-2">
+                {categoryOrder.map((cat) => (
+                  <div
+                    key={cat}
+                    className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                      activeCat === cat ? 'bg-white' : 'bg-white/40'
+                    }`}
+                  />
+                ))}
+              </div>
+              
+              <button
+                onClick={jumpToNext}
+                className="w-12 h-12 bg-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center hover:scale-105 focus:outline-none focus:ring-2 focus:ring-emerald-400"
+                title="Next category"
+              >
+                <ChevronRight className="w-6 h-6 text-neutral-800" strokeWidth={2} />
+              </button>
+            </div>
           </div>
 
           {/* RIGHT: Viewer */}
