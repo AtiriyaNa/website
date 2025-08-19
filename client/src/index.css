@@ -140,9 +140,9 @@
     position: fixed;
     left: 0;
     right: 0;
-    height: 1px;
+    height: 5px;
     background: var(--accent);
-    bottom: 120px; /* Position where footer starts */
+    bottom: 140px; /* Position a bit higher */
     transform: scaleX(0);
     transform-origin: center;
     z-index: 40;
