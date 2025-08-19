@@ -8,14 +8,17 @@ export default function HeroServices() {
   const [activeService, setActiveService] = useState(0);
   const activeServiceRef = useRef(0);
   const [showArrow, setShowArrow] = useState(false);
+  const [showBlur, setShowBlur] = useState(false);
 
   useEffect(() => {
     // Listen for booking arrow trigger
     const handleShowArrow = () => {
       setShowArrow(true);
-      // Hide arrow after 10 seconds
+      setShowBlur(true);
+      // Hide arrow and blur after 10 seconds
       setTimeout(() => {
         setShowArrow(false);
+        setShowBlur(false);
       }, 10000);
     };
 
@@ -103,7 +106,15 @@ export default function HeroServices() {
   ];
 
   return (
-    <section ref={sectionRef} id="hero-services" className="h-screen flex items-center justify-center px-6 border-t border-border">
+    <>
+      {/* Blur overlay for everything except the booking button */}
+      {showBlur && (
+        <div className="fixed inset-0 z-40 pointer-events-none transition-all duration-500">
+          <div className="absolute inset-0 bg-black/20 backdrop-blur-sm"></div>
+        </div>
+      )}
+      
+      <section ref={sectionRef} id="hero-services" className="h-screen flex items-center justify-center px-6 border-t border-border">
       <div className="max-w-[1100px] mx-auto w-full">
         <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center h-full">
           
@@ -118,7 +129,9 @@ export default function HeroServices() {
               <div className="relative">
                 <a 
                   href="#contact" 
-                  className="btn-primary inline-flex items-center justify-center px-8 py-4 focus-ring"
+                  className={`btn-primary inline-flex items-center justify-center px-8 py-4 focus-ring transition-all duration-500 ${
+                    showBlur ? 'relative z-50 ring-4 ring-green-400 ring-opacity-50 shadow-2xl scale-105' : ''
+                  }`}
                   id="booking-button"
                 >
                   Book a 20-min intro
@@ -221,5 +234,6 @@ export default function HeroServices() {
         </div>
       </div>
     </section>
+    </>
   );
 }
