@@ -8,36 +8,12 @@ export default function Services() {
   const cardsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!sectionRef.current || !titleRef.current || !cardsRef.current) return;
-
-    // Parallax effect on title section
-    const titleAnimation = animate(
-      titleRef.current,
-      { transform: ["translateY(0px)", "translateY(-40px)"] },
-      { ease: "linear" }
-    );
-
-    // Parallax effect on service cards - different speed
-    const cardsAnimation = animate(
-      cardsRef.current,
-      { transform: ["translateY(0px)", "translateY(-25px)"] },
-      { ease: "linear" }
-    );
-
-    // Track services section scroll progress
-    const cancelTitle = scroll(titleAnimation, {
-      target: sectionRef.current,
-      offset: ["start end", "end start"]
-    });
-
-    const cancelCards = scroll(cardsAnimation, {
-      target: sectionRef.current,
-      offset: ["start end", "end start"]
-    });
-
+    // PARALLAX SCROLL EFFECTS DISABLED FOR DEBUGGING
+    console.log('Services parallax effects disabled for scroll debugging');
+    
+    // No scroll effects applied
     return () => {
-      cancelTitle();
-      cancelCards();
+      // No cleanup needed
     };
   }, []);
   const services = [

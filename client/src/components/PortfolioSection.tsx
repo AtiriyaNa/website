@@ -16,83 +16,10 @@ export default function PortfolioSection() {
   const cardRefs = useRef<{ [key in Category]?: HTMLElement }>({});
   const openness = useSectionOpen(sectionRef);
 
-  // Scroll pinning effect
-  useEffect(() => {
-    if (!sectionRef.current) return;
-
-    let isPinned = false;
-    let exitTimer: NodeJS.Timeout | null = null;
-
-    const handleWheel = (e: WheelEvent) => {
-      const section = sectionRef.current;
-      if (!section) return;
-
-      const rect = section.getBoundingClientRect();
-      const viewHeight = window.innerHeight;
-      
-      // Check if section is in viewport (more precise detection)
-      const isInView = rect.top <= 100 && rect.bottom >= viewHeight - 100;
-      
-      if (isInView) {
-        e.preventDefault();
-        e.stopPropagation();
-        
-        if (!isPinned) {
-          isPinned = true;
-          // Pin the section by scrolling to its top
-          const offsetTop = section.offsetTop;
-          window.scrollTo({ top: offsetTop, behavior: 'smooth' });
-        }
-        
-        // Clear any existing exit timer
-        if (exitTimer) {
-          clearTimeout(exitTimer);
-        }
-        
-        // Set exit timer for deliberate scrolling
-        exitTimer = setTimeout(() => {
-          isPinned = false;
-          if (e.deltaY > 0) {
-            // Scroll down to next section
-            window.scrollBy({ top: viewHeight, behavior: 'smooth' });
-          } else {
-            // Scroll up to previous section
-            window.scrollBy({ top: -viewHeight, behavior: 'smooth' });
-          }
-        }, 800);
-      } else {
-        isPinned = false;
-        if (exitTimer) {
-          clearTimeout(exitTimer);
-          exitTimer = null;
-        }
-      }
-    };
-
-    const handleTouchStart = (e: TouchEvent) => {
-      // Prevent touch scrolling when section is pinned
-      const section = sectionRef.current;
-      if (!section) return;
-      
-      const rect = section.getBoundingClientRect();
-      const isInView = rect.top <= 100 && rect.bottom >= window.innerHeight - 100;
-      
-      if (isInView && isPinned) {
-        e.preventDefault();
-      }
-    };
-
-    document.addEventListener('wheel', handleWheel, { passive: false });
-    document.addEventListener('touchstart', handleTouchStart, { passive: false });
-
-    return () => {
-      document.removeEventListener('wheel', handleWheel);
-      document.removeEventListener('touchstart', handleTouchStart);
-      if (exitTimer) {
-        clearTimeout(exitTimer);
-      }
-    };
-  }, []);
+  // Scroll pinning effect - DISABLED FOR DEBUGGING
+  // useEffect(() => {
+  //   // All scroll functionality removed for debugging
+  // }, []);
 
   const switchCategory = (newCategory: Category) => {
     setActiveCategory(newCategory);

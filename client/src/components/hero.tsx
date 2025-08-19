@@ -7,36 +7,12 @@ export default function Hero() {
   const buttonsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!heroRef.current || !headlineRef.current || !buttonsRef.current) return;
-
-    // Parallax effect on hero headline - moves slower than scroll
-    const headlineAnimation = animate(
-      headlineRef.current,
-      { transform: ["translateY(0px)", "translateY(-50px)"] },
-      { ease: "linear" }
-    );
-
-    // Parallax effect on buttons - moves even slower
-    const buttonsAnimation = animate(
-      buttonsRef.current,
-      { transform: ["translateY(0px)", "translateY(-30px)"] },
-      { ease: "linear" }
-    );
-
-    // Track hero section scroll progress
-    const cancelHeadline = scroll(headlineAnimation, {
-      target: heroRef.current,
-      offset: ["start end", "end start"]
-    });
-
-    const cancelButtons = scroll(buttonsAnimation, {
-      target: heroRef.current,
-      offset: ["start end", "end start"]
-    });
-
+    // PARALLAX SCROLL EFFECTS DISABLED FOR DEBUGGING
+    console.log('Hero parallax effects disabled for scroll debugging');
+    
+    // No scroll effects applied
     return () => {
-      cancelHeadline();
-      cancelButtons();
+      // No cleanup needed
     };
   }, []);
 
