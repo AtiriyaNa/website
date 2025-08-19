@@ -3,7 +3,6 @@ import Navigation from "@/components/navigation";
 import Hero from "@/components/hero";
 import PortfolioSection from "@/components/portfolio-section";
 import Services from "@/components/process";
-import Contact from "@/components/contact";
 import { useGSAP } from "@/hooks/use-gsap";
 import { usePortfolio } from "@/hooks/use-portfolio";
 
@@ -22,7 +21,6 @@ export default function Portfolio() {
       <PortfolioSection />
       <Hero />
       <Services />
-      <Contact />
       
       {/* Footer */}
       <footer className="py-8 px-6 border-t border-border">

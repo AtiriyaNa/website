@@ -7,8 +7,7 @@ export default function Navigation() {
 
   const navItems = [
     { href: '#portfolio', label: 'Portfolio' },
-    { href: '#services', label: 'Services' },
-    { href: '#contact', label: 'Contact' }
+    { href: '#services', label: 'Services' }
   ];
 
   useEffect(() => {
