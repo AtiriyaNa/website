@@ -226,8 +226,8 @@ export default function HeroServices() {
               return (
                 <div 
                   key={service.title} 
-                  className={`flex items-start gap-4 sm:gap-6 group transition-all duration-700 ease-out ${
-                    isActive ? 'scale-105 opacity-100' : 'scale-100 opacity-60'
+                  className={`flex items-start gap-4 sm:gap-6 group transition-all duration-700 ease-out rounded-xl p-4 -m-4 ${
+                    isActive ? 'scale-105 opacity-100 bg-white/5 backdrop-blur-sm' : 'scale-100 opacity-60'
                   }`}
                   data-index={index}
                 >
@@ -250,7 +250,7 @@ export default function HeroServices() {
                   
                   <div className="flex-1 min-w-0">
                     <h3 className={`font-bold mb-2 sm:mb-3 tracking-tight transition-all duration-700 ease-out ${
-                      isActive ? 'text-xl sm:text-2xl lg:text-3xl text-green-500' : 'text-lg sm:text-xl'
+                      isActive ? 'text-xl sm:text-2xl lg:text-3xl' : 'text-lg sm:text-xl'
                     }`}>
                       {service.title}
                     </h3>
