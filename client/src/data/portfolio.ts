@@ -12,43 +12,48 @@ export const DATA: Project[] = [
   { 
     id: "dealflow", 
     category: "reports", 
-    cover: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
+    cover: "/portfolio-images/reports/dealflow-cover.jpg",
     images: [
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=900",
-      "https://images.unsplash.com/photo-1607863680198-23d4b2565df0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=900"
+      "/portfolio-images/reports/dealflow-1.jpg",
+      "/portfolio-images/reports/dealflow-2.jpg",
+      "/portfolio-images/reports/dealflow-3.jpg"
     ] 
   },
   { 
     id: "marketmap", 
     category: "reports", 
-    cover: "https://images.unsplash.com/photo-1607863680198-23d4b2565df0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
+    cover: "/portfolio-images/reports/marketmap-cover.jpg",
     images: [
-      "https://images.unsplash.com/photo-1607863680198-23d4b2565df0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=900",
-      "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=900"
+      "/portfolio-images/reports/marketmap-1.jpg",
+      "/portfolio-images/reports/marketmap-2.jpg",
+      "/portfolio-images/reports/marketmap-3.jpg"
     ] 
   },
   { 
     id: "analytics", 
     category: "reports", 
-    cover: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
+    cover: "/portfolio-images/reports/analytics-cover.jpg",
     images: [
-      "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=900"
+      "/portfolio-images/reports/analytics-1.jpg",
+      "/portfolio-images/reports/analytics-2.jpg"
     ] 
   },
   { 
     id: "financial", 
     category: "reports", 
-    cover: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
+    cover: "/portfolio-images/reports/financial-cover.jpg",
     images: [
-      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=900"
+      "/portfolio-images/reports/financial-1.jpg",
+      "/portfolio-images/reports/financial-2.jpg"
     ] 
   },
   { 
     id: "dashboard", 
     category: "reports", 
-    cover: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
+    cover: "/portfolio-images/reports/dashboard-cover.jpg",
     images: [
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=900"
+      "/portfolio-images/reports/dashboard-1.jpg",
+      "/portfolio-images/reports/dashboard-2.jpg"
     ] 
   },
 
@@ -56,43 +61,48 @@ export const DATA: Project[] = [
   { 
     id: "pitchdecka", 
     category: "presentations", 
-    cover: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
+    cover: "/portfolio-images/presentations/pitchdecka-cover.jpg",
     images: [
-      "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=900",
-      "https://images.unsplash.com/photo-1542744094-3a31f272c490?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=900"
+      "/portfolio-images/presentations/pitchdecka-1.jpg",
+      "/portfolio-images/presentations/pitchdecka-2.jpg",
+      "/portfolio-images/presentations/pitchdecka-3.jpg"
     ] 
   },
   { 
     id: "brandguidea", 
     category: "presentations", 
-    cover: "https://images.unsplash.com/photo-1542744094-3a31f272c490?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
+    cover: "/portfolio-images/presentations/brandguidea-cover.jpg",
     images: [
-      "https://images.unsplash.com/photo-1542744094-3a31f272c490?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=900",
-      "https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=900"
+      "/portfolio-images/presentations/brandguidea-1.jpg",
+      "/portfolio-images/presentations/brandguidea-2.jpg",
+      "/portfolio-images/presentations/brandguidea-3.jpg"
     ] 
   },
   { 
     id: "salesdecka", 
     category: "presentations", 
-    cover: "https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
+    cover: "/portfolio-images/presentations/salesdecka-cover.jpg",
     images: [
-      "https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=900"
+      "/portfolio-images/presentations/salesdecka-1.jpg",
+      "/portfolio-images/presentations/salesdecka-2.jpg"
     ] 
   },
   { 
     id: "keynote", 
     category: "presentations", 
-    cover: "https://images.unsplash.com/photo-1515378791036-0648a814c963?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
+    cover: "/portfolio-images/presentations/keynote-cover.jpg",
     images: [
-      "https://images.unsplash.com/photo-1515378791036-0648a814c963?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=900"
+      "/portfolio-images/presentations/keynote-1.jpg",
+      "/portfolio-images/presentations/keynote-2.jpg"
     ] 
   },
   { 
     id: "investor", 
     category: "presentations", 
-    cover: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
+    cover: "/portfolio-images/presentations/investor-cover.jpg",
     images: [
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=900"
+      "/portfolio-images/presentations/investor-1.jpg",
+      "/portfolio-images/presentations/investor-2.jpg"
     ] 
   },
 
@@ -100,43 +110,48 @@ export const DATA: Project[] = [
   { 
     id: "webapp", 
     category: "applications", 
-    cover: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
+    cover: "/portfolio-images/applications/webapp-cover.jpg",
     images: [
-      "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=900",
-      "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=900"
+      "/portfolio-images/applications/webapp-1.jpg",
+      "/portfolio-images/applications/webapp-2.jpg",
+      "/portfolio-images/applications/webapp-3.jpg"
     ] 
   },
   { 
     id: "saasapp", 
     category: "applications", 
-    cover: "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
+    cover: "/portfolio-images/applications/saasapp-cover.jpg",
     images: [
-      "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=900",
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=900"
+      "/portfolio-images/applications/saasapp-1.jpg",
+      "/portfolio-images/applications/saasapp-2.jpg",
+      "/portfolio-images/applications/saasapp-3.jpg"
     ] 
   },
   { 
     id: "mobile", 
     category: "applications", 
-    cover: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
+    cover: "/portfolio-images/applications/mobile-cover.jpg",
     images: [
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=900"
+      "/portfolio-images/applications/mobile-1.jpg",
+      "/portfolio-images/applications/mobile-2.jpg"
     ] 
   },
   { 
     id: "platform", 
     category: "applications", 
-    cover: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
+    cover: "/portfolio-images/applications/platform-cover.jpg",
     images: [
-      "https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=900"
+      "/portfolio-images/applications/platform-1.jpg",
+      "/portfolio-images/applications/platform-2.jpg"
     ] 
   },
   { 
     id: "dashboard-app", 
     category: "applications", 
-    cover: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
+    cover: "/portfolio-images/applications/dashboard-app-cover.jpg",
     images: [
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=900"
+      "/portfolio-images/applications/dashboard-app-1.jpg",
+      "/portfolio-images/applications/dashboard-app-2.jpg"
     ] 
   }
 ];
