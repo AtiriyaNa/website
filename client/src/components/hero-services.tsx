@@ -221,7 +221,7 @@ export default function HeroServices() {
 
           {/* Mobile Divider */}
           <div className="md:hidden w-full flex justify-center my-8">
-            <div className="h-px bg-border w-full max-w-xs"></div>
+            <div className="h-0.5 bg-gray-300 w-full max-w-xs"></div>
           </div>
 
           {/* Right Column - Services */}
