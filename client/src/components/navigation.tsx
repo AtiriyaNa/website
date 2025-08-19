@@ -1,59 +1,67 @@
+"use client";
+
 import { useState, useEffect } from "react";
+import type { MouseEvent } from "react";
 import { Menu, X } from "lucide-react";
 
 export default function Navigation() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('portfolio');
+  const [activeSection, setActiveSection] = useState("portfolio");
 
   const navItems = [
-    { href: '#portfolio', label: 'Portfolio' },
-    { href: '#services', label: 'Services' },
-    { href: '#hero', label: 'Contact' }
+    { href: "#portfolio", label: "Portfolio" },
+    { href: "#services", label: "Services" },
+    { href: "#hero", label: "Contact" },
   ];
 
   useEffect(() => {
-    const sections = document.querySelectorAll('section[id]');
-    
+    if (typeof window === "undefined" || typeof document === "undefined") return;
+
+    const sections = document.querySelectorAll<HTMLElement>("section[id]");
+
     const updateActiveNav = () => {
-      const scrollY = window.pageYOffset;
-      
-      sections.forEach(section => {
-        const htmlElement = section as HTMLElement;
-        const sectionTop = htmlElement.offsetTop - 100;
-        const sectionHeight = htmlElement.offsetHeight;
-        const sectionId = section.getAttribute('id');
-        
-        if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
-          setActiveSection(sectionId || '');
-        }
-      });
+      try {
+        const scrollY = window.scrollY;
+        sections.forEach((section) => {
+          const sectionTop = section.offsetTop - 100;
+          const sectionHeight = section.offsetHeight;
+          const sectionId = section.getAttribute("id") || "";
+          if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+            setActiveSection(sectionId);
+          }
+        });
+      } catch (err) {
+        // Helps expose the real error in Replit’s console
+        console.error("updateActiveNav failed:", err);
+      }
     };
 
-    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    window.addEventListener("scroll", updateActiveNav, { passive: true });
     updateActiveNav();
-    
-    return () => window.removeEventListener('scroll', updateActiveNav);
+    return () => window.removeEventListener("scroll", updateActiveNav);
   }, []);
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
+  const handleNavClick = (e: MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault();
+    if (typeof window === "undefined" || typeof document === "undefined") return;
+
     const target = document.getElementById(targetId);
-    
-    if (target) {
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      
-      if (!prefersReducedMotion && window.gsap) {
-        window.gsap.to(window, {
-          scrollTo: { y: target, offsetY: 80 },
-          duration: 0.8,
-          ease: "power2.out"
-        });
-      } else {
-        target.scrollIntoView({ behavior: 'auto', block: 'start' });
-      }
-      
+    if (!target) return;
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    try {
+      const y =
+        target.getBoundingClientRect().top + window.scrollY - 80; // offset for sticky nav
+      window.scrollTo({
+        top: y,
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+      });
+    } catch (err) {
+      console.error("scroll failed:", err);
+      target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
     }
-    
+
     setIsMobileMenuOpen(false);
   };
 
@@ -62,41 +70,41 @@ export default function Navigation() {
       <div className="max-w-[1040px] mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           <div className="font-bold text-lg">Atiriya Narayan</div>
-          
+
           <div className="hidden md:flex space-x-8">
-            {navItems.map(item => (
+            {navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item.href.substring(1))}
                 className={`link-underline focus-ring transition-colors duration-200 ${
-                  activeSection === item.href.substring(1) ? 'nav-link-active' : ''
+                  activeSection === item.href.substring(1) ? "nav-link-active" : ""
                 }`}
               >
                 {item.label}
               </a>
             ))}
           </div>
-          
+
           <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            onClick={() => setIsMobileMenuOpen((v) => !v)}
             className="md:hidden focus-ring p-2"
             aria-label="Toggle menu"
           >
             {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
-        
+
         {isMobileMenuOpen && (
           <div className="md:hidden mt-4 pt-4 border-t border-border">
             <div className="space-y-2">
-              {navItems.map(item => (
+              {navItems.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href.substring(1))}
                   className={`block py-2 link-underline focus-ring transition-colors duration-200 ${
-                    activeSection === item.href.substring(1) ? 'nav-link-active' : ''
+                    activeSection === item.href.substring(1) ? "nav-link-active" : ""
                   }`}
                 >
                   {item.label}
