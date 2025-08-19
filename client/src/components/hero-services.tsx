@@ -13,10 +13,10 @@ export default function HeroServices() {
     // Listen for booking highlight trigger
     const handleShowArrow = () => {
       setShowBlur(true);
-      // Hide blur after 10 seconds
+      // Hide blur after 7 seconds
       setTimeout(() => {
         setShowBlur(false);
-      }, 10000);
+      }, 7000);
     };
 
     window.addEventListener('showBookingArrow', handleShowArrow);
