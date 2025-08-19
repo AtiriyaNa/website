@@ -317,7 +317,7 @@ function CategoryCard({
     <div
       data-cat={cat}
       className={`snap-center shrink-0 rounded-2xl p-5 md:p-6 min-w-[280px] md:min-w-[360px] transition-colors duration-300
-      border ${active ? "bg-neutral-900 border-neutral-700 shadow-2xl" : "bg-neutral-900/70 border-neutral-800/60"}`}
+      border ${active ? "bg-neutral-900/60 border-neutral-700/50 shadow-xl" : "bg-neutral-900/40 border-neutral-800/40"}`}
     >
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-xl font-semibold text-white">{label}</h3>
@@ -349,7 +349,7 @@ function CategoryCard({
                 loading="lazy"
                 decoding="async"
                 className={`h-[150px] md:h-[180px] w-auto rounded-lg shadow-xl border
-                ${active ? "border-neutral-700" : "border-neutral-800 opacity-90"}`}
+                ${active ? "border-neutral-700/50" : "border-neutral-800/50 opacity-80"}`}
                 style={{
                   transform: `translate(${x}px, ${y}px) rotate(${r}deg)`,
                   transition: "transform 300ms ease, opacity 300ms ease",
@@ -360,7 +360,7 @@ function CategoryCard({
         })}
         {/* subtle vignette when active */}
         {active && (
-          <div className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-neutral-700/60 shadow-[inset_0_0_120px_rgba(0,0,0,0.35)]" />
+          <div className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-neutral-700/30 shadow-[inset_0_0_120px_rgba(0,0,0,0.15)]" />
         )}
       </div>
 
