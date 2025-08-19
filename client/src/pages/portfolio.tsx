@@ -19,8 +19,8 @@ export default function Portfolio() {
   return (
     <div className="font-inter antialiased text-black bg-white">
       <Navigation />
-      <PortfolioSection />
       <HeroServices />
+      <PortfolioSection />
       
       {/* Footer */}
       <footer className="py-8 px-6">
