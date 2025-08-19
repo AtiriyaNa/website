@@ -56,49 +56,48 @@ export function useGSAP() {
         });
       }
 
-      // Services carousel scroll animation
+      // Services scroll-jacking carousel
       const servicesSection = document.getElementById('services');
       const serviceCards = document.querySelectorAll('.service-card');
       
       if (servicesSection && serviceCards.length > 0) {
-        // Set initial positions and states
+        // Set initial states - first card highlighted
         serviceCards.forEach((card, index) => {
-          const offset = (index - 1) * 350; // Center the middle card
           window.gsap.set(card, {
-            x: offset,
-            scale: index === 1 ? 1 : 0.8,
-            opacity: index === 1 ? 1 : 0.6,
-            zIndex: index === 1 ? 10 : 1
+            scale: index === 0 ? 1.1 : 0.85,
+            opacity: index === 0 ? 1 : 0.5,
+            transformOrigin: "center center"
           });
         });
 
-        // Create carousel scroll trigger
-        window.gsap.to(serviceCards, {
-          x: (index) => {
-            // Calculate positions for each scroll stage
-            return `+=${-350 * 2}`; // Move all cards left by 2 positions
-          },
-          scale: 1,
-          opacity: 1,
-          ease: "none",
+        // Create scroll-jacking animation with pin
+        window.gsap.timeline({
           scrollTrigger: {
             trigger: servicesSection,
-            start: "top center",
-            end: "bottom center",
+            start: "top top",
+            end: "+=300%", // 3x the viewport height for 3 stages
+            pin: true, // Freeze the section
             scrub: 1,
             onUpdate: (self) => {
               const progress = self.progress;
               
+              // Determine which card should be highlighted based on progress
+              // 0-0.33: card 0, 0.33-0.66: card 1, 0.66-1: card 2
+              let activeIndex = 0;
+              if (progress > 0.66) {
+                activeIndex = 2;
+              } else if (progress > 0.33) {
+                activeIndex = 1;
+              }
+              
+              // Update each card's appearance
               serviceCards.forEach((card, index) => {
-                // Calculate which card should be highlighted based on scroll progress
-                const activeIndex = Math.round(progress * 2); // 0, 1, or 2
                 const isActive = index === activeIndex;
                 
                 window.gsap.to(card, {
-                  scale: isActive ? 1 : 0.8,
-                  opacity: isActive ? 1 : 0.6,
-                  zIndex: isActive ? 10 : 1,
-                  duration: 0.3,
+                  scale: isActive ? 1.1 : 0.85,
+                  opacity: isActive ? 1 : 0.5,
+                  duration: 0.5,
                   ease: "power2.out"
                 });
               });
