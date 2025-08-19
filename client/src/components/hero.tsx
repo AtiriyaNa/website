@@ -17,12 +17,6 @@ export default function Hero() {
             >
               Book a 20-min intro
             </a>
-            <a 
-              href="#portfolio" 
-              className="btn-secondary inline-flex items-center justify-center px-8 py-4 focus-ring"
-            >
-              See work
-            </a>
           </div>
         </div>
       </div>
