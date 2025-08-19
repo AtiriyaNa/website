@@ -108,6 +108,13 @@ export default function PortfolioSection() {
             </div>
           )}
         </div>
+        
+        {/* Footer text */}
+        <div className="mt-16 sm:mt-20 text-center">
+          <p className="text-xs text-white/60 font-light">
+            Developed by Atiriya Narayan. Updated Aug 2025
+          </p>
+        </div>
       </div>
 
       {/* Full-screen Image Viewer Modal */}
