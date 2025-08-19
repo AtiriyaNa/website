@@ -6,10 +6,19 @@ export default function HeroServices() {
   const leftColRef = useRef<HTMLDivElement>(null);
   const rightColRef = useRef<HTMLDivElement>(null);
   const [activeService, setActiveService] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
   const activeServiceRef = useRef(0);
   const [showBlur, setShowBlur] = useState(false);
 
   useEffect(() => {
+    // Check if mobile
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    
     // Listen for booking highlight trigger
     const handleShowArrow = () => {
       setShowBlur(true);
@@ -34,11 +43,13 @@ export default function HeroServices() {
     let touchStartTime = 0;
     
     const handleTouchStart = (e: TouchEvent) => {
+      if (window.innerWidth < 768) return; // Skip on mobile
       touchStartY = e.touches[0].clientY;
       touchStartTime = Date.now();
     };
     
     const handleTouchEnd = (e: TouchEvent) => {
+      if (window.innerWidth < 768) return; // Skip on mobile
       const touchEndY = e.changedTouches[0].clientY;
       const touchEndTime = Date.now();
       const touchDuration = touchEndTime - touchStartTime;
@@ -76,6 +87,7 @@ export default function HeroServices() {
             }
           }
           
+          
           setTimeout(() => {
             canScroll = true;
           }, 400);
@@ -84,6 +96,7 @@ export default function HeroServices() {
     };
 
     const handleWheel = (e: WheelEvent) => {
+      if (window.innerWidth < 768) return; // Skip on mobile
       const section = sectionRef.current;
       if (!section) return;
 
@@ -131,6 +144,7 @@ export default function HeroServices() {
 
     return () => {
       window.removeEventListener('showBookingArrow', handleShowArrow);
+      window.removeEventListener('resize', checkMobile);
       document.removeEventListener('wheel', handleWheel);
       document.removeEventListener('touchstart', handleTouchStart);
       document.removeEventListener('touchend', handleTouchEnd);
@@ -227,7 +241,7 @@ export default function HeroServices() {
           {/* Right Column - Services */}
           <div ref={rightColRef} className="space-y-4 sm:space-y-6 pl-0 md:pl-6 mt-8 md:mt-0">
             {services.map((service, index) => {
-              const isActive = activeService === index;
+              const isActive = isMobile ? true : activeService === index;
               return (
                 <div 
                   key={service.title} 
