@@ -25,7 +25,7 @@ export default function Hero() {
             id="hero-headline"
             className="text-4xl md:text-5xl lg:text-6xl font-bold mb-8 fade-up leading-tight tracking-tight"
           >
-            I help small teams turn messy data, deck ideas, and web concepts intocrisp deliverables — <span style={{color: '#76dd85'}} className="font-semibold">fast.</span>
+            I help small teams turn messy data, deck ideas, and web concepts into crisp deliverables — <span style={{color: '#76dd85'}} className="font-semibold">fast.</span>
           </h1>
           
           <div ref={buttonsRef} className="flex flex-col sm:flex-row items-center gap-4 fade-up relative">
