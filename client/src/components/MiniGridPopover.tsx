@@ -69,7 +69,7 @@ const MiniGridPopover = ({
             top: `${rect.top}px`
           }}
         >
-          <div className="grid grid-cols-3 gap-2 p-3 rounded-xl border border-neutral-800 shadow-2xl max-h-80 overflow-y-auto bg-[#ffffff]">
+          <div className="grid grid-cols-3 gap-2 p-3 rounded-xl border border-neutral-800 shadow-2xl max-h-80 overflow-y-auto bg-white/80">
             {projects.slice(0, 8).map((project) => (
               <button
                 key={project.id}
