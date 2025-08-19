@@ -111,12 +111,11 @@ export default function PortfolioSection() {
         
         {/* Footer text */}
         <div className="mt-16 sm:mt-20 text-center">
-          <p className="text-xs text-white/60 font-light">
+          <p className="text-xs pt-[0px] pb-[0px] mt-[0px] mb-[0px] ml-[-19px] mr-[-19px] text-[#ffffff] font-semibold">
             Developed by Atiriya Narayan. Updated Aug 2025
           </p>
         </div>
       </div>
-
       {/* Full-screen Image Viewer Modal */}
       <ImageViewerModal
         isOpen={imageViewerOpen}
