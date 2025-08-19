@@ -135,14 +135,14 @@
     @apply text-accent font-semibold;
   }
 
-  /* Scroll progress bar */
+  /* Scroll progress bar - replaces footer border */
   .progress {
     position: fixed;
     left: 0;
     right: 0;
-    height: 5px;
+    height: 1px;
     background: var(--accent);
-    bottom: 0;
+    bottom: 120px; /* Position where footer starts */
     transform: scaleX(0);
     transform-origin: center;
     z-index: 40;

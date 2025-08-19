@@ -34,7 +34,7 @@ export default function Portfolio() {
       <Services />
       
       {/* Footer */}
-      <footer className="py-8 px-6 border-t border-border">
+      <footer className="py-8 px-6">
         <div className="max-w-[1040px] mx-auto text-center text-muted-foreground text-sm">
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
             <a 
