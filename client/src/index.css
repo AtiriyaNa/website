@@ -135,27 +135,27 @@
     @apply text-accent font-semibold;
   }
 
-  /* Scroll progress bar - replaces footer border */
-  .progress {
-    position: fixed;
-    left: 0;
-    right: 0;
-    height: 5px;
-    background: var(--accent);
-    bottom: 140px; /* Position a bit higher */
-    transform: scaleX(0);
-    transform-origin: center;
-    z-index: 40;
-  }
-
-  /* Hide scrollbar */
+  /* Green colored scrollbar */
   html {
-    scrollbar-width: none; /* Firefox */
-    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) transparent;
   }
 
   html::-webkit-scrollbar {
-    display: none; /* Chrome, Safari, Opera */
+    width: 8px;
+  }
+
+  html::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  html::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 4px;
+  }
+
+  html::-webkit-scrollbar-thumb:hover {
+    background: hsl(from var(--accent) h s calc(l * 0.8));
   }
 
   /* Animation classes for GSAP */

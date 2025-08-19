@@ -15,19 +15,10 @@ export default function Portfolio() {
   useEffect(() => {
     // Add loaded class to body for any CSS transitions
     document.body.classList.add('loaded');
-    
-    // Initialize scroll progress bar
-    const progressBar = document.querySelector('.progress');
-    if (progressBar) {
-      // Progress bar representing page scroll
-      scroll(animate(progressBar, { scaleX: [0, 1] }, { ease: "linear" }));
-    }
   }, []);
 
   return (
     <div className="font-inter antialiased text-black bg-white">
-      {/* Scroll Progress Bar */}
-      <div className="progress"></div>
       <Navigation />
       <PortfolioSection />
       <Hero />
