@@ -77,12 +77,6 @@ export default function PortfolioSection() {
                           isActive={isActive}
                         />
                       </div>
-                      {/* Category heading */}
-                      <h3 className={`mt-4 text-xl font-semibold transition-colors duration-300 ${
-                        isActive ? 'text-white' : 'text-white/60'
-                      }`}>
-                        {categoryLabels[category]}
-                      </h3>
                     </div>
                   );
                 })}
