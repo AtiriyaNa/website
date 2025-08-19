@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Database, BarChart3, Presentation, Globe } from "lucide-react";
-import Lottie from "lottie-react";
-import arrowAnimationUrl from "@assets/43hTf9EROm_1755611865232.lottie?url";
+import { Database, BarChart3, Presentation, Globe, ArrowDownRight } from "lucide-react";
 
 export default function HeroServices() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -10,15 +8,6 @@ export default function HeroServices() {
   const [activeService, setActiveService] = useState(0);
   const activeServiceRef = useRef(0);
   const [showArrow, setShowArrow] = useState(false);
-  const [arrowAnimation, setArrowAnimation] = useState(null);
-
-  useEffect(() => {
-    // Load Lottie animation
-    fetch(arrowAnimationUrl)
-      .then(response => response.json())
-      .then(data => setArrowAnimation(data))
-      .catch(error => console.error('Error loading animation:', error));
-  }, []);
 
   useEffect(() => {
     // Listen for booking arrow trigger
@@ -135,8 +124,8 @@ export default function HeroServices() {
                   Book a 20-min intro
                 </a>
                 
-                {/* Pointing Lottie Arrow */}
-                {showArrow && arrowAnimation && (
+                {/* Pointing Arrow */}
+                {showArrow && (
                   <div 
                     className={`absolute -top-20 -right-12 pointer-events-none transition-all duration-500 ${
                       showArrow ? 'opacity-100 scale-100' : 'opacity-0 scale-75'
@@ -146,12 +135,12 @@ export default function HeroServices() {
                     }}
                   >
                     <div className="relative">
-                      <Lottie 
-                        animationData={arrowAnimation}
-                        loop={true}
-                        style={{ width: 100, height: 100 }}
-                        className="filter drop-shadow-lg"
-                      />
+                      <div className="animate-bounce">
+                        <ArrowDownRight 
+                          className="w-16 h-16 text-green-500 drop-shadow-lg" 
+                          strokeWidth={2}
+                        />
+                      </div>
                       <div className="absolute -top-6 left-1/2 transform -translate-x-1/2 text-sm font-bold text-white bg-green-500 px-3 py-1 rounded-full shadow-lg whitespace-nowrap">
                         Click here!
                       </div>
