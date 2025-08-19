@@ -179,7 +179,7 @@ export default function HeroServices() {
               I help small teams turn messy data, deck ideas, and web concepts into crisp deliverables — <span style={{color: '#76dd85'}} className="font-semibold">fast.</span>
             </h1>
             
-            <div className={`flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 transition-all duration-500 relative ${
+            <div className={`flex flex-col sm:flex-row items-center sm:items-center gap-4 sm:gap-6 transition-all duration-500 relative ${
               showBlur ? 'z-50' : ''
             }`}>
               {/* Glowing container background */}
@@ -192,7 +192,7 @@ export default function HeroServices() {
                 <div className="absolute inset-0 border-2 border-green-400 rounded-2xl animate-pulse shadow-lg shadow-green-400/50 -m-4"></div>
               )}
               
-              <div className="relative z-10">
+              <div className="w-full sm:w-auto flex flex-col sm:flex-row items-center gap-4 sm:gap-6 relative z-10">
                 <a 
                   href="#contact" 
                   className={`btn-primary inline-flex items-center justify-center px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base focus-ring transition-all duration-500 w-full sm:w-auto ${
@@ -202,20 +202,20 @@ export default function HeroServices() {
                 >
                   Book a 20-min intro
                 </a>
+                
+                <span className={`text-muted-foreground hidden sm:block self-center transition-all duration-500 ${
+                  showBlur ? 'scale-110' : ''
+                }`}>|</span>
+                
+                <a 
+                  href="mailto:atiriyana@gmail.com" 
+                  className={`btn-primary inline-flex items-center justify-center px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base focus-ring transition-all duration-500 w-full sm:w-auto ${
+                    showBlur ? 'scale-110 shadow-xl' : ''
+                  }`}
+                >
+                  atiriyana@gmail.com
+                </a>
               </div>
-              
-              <span className={`text-muted-foreground hidden sm:block self-center transition-all duration-500 relative z-10 ${
-                showBlur ? 'scale-110' : ''
-              }`}>|</span>
-              
-              <a 
-                href="mailto:atiriyana@gmail.com" 
-                className={`btn-primary inline-flex items-center justify-center px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base focus-ring transition-all duration-500 relative z-10 w-full sm:w-auto ${
-                  showBlur ? 'scale-110 shadow-xl' : ''
-                }`}
-              >
-                atiriyana@gmail.com
-              </a>
             </div>
           </div>
 
