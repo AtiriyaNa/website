@@ -5,10 +5,11 @@ interface CategoryCardProps {
   category: Category;
   openness: number;
   onClick: () => void;
+  onViewClick: () => void;
   isActive?: boolean;
 }
 
-const CategoryCard = ({ category, openness, onClick, isActive = false }: CategoryCardProps) => {
+const CategoryCard = ({ category, openness, onClick, onViewClick, isActive = false }: CategoryCardProps) => {
   const projects = getCategoryProjects(category);
   const covers = projects.slice(0, 5); // Up to 5 covers
 
@@ -24,12 +25,22 @@ const CategoryCard = ({ category, openness, onClick, isActive = false }: Categor
       whileHover={{ scale: 1.02 }}
       transition={{ duration: 0.2 }}
     >
-      <button
+      <div
         onClick={onClick}
-        className={`relative aspect-[2/3] w-80 rounded-2xl bg-neutral-900/80 border border-neutral-800 overflow-hidden transition-all duration-300 ${
+        className={`relative aspect-[2/3] w-80 rounded-2xl bg-neutral-900/80 border border-neutral-800 overflow-hidden transition-all duration-300 cursor-pointer ${
           isActive ? 'ring-2 ring-emerald-400 shadow-2xl' : 'hover:bg-neutral-900/90'
         }`}
       >
+        {/* View button in top right */}
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            onViewClick();
+          }}
+          className="absolute top-3 right-3 z-20 px-3 py-1 bg-white/20 hover:bg-white/40 backdrop-blur-sm rounded-full text-white text-xs font-medium transition-all hover:scale-105"
+        >
+          View
+        </button>
         {/* Bouquet effect */}
         <div className="absolute inset-4">
           {covers.map((project: Project, idx: number) => {
@@ -71,7 +82,7 @@ const CategoryCard = ({ category, openness, onClick, isActive = false }: Categor
 
         {/* Transparent overlay for better click target */}
         <div className="absolute inset-0 bg-transparent" />
-      </button>
+      </div>
     </motion.div>
   );
 };

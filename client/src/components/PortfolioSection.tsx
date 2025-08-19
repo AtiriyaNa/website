@@ -1,6 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
 import CategoryCard from './CategoryCard';
-import MiniGridPopover from './MiniGridPopover';
 import ViewerPanel from './ViewerPanel';
 import ImageViewerModal from './ImageViewerModal';
 import useSectionOpen from '../hooks/useSectionOpen';
@@ -9,8 +8,6 @@ import { CATEGORIES, getCategoryProjects, Project, Category } from '../data/port
 export default function PortfolioSection() {
   const [activeCategory, setActiveCategory] = useState<Category>('presentations'); // Start with middle
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [popoverOpen, setPopoverOpen] = useState(false);
-  const [popoverAnchor, setPopoverAnchor] = useState<HTMLElement | null>(null);
   const [imageViewerOpen, setImageViewerOpen] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const cardRefs = useRef<{ [key in Category]?: HTMLElement }>({});
@@ -23,25 +20,19 @@ export default function PortfolioSection() {
 
   const switchCategory = (newCategory: Category) => {
     setActiveCategory(newCategory);
-    setPopoverOpen(false);
     setSelectedProject(null);
   };
 
-  const handleCardClick = (category: Category, element: HTMLElement) => {
-    if (category === activeCategory) {
-      setPopoverAnchor(element);
-      setPopoverOpen(true);
-    } else {
-      switchCategory(category);
-    }
+  const handleCardClick = (category: Category) => {
+    switchCategory(category);
   };
 
   const handleProjectSelect = (project: Project) => {
     setSelectedProject(project);
-    setPopoverOpen(false);
   };
 
-  const handleViewAllClick = () => {
+  const handleViewClick = (category: Category) => {
+    setActiveCategory(category);
     setImageViewerOpen(true);
   };
 
@@ -81,7 +72,8 @@ export default function PortfolioSection() {
                         <CategoryCard
                           category={category}
                           openness={openness}
-                          onClick={() => handleCardClick(category, cardRefs.current[category]!)}
+                          onClick={() => handleCardClick(category)}
+                          onViewClick={() => handleViewClick(category)}
                           isActive={isActive}
                         />
                       </div>
@@ -109,17 +101,6 @@ export default function PortfolioSection() {
           )}
         </div>
       </div>
-
-      {/* Mini-grid popover */}
-      <MiniGridPopover
-        isOpen={popoverOpen}
-        onClose={() => setPopoverOpen(false)}
-        projects={activeProjects}
-        onProjectSelect={handleProjectSelect}
-        onViewAllClick={handleViewAllClick}
-        anchorElement={popoverAnchor}
-        position={CATEGORIES.indexOf(activeCategory) >= CATEGORIES.length - 1 ? 'left' : 'right'}
-      />
 
       {/* Full-screen Image Viewer Modal */}
       <ImageViewerModal
