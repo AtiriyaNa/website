@@ -38,33 +38,47 @@ export const DATA: Project[] = [
       report1Page7,
       report1Page8,
       report1Page10,
-      report1Page11,
-      report1Page14,
-      report1Page16
+      report1Page11
     ] 
   },
   { 
     id: "report-2", 
     category: "reports", 
-    cover: report2Page6,
+    cover: report1Page14,
     images: [
+      report1Page14,
+      report1Page16,
       report2Page6,
-      report2Page7,
-      report2Page10,
-      report2Page13,
-      report2Page16,
-      report2Page17,
-      report2Page23
+      report2Page7
     ] 
   },
   { 
     id: "report-3", 
     category: "reports", 
-    cover: report3Page3,
+    cover: report2Page10,
     images: [
+      report2Page10,
+      report2Page13,
+      report2Page16,
+      report2Page17
+    ] 
+  },
+  { 
+    id: "report-4", 
+    category: "reports", 
+    cover: report2Page23,
+    images: [
+      report2Page23,
       report3Page3,
       report3Page4,
-      report3Page6,
+      report3Page6
+    ] 
+  },
+  { 
+    id: "report-5", 
+    category: "reports", 
+    cover: report3Page12,
+    images: [
       report3Page12,
       report3Page18,
       report3Page27,
