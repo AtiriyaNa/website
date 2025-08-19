@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import CategoryCard from './CategoryCard';
 import MiniGridPopover from './MiniGridPopover';
 import ViewerPanel from './ViewerPanel';
+import ImageViewerModal from './ImageViewerModal';
 import useSectionOpen from '../hooks/useSectionOpen';
 import { CATEGORIES, getCategoryProjects, Project, Category } from '../data/portfolio';
 
@@ -10,6 +11,7 @@ export default function PortfolioSection() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [popoverOpen, setPopoverOpen] = useState(false);
   const [popoverAnchor, setPopoverAnchor] = useState<HTMLElement | null>(null);
+  const [imageViewerOpen, setImageViewerOpen] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const cardRefs = useRef<{ [key in Category]?: HTMLElement }>({});
   const openness = useSectionOpen(sectionRef);
@@ -112,6 +114,10 @@ export default function PortfolioSection() {
     setPopoverOpen(false);
   };
 
+  const handleViewAllClick = () => {
+    setImageViewerOpen(true);
+  };
+
   const activeProjects = getCategoryProjects(activeCategory);
 
   return (
@@ -181,8 +187,17 @@ export default function PortfolioSection() {
         onClose={() => setPopoverOpen(false)}
         projects={activeProjects}
         onProjectSelect={handleProjectSelect}
+        onViewAllClick={handleViewAllClick}
         anchorElement={popoverAnchor}
         position={CATEGORIES.indexOf(activeCategory) >= CATEGORIES.length - 1 ? 'left' : 'right'}
+      />
+
+      {/* Full-screen Image Viewer Modal */}
+      <ImageViewerModal
+        isOpen={imageViewerOpen}
+        onClose={() => setImageViewerOpen(false)}
+        projects={activeProjects}
+        category={activeCategory}
       />
     </section>
   );

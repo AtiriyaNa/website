@@ -7,6 +7,7 @@ interface MiniGridPopoverProps {
   onClose: () => void;
   projects: Project[];
   onProjectSelect: (project: Project) => void;
+  onViewAllClick: () => void;
   anchorElement: HTMLElement | null;
   position: 'left' | 'right';
 }
@@ -16,6 +17,7 @@ const MiniGridPopover = ({
   onClose, 
   projects, 
   onProjectSelect, 
+  onViewAllClick,
   anchorElement,
   position 
 }: MiniGridPopoverProps) => {
@@ -68,7 +70,7 @@ const MiniGridPopover = ({
           }}
         >
           <div className="grid grid-cols-3 gap-2 p-3 bg-neutral-900 rounded-xl border border-neutral-800 shadow-2xl max-h-80 overflow-y-auto">
-            {projects.map((project) => (
+            {projects.slice(0, 8).map((project) => (
               <button
                 key={project.id}
                 onClick={() => {
@@ -86,6 +88,17 @@ const MiniGridPopover = ({
                 />
               </button>
             ))}
+            
+            {/* View All button in 9th position */}
+            <button
+              onClick={() => {
+                onViewAllClick();
+                onClose();
+              }}
+              className="aspect-square w-16 rounded-md bg-emerald-600 hover:bg-emerald-500 flex items-center justify-center text-white text-xs font-semibold transition-all hover:scale-[1.03] focus-visible:ring-2 focus-visible:ring-emerald-400"
+            >
+              View
+            </button>
           </div>
         </motion.div>
       )}
