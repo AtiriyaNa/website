@@ -8,57 +8,10 @@ export default function HeroServices() {
   const [activeService, setActiveService] = useState(0);
   const activeServiceRef = useRef(0);
 
-  useEffect(() => {
-    if (!sectionRef.current) return;
-
-    let canScroll = true;
-
-    const handleWheel = (e: WheelEvent) => {
-      const section = sectionRef.current;
-      if (!section) return;
-
-      const rect = section.getBoundingClientRect();
-      const inView = rect.top <= 100 && rect.bottom >= window.innerHeight - 100;
-      
-      if (inView) {
-        e.preventDefault();
-        
-        if (!canScroll) return;
-        canScroll = false;
-        
-        if (e.deltaY > 0) {
-          // Scrolling down
-          if (activeServiceRef.current < 3) {
-            activeServiceRef.current += 1;
-            setActiveService(activeServiceRef.current);
-          } else {
-            // Allow natural scroll to portfolio section
-            canScroll = true;
-            return;
-          }
-        } else {
-          // Scrolling up
-          if (activeServiceRef.current > 0) {
-            activeServiceRef.current -= 1;
-            setActiveService(activeServiceRef.current);
-          } else {
-            // Exit and continue scroll
-            window.scrollBy(0, -500);
-          }
-        }
-        
-        setTimeout(() => {
-          canScroll = true;
-        }, 400);
-      }
-    };
-
-    document.addEventListener('wheel', handleWheel, { passive: false });
-
-    return () => {
-      document.removeEventListener('wheel', handleWheel);
-    };
-  }, []);
+  // Temporarily disabled scroll-jacking to allow normal portfolio access
+  // useEffect(() => {
+  //   // Scroll-jacking disabled for troubleshooting
+  // }, []);
 
   const services = [
     {
