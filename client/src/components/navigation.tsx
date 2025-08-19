@@ -62,7 +62,7 @@ export default function Navigation() {
     <nav id="nav" className="nav-sticky fixed top-0 left-0 right-0 z-50">
       <div className="max-w-[1040px] mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
-          <div className="font-bold text-lg">Portfolio</div>
+          <div className="font-bold text-lg">Atiriya Narayan</div>
           
           <div className="hidden md:flex space-x-8">
             {navItems.map(item => (
