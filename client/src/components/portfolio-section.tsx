@@ -1,6 +1,15 @@
 import { useState, useEffect, useRef } from "react";
 import { scroll, animate } from "motion";
-import { ExternalLink, FileText, Image as ImageIcon, Globe } from "lucide-react";
+import PortfolioPreview from "./PortfolioPreview";
+import PortfolioGrid from "./PortfolioGrid";
+
+interface PortfolioPage {
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+  placeholder?: string; // base64 tiny blur
+}
 
 interface PortfolioItem {
   id: string;
@@ -20,6 +29,8 @@ interface PortfolioItem {
     x: number;
     y: number;
   };
+  pages?: PortfolioPage[]; // For PDFs and multi-image items
+  tags?: string[]; // For metadata display
 }
 
 const portfolioItems: PortfolioItem[] = [
@@ -36,7 +47,28 @@ const portfolioItems: PortfolioItem[] = [
       src: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf",
       description: "Executive dashboard analytics that reduced reporting time by 75%"
     },
-    position: { x: 20, y: 30 }
+    position: { x: 20, y: 30 },
+    pages: [
+      {
+        src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=1200",
+        alt: "Dashboard overview cover page",
+        width: 1600,
+        height: 1200
+      },
+      {
+        src: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=1200",
+        alt: "Analytics metrics and KPIs",
+        width: 1600,
+        height: 1200
+      },
+      {
+        src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=1200",
+        alt: "Performance recommendations",
+        width: 1600,
+        height: 1200
+      }
+    ],
+    tags: ["Analytics", "Dashboard", "Reporting"]
   },
   {
     id: "board-pitch-deck",
@@ -51,7 +83,28 @@ const portfolioItems: PortfolioItem[] = [
       src: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf",
       description: "Series A pitch deck that secured $2.5M funding"
     },
-    position: { x: 250, y: 80 }
+    position: { x: 250, y: 80 },
+    pages: [
+      {
+        src: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=1200",
+        alt: "Pitch deck cover slide",
+        width: 1600,
+        height: 1200
+      },
+      {
+        src: "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=1200",
+        alt: "Market opportunity and traction",
+        width: 1600,
+        height: 1200
+      },
+      {
+        src: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=1200",
+        alt: "Financial projections",
+        width: 1600,
+        height: 1200
+      }
+    ],
+    tags: ["Pitch Deck", "Fundraising", "Strategy"]
   },
   {
     id: "startup-microsite",
@@ -97,7 +150,22 @@ const portfolioItems: PortfolioItem[] = [
       src: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf",
       description: "Comprehensive marketing analysis with conversion insights"
     },
-    position: { x: 50, y: 300 }
+    position: { x: 50, y: 300 },
+    pages: [
+      {
+        src: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=1200",
+        alt: "Marketing report executive summary",
+        width: 1600,
+        height: 1200
+      },
+      {
+        src: "https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=1200",
+        alt: "Campaign performance metrics",
+        width: 1600,
+        height: 1200
+      }
+    ],
+    tags: ["Marketing", "Analytics", "Performance"]
   },
   {
     id: "saas-demo-site",
@@ -133,8 +201,10 @@ const portfolioItems: PortfolioItem[] = [
 ];
 
 export default function PortfolioSection() {
-  const [selectedItem, setSelectedItem] = useState<PortfolioItem | null>(null);
+  const [activeItemId, setActiveItemId] = useState<string | null>(null);
+  const [currentPageIndex, setCurrentPageIndex] = useState(0);
   const [items, setItems] = useState(portfolioItems);
+  const selectedItem = activeItemId ? items.find(item => item.id === activeItemId) || null : null;
   const [isDragging, setIsDragging] = useState(false);
   const [draggedItem, setDraggedItem] = useState<PortfolioItem | null>(null);
   const dropZoneRef = useRef<HTMLDivElement>(null);
@@ -250,7 +320,8 @@ export default function PortfolioSection() {
   const handleDrop = (e: React.DragEvent) => {
     e.preventDefault();
     if (draggedItem) {
-      setSelectedItem(draggedItem);
+      setActiveItemId(draggedItem.id);
+      setCurrentPageIndex(0);
       // Add smooth transition
       setTimeout(() => {
         setIsDragging(false);
@@ -263,10 +334,21 @@ export default function PortfolioSection() {
   };
 
   const handleThumbnailClick = (item: PortfolioItem) => {
-    if (isMobile) {
-      setSelectedItem(item);
+    setActiveItemId(item.id);
+    setCurrentPageIndex(0);
+    
+    // Add snap animation for better UX
+    if (!prefersReducedMotion) {
+      // Could add snap animation here
     }
   };
+
+  const handlePageChange = (index: number) => {
+    setCurrentPageIndex(index);
+  };
+
+  // Respect reduced motion preference
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const handleThumbnailMove = (itemId: string, newPosition: { x: number; y: number }) => {
     setItems(items.map(item => 
@@ -274,83 +356,7 @@ export default function PortfolioSection() {
     ));
   };
 
-  const getContentTypeIcon = (type: string) => {
-    switch (type) {
-      case 'pdf': return FileText;
-      case 'image': return ImageIcon;
-      case 'web': return Globe;
-      default: return FileText;
-    }
-  };
 
-  const renderPreview = () => {
-    if (!selectedItem) {
-      return (
-        <div className="h-full flex flex-col items-center justify-center text-center px-8">
-          <div className="w-20 h-20 rounded-full bg-white/20 mb-6 flex items-center justify-center">
-            <FileText className="w-10 h-10 text-white" />
-          </div>
-          <h3 className="text-3xl font-bold text-white mb-4">Portfolio Preview</h3>
-          <p className="text-white/80 text-lg">
-            {isMobile ? 'Tap' : 'Drag'} a portfolio item here to view it
-          </p>
-        </div>
-      );
-    }
-
-    const Icon = getContentTypeIcon(selectedItem.type);
-
-    return (
-      <div className="h-full flex flex-col">
-        <div className="flex items-center justify-between p-6 border-b border-white/20">
-          <div className="flex items-center space-x-3">
-            <Icon className="w-5 h-5 text-white" />
-            <h3 className="text-xl font-bold text-white">{selectedItem.title}</h3>
-          </div>
-          
-          {selectedItem.type === 'web' && selectedItem.content.url && (
-            <a
-              href={selectedItem.content.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center space-x-2 px-4 py-2 bg-white/20 rounded-lg text-white hover:bg-white/30 transition-colors"
-            >
-              <ExternalLink className="w-4 h-4" />
-              <span>Open Live Site</span>
-            </a>
-          )}
-        </div>
-
-        <div className="flex-1 p-6">
-          <p className="text-white/90 mb-6">{selectedItem.content.description}</p>
-          
-          {selectedItem.type === 'pdf' && (
-            <iframe
-              src={selectedItem.content.src}
-              className="w-full h-96 rounded-lg border border-white/20"
-              title={selectedItem.title}
-            />
-          )}
-          
-          {selectedItem.type === 'image' && (
-            <img
-              src={selectedItem.content.src}
-              alt={selectedItem.title}
-              className="w-full h-auto rounded-lg shadow-lg"
-            />
-          )}
-          
-          {selectedItem.type === 'web' && (
-            <img
-              src={selectedItem.content.src}
-              alt={selectedItem.title}
-              className="w-full h-auto rounded-lg shadow-lg"
-            />
-          )}
-        </div>
-      </div>
-    );
-  };
 
   return (
     <section ref={sectionRef} id="portfolio" className="min-h-screen pt-24 relative" style={{ backgroundColor: '#76dd85' }}>
@@ -361,74 +367,36 @@ export default function PortfolioSection() {
 
         <div ref={gridRef} className="grid lg:grid-cols-2 gap-8 h-[70vh]">
           {/* Preview Area */}
+          {/* Preview Area */}
           <div
             ref={dropZoneRef}
             onDragOver={handleDragOver}
             onDrop={handleDrop}
-            className={`bg-black/10 rounded-xl border-2 border-dashed transition-all duration-200 ${
-              isDragging 
-                ? 'border-white bg-white/10 scale-105' 
-                : 'border-white/40'
-            }`}
           >
-            {renderPreview()}
+            <PortfolioPreview
+              selectedItem={selectedItem}
+              currentPageIndex={currentPageIndex}
+              onPageChange={handlePageChange}
+              isDropping={isDragging}
+            />
           </div>
 
           {/* Thumbnails Grid */}
-          <div className="relative bg-white/10 rounded-xl p-6 overflow-hidden">
-            <div className="absolute inset-0 p-6">
-              {items.map((item) => {
-                const Icon = getContentTypeIcon(item.type);
-                
-                return (
-                  <div
-                    key={item.id}
-                    draggable={!isMobile}
-                    onDragStart={(e) => handleDragStart(e, item)}
-                    onDragEnd={handleDragEnd}
-                    onClick={() => handleThumbnailClick(item)}
-                    className={`absolute cursor-pointer group transition-all duration-200 ${
-                      isMobile ? 'hover:scale-105' : ''
-                    } ${
-                      draggedItem?.id === item.id ? 'opacity-50' : 'hover:scale-110'
-                    }`}
-                    style={{
-                      left: `${item.position.x}px`,
-                      top: `${item.position.y}px`,
-                      width: '140px',
-                      height: '100px'
-                    }}
-                  >
-                    <div className="relative w-full h-full rounded-lg overflow-hidden bg-white shadow-lg group-hover:shadow-xl transition-all duration-200">
-                      <img
-                        src={item.thumbnail.src}
-                        alt={item.thumbnail.alt}
-                        className="w-full h-full object-cover"
-                        loading="lazy"
-                      />
-                      
-                      {/* Type indicator */}
-                      <div className="absolute top-2 right-2 w-6 h-6 bg-black/70 rounded-full flex items-center justify-center">
-                        <Icon className="w-3 h-3 text-white" />
-                      </div>
-                      
-                      {/* Title overlay */}
-                      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-2">
-                        <p className="text-white text-xs font-medium truncate">
-                          {item.title}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+          <PortfolioGrid
+            items={items}
+            draggedItem={draggedItem}
+            isDragging={isDragging}
+            isMobile={isMobile}
+            onDragStart={handleDragStart}
+            onDragEnd={handleDragEnd}
+            onThumbnailClick={handleThumbnailClick}
+            onItemMove={handleThumbnailMove}
+          />
         </div>
         
         {isMobile && (
           <div className="mt-6 text-center">
-            <p className="text-white/70 text-sm">Tap any thumbnail to preview it on the left</p>
+            <p className="text-white/70 text-sm">Tap any thumbnail to preview it</p>
           </div>
         )}
       </div>
