@@ -10,13 +10,11 @@ export default function HeroServices() {
   const [showBlur, setShowBlur] = useState(false);
 
   useEffect(() => {
-    // Listen for booking arrow trigger
+    // Listen for booking highlight trigger
     const handleShowArrow = () => {
-      setShowArrow(true);
       setShowBlur(true);
-      // Hide arrow and blur after 10 seconds
+      // Hide blur after 10 seconds
       setTimeout(() => {
-        setShowArrow(false);
         setShowBlur(false);
       }, 10000);
     };
