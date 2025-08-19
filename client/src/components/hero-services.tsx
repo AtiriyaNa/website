@@ -179,7 +179,7 @@ export default function HeroServices() {
               I help small teams turn messy data, deck ideas, and web concepts into crisp deliverables — <span style={{color: '#76dd85'}} className="font-semibold">fast.</span>
             </h1>
             
-            <div className={`flex flex-col items-start gap-4 sm:gap-6 transition-all duration-500 relative ${
+            <div className={`flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 transition-all duration-500 relative ${
               showBlur ? 'z-50' : ''
             }`}>
               {/* Glowing container background */}
