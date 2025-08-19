@@ -11,77 +11,61 @@ export default function HeroServices() {
   useEffect(() => {
     if (!sectionRef.current) return;
 
-    let lastScrollTime = 0;
-    const scrollDelay = 1000; // 1 second per service
+    let canScroll = true;
 
     const handleWheel = (e: WheelEvent) => {
       const section = sectionRef.current;
       if (!section) return;
 
       const rect = section.getBoundingClientRect();
-      const sectionTop = rect.top;
-      const sectionBottom = rect.bottom;
-      const windowHeight = window.innerHeight;
+      const inView = rect.top <= 100 && rect.bottom >= window.innerHeight - 100;
       
-      // Check if section is in viewport and should be locked
-      const shouldLock = sectionTop <= 50 && sectionBottom >= windowHeight - 50;
+      console.log('Wheel event:', { inView, top: rect.top, bottom: rect.bottom, activeService });
       
-      if (shouldLock) {
+      if (inView) {
         e.preventDefault();
-        e.stopPropagation();
         
-        const now = Date.now();
-        if (now - lastScrollTime < scrollDelay) return; // Throttle
+        if (!canScroll) return;
+        canScroll = false;
         
-        lastScrollTime = now;
-        setIsLocked(true);
+        console.log('Processing scroll, deltaY:', e.deltaY);
         
         if (e.deltaY > 0) {
           // Scrolling down
-          setActiveService(prev => {
-            if (prev < 3) {
-              return prev + 1;
-            } else {
-              // Exit - allow scroll to continue
-              setIsLocked(false);
-              setTimeout(() => {
-                window.scrollTo({
-                  top: window.pageYOffset + windowHeight,
-                  behavior: 'smooth'
-                });
-              }, 200);
-              return prev;
-            }
-          });
+          console.log('Scrolling down, current service:', activeService);
+          if (activeService < 3) {
+            setActiveService(activeService + 1);
+            console.log('Set service to:', activeService + 1);
+          } else {
+            console.log('Exiting section');
+            // Exit and continue scroll
+            window.scrollBy(0, 500);
+          }
         } else {
           // Scrolling up
-          setActiveService(prev => {
-            if (prev > 0) {
-              return prev - 1;
-            } else {
-              // Exit - allow scroll to continue
-              setIsLocked(false);
-              setTimeout(() => {
-                window.scrollTo({
-                  top: window.pageYOffset - windowHeight,
-                  behavior: 'smooth'
-                });
-              }, 200);
-              return prev;
-            }
-          });
+          console.log('Scrolling up, current service:', activeService);
+          if (activeService > 0) {
+            setActiveService(activeService - 1);
+            console.log('Set service to:', activeService - 1);
+          } else {
+            console.log('Exiting section upward');
+            // Exit and continue scroll
+            window.scrollBy(0, -500);
+          }
         }
-      } else {
-        setIsLocked(false);
+        
+        setTimeout(() => {
+          canScroll = true;
+        }, 800);
       }
     };
 
-    window.addEventListener('wheel', handleWheel, { passive: false });
+    document.addEventListener('wheel', handleWheel, { passive: false });
 
     return () => {
-      window.removeEventListener('wheel', handleWheel);
+      document.removeEventListener('wheel', handleWheel);
     };
-  }, []);
+  }, [activeService]);
 
   const services = [
     {
