@@ -6,7 +6,7 @@ export default function HeroServices() {
   const leftColRef = useRef<HTMLDivElement>(null);
   const rightColRef = useRef<HTMLDivElement>(null);
   const [activeService, setActiveService] = useState(0);
-  const [isLocked, setIsLocked] = useState(false);
+  const activeServiceRef = useRef(0);
 
   useEffect(() => {
     if (!sectionRef.current) return;
@@ -20,35 +20,27 @@ export default function HeroServices() {
       const rect = section.getBoundingClientRect();
       const inView = rect.top <= 100 && rect.bottom >= window.innerHeight - 100;
       
-      console.log('Wheel event:', { inView, top: rect.top, bottom: rect.bottom, activeService });
-      
       if (inView) {
         e.preventDefault();
         
         if (!canScroll) return;
         canScroll = false;
         
-        console.log('Processing scroll, deltaY:', e.deltaY);
-        
         if (e.deltaY > 0) {
           // Scrolling down
-          console.log('Scrolling down, current service:', activeService);
-          if (activeService < 3) {
-            setActiveService(activeService + 1);
-            console.log('Set service to:', activeService + 1);
+          if (activeServiceRef.current < 3) {
+            activeServiceRef.current += 1;
+            setActiveService(activeServiceRef.current);
           } else {
-            console.log('Exiting section');
             // Exit and continue scroll
             window.scrollBy(0, 500);
           }
         } else {
           // Scrolling up
-          console.log('Scrolling up, current service:', activeService);
-          if (activeService > 0) {
-            setActiveService(activeService - 1);
-            console.log('Set service to:', activeService - 1);
+          if (activeServiceRef.current > 0) {
+            activeServiceRef.current -= 1;
+            setActiveService(activeServiceRef.current);
           } else {
-            console.log('Exiting section upward');
             // Exit and continue scroll
             window.scrollBy(0, -500);
           }
@@ -65,7 +57,7 @@ export default function HeroServices() {
     return () => {
       document.removeEventListener('wheel', handleWheel);
     };
-  }, [activeService]);
+  }, []);
 
   const services = [
     {
