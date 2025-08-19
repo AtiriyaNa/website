@@ -193,7 +193,7 @@ export default function HeroServices() {
                   
                   <div className="flex-1 min-w-0">
                     <h3 className={`font-bold mb-3 tracking-tight transition-all duration-700 ease-out ${
-                      isActive ? 'text-2xl lg:text-3xl' : 'text-xl'
+                      isActive ? 'text-2xl lg:text-3xl text-green-500' : 'text-xl'
                     }`}>
                       {service.title}
                     </h3>
