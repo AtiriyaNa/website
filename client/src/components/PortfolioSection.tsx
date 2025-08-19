@@ -1,6 +1,4 @@
 import { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
 import CategoryCard from './CategoryCard';
 import MiniGridPopover from './MiniGridPopover';
 import ViewerPanel from './ViewerPanel';
@@ -12,8 +10,6 @@ export default function PortfolioSection() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [popoverOpen, setPopoverOpen] = useState(false);
   const [popoverAnchor, setPopoverAnchor] = useState<HTMLElement | null>(null);
-  const [direction, setDirection] = useState(0);
-
   const sectionRef = useRef<HTMLElement>(null);
   const cardRefs = useRef<{ [key in Category]?: HTMLElement }>({});
   const openness = useSectionOpen(sectionRef);
@@ -61,25 +57,10 @@ export default function PortfolioSection() {
     };
   }, []);
 
-  const currentIndex = CATEGORIES.indexOf(activeCategory);
-
   const switchCategory = (newCategory: Category) => {
-    const newIndex = CATEGORIES.indexOf(newCategory);
-    const currentIndex = CATEGORIES.indexOf(activeCategory);
-    setDirection(newIndex > currentIndex ? 1 : -1);
     setActiveCategory(newCategory);
     setPopoverOpen(false);
     setSelectedProject(null);
-  };
-
-  const nextCategory = () => {
-    const nextIndex = (currentIndex + 1) % CATEGORIES.length;
-    switchCategory(CATEGORIES[nextIndex]);
-  };
-
-  const prevCategory = () => {
-    const prevIndex = (currentIndex - 1 + CATEGORIES.length) % CATEGORIES.length;
-    switchCategory(CATEGORIES[prevIndex]);
   };
 
   const handleCardClick = (category: Category, element: HTMLElement) => {
@@ -106,78 +87,46 @@ export default function PortfolioSection() {
         </div>
 
         <div className="flex flex-col lg:flex-row gap-8 min-h-[600px]">
-          {/* Left: Carousel */}
+          {/* Left: Static Cards */}
           <div className="flex-1 flex flex-col">
-            <div className="relative flex-1 flex items-center justify-center">
-              {/* Navigation buttons */}
-              <button
-                onClick={prevCategory}
-                className="absolute left-4 z-10 w-12 h-12 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center text-white transition-colors focus-visible:ring-2 focus-visible:ring-emerald-400"
-              >
-                <ChevronLeft className="w-6 h-6" />
-              </button>
-
-              <button
-                onClick={nextCategory}
-                className="absolute right-4 z-10 w-12 h-12 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center text-white transition-colors focus-visible:ring-2 focus-visible:ring-emerald-400"
-              >
-                <ChevronRight className="w-6 h-6" />
-              </button>
-
-              {/* Animated category cards */}
-              <div className="relative w-full flex justify-center overflow-hidden">
-                <AnimatePresence mode="wait" custom={direction}>
-                  <motion.div
-                    key={activeCategory}
-                    custom={direction}
-                    initial={{ x: direction > 0 ? '100%' : '-100%', opacity: 0 }}
-                    animate={{ x: '0%', opacity: 1 }}
-                    exit={{ x: direction > 0 ? '-100%' : '100%', opacity: 0 }}
-                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                    className="flex space-x-8 justify-center"
-                  >
-                    {CATEGORIES.map((category: Category) => {
-                      const isActive = category === activeCategory;
-                      const cardElement = cardRefs.current[category];
-                      
-                      return (
-                        <div
-                          key={category}
-                          className={`transition-all duration-300 ${
-                            isActive ? 'scale-100 opacity-100' : 'scale-75 opacity-50'
-                          }`}
-                        >
-                          <div
-                            ref={(el) => {
-                              if (el) cardRefs.current[category] = el;
-                            }}
-                          >
-                            <CategoryCard
-                              category={category}
-                              openness={openness}
-                              onClick={() => handleCardClick(category, cardRefs.current[category]!)}
-                              isActive={isActive}
-                            />
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </motion.div>
-                </AnimatePresence>
+            <div className="flex-1 flex items-center justify-center">
+              {/* Static category cards */}
+              <div className="flex space-x-8 justify-center">
+                {CATEGORIES.map((category: Category) => {
+                  const isActive = category === activeCategory;
+                  const categoryLabels = {
+                    reports: 'Reports',
+                    presentations: 'Presentations', 
+                    applications: 'Applications'
+                  };
+                  
+                  return (
+                    <div key={category} className="flex flex-col items-center">
+                      <div
+                        className={`transition-all duration-300 cursor-pointer ${
+                          isActive ? 'scale-100 opacity-100' : 'scale-90 opacity-70 hover:opacity-85'
+                        }`}
+                        ref={(el) => {
+                          if (el) cardRefs.current[category] = el;
+                        }}
+                      >
+                        <CategoryCard
+                          category={category}
+                          openness={openness}
+                          onClick={() => handleCardClick(category, cardRefs.current[category]!)}
+                          isActive={isActive}
+                        />
+                      </div>
+                      {/* Category heading */}
+                      <h3 className={`mt-4 text-xl font-semibold transition-colors duration-300 ${
+                        isActive ? 'text-white' : 'text-white/60'
+                      }`}>
+                        {categoryLabels[category]}
+                      </h3>
+                    </div>
+                  );
+                })}
               </div>
-            </div>
-
-            {/* Dots indicator */}
-            <div className="flex justify-center space-x-2 mt-8">
-              {CATEGORIES.map((category: Category, index: number) => (
-                <button
-                  key={category}
-                  onClick={() => switchCategory(category)}
-                  className={`w-3 h-3 rounded-full transition-colors focus-visible:ring-2 focus-visible:ring-emerald-400 ${
-                    category === activeCategory ? 'bg-white' : 'bg-white/40'
-                  }`}
-                />
-              ))}
             </div>
           </div>
 
@@ -198,7 +147,7 @@ export default function PortfolioSection() {
         projects={activeProjects}
         onProjectSelect={handleProjectSelect}
         anchorElement={popoverAnchor}
-        position={currentIndex >= CATEGORIES.length - 1 ? 'left' : 'right'}
+        position={CATEGORIES.indexOf(activeCategory) >= CATEGORIES.length - 1 ? 'left' : 'right'}
       />
     </section>
   );
