@@ -87,8 +87,8 @@ const CategoryCard = ({ category, openness, onClick, onViewClick, isActive = fal
         </div>
 
         {/* Category description text */}
-        <div className="absolute bottom-4 left-4 right-4">
-          <p className="text-white/90 text-sm font-medium text-center leading-relaxed">
+        <div className="absolute top-12 left-4 right-12">
+          <p className="text-white/90 text-sm font-medium leading-relaxed">
             {categoryDescriptions[category]}
           </p>
         </div>
