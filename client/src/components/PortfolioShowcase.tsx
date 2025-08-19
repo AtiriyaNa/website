@@ -261,9 +261,6 @@ function CategoryCard({
     >
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-xl font-semibold text-white">{label}</h3>
-        <span className="text-[10px] uppercase tracking-wide text-neutral-400">
-          {items.length} items
-        </span>
       </div>
 
       <div className="relative h-[220px] md:h-[260px]">
