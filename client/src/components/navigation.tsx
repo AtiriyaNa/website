@@ -7,7 +7,8 @@ export default function Navigation() {
 
   const navItems = [
     { href: '#portfolio', label: 'Portfolio' },
-    { href: '#services', label: 'Services' }
+    { href: '#services', label: 'Services' },
+    { href: '#hero', label: 'Contact' }
   ];
 
   useEffect(() => {
@@ -37,6 +38,26 @@ export default function Navigation() {
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault();
     const target = document.getElementById(targetId);
+    
+    // If Contact is clicked, show arrow pointing to button
+    if (targetId === 'hero') {
+      setTimeout(() => {
+        const arrow = document.getElementById('contact-arrow');
+        if (arrow) {
+          arrow.style.display = 'block';
+          arrow.style.opacity = '1';
+          // Hide arrow after 3 seconds
+          setTimeout(() => {
+            if (arrow) {
+              arrow.style.opacity = '0';
+              setTimeout(() => {
+                if (arrow) arrow.style.display = 'none';
+              }, 300);
+            }
+          }, 3000);
+        }
+      }, 1000);
+    }
     
     if (target) {
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
