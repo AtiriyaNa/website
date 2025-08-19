@@ -40,8 +40,7 @@ export default function Portfolio() {
             >
               atiriyana@gmail.com
             </a>
-          </div>
-          <div className="flex items-center justify-center space-x-4 mb-4">
+            <span className="text-muted-foreground hidden sm:block">|</span>
             <a 
               href="https://www.linkedin.com/in/atiriyanarayan/" 
               target="_blank" 
