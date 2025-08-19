@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Database, BarChart3, Presentation, Globe, ArrowDownRight } from "lucide-react";
+import { Database, BarChart3, Presentation, Globe } from "lucide-react";
 
 export default function HeroServices() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -7,7 +7,6 @@ export default function HeroServices() {
   const rightColRef = useRef<HTMLDivElement>(null);
   const [activeService, setActiveService] = useState(0);
   const activeServiceRef = useRef(0);
-  const [showArrow, setShowArrow] = useState(false);
   const [showBlur, setShowBlur] = useState(false);
 
   useEffect(() => {
@@ -107,10 +106,10 @@ export default function HeroServices() {
 
   return (
     <>
-      {/* Blur overlay for everything except the booking button */}
+      {/* Light blur overlay */}
       {showBlur && (
         <div className="fixed inset-0 z-40 pointer-events-none transition-all duration-500">
-          <div className="absolute inset-0 bg-black/20 backdrop-blur-sm"></div>
+          <div className="absolute inset-0 bg-black/10 backdrop-blur-[1px]"></div>
         </div>
       )}
       
@@ -125,61 +124,40 @@ export default function HeroServices() {
               <span style={{color: '#76dd85'}} className="font-semibold">crisp deliverables</span>—fast and on brand.
             </h1>
             
-            <div className="flex flex-col sm:flex-row items-start gap-6">
-              <div className="relative">
+            <div className={`flex flex-col sm:flex-row items-start gap-6 transition-all duration-500 relative ${
+              showBlur ? 'z-50' : ''
+            }`}>
+              {/* Glowing container background */}
+              {showBlur && (
+                <div className="absolute inset-0 bg-gradient-to-r from-green-500/20 via-green-400/20 to-green-500/20 rounded-2xl blur-sm animate-pulse -m-4 p-4"></div>
+              )}
+              
+              {/* Pulsing border ring */}
+              {showBlur && (
+                <div className="absolute inset-0 border-2 border-green-400 rounded-2xl animate-pulse shadow-lg shadow-green-400/50 -m-4"></div>
+              )}
+              
+              <div className="relative z-10">
                 <a 
                   href="#contact" 
                   className={`btn-primary inline-flex items-center justify-center px-8 py-4 focus-ring transition-all duration-500 ${
-                    showBlur ? 'relative z-50 ring-4 ring-green-400 ring-opacity-50 shadow-2xl scale-105' : ''
+                    showBlur ? 'scale-110 shadow-xl' : ''
                   }`}
                   id="booking-button"
                 >
                   Book a 20-min intro
                 </a>
-                
-                {/* Prominent Pointing Arrow */}
-                {showArrow && (
-                  <div 
-                    className={`absolute -top-32 -right-20 pointer-events-none transition-all duration-500 z-50 ${
-                      showArrow ? 'opacity-100 scale-100' : 'opacity-0 scale-75'
-                    }`}
-                    style={{
-                      animation: showArrow ? 'bounceIn 0.6s ease-out' : 'bounceOut 0.4s ease-in forwards'
-                    }}
-                  >
-                    <div className="relative">
-                      {/* Glowing background circle */}
-                      <div className="absolute inset-0 bg-green-400 rounded-full blur-xl opacity-60 animate-pulse" style={{width: '120px', height: '120px', top: '-10px', left: '-10px'}}></div>
-                      
-                      {/* Main arrow with bounce and pulse */}
-                      <div className="relative animate-bounce">
-                        <ArrowDownRight 
-                          className="w-24 h-24 text-green-500 drop-shadow-2xl animate-pulse" 
-                          strokeWidth={3}
-                          style={{
-                            filter: 'drop-shadow(0 0 20px rgba(34, 197, 94, 0.8))'
-                          }}
-                        />
-                      </div>
-                      
-                      {/* Prominent call-to-action bubble */}
-                      <div className="absolute -top-12 left-1/2 transform -translate-x-1/2">
-                        <div className="relative bg-gradient-to-r from-green-500 to-green-600 text-white px-6 py-3 rounded-full shadow-2xl animate-pulse border-2 border-white">
-                          <div className="text-lg font-black whitespace-nowrap">
-                            CLICK HERE! 👆
-                          </div>
-                          {/* Speech bubble arrow */}
-                          <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-8 border-transparent border-t-green-600"></div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                )}
               </div>
-              <span className="text-muted-foreground hidden sm:block self-center">|</span>
+              
+              <span className={`text-muted-foreground hidden sm:block self-center transition-all duration-500 relative z-10 ${
+                showBlur ? 'scale-110' : ''
+              }`}>|</span>
+              
               <a 
                 href="mailto:atiriyana@gmail.com" 
-                className="btn-primary inline-flex items-center justify-center px-8 py-4 focus-ring"
+                className={`btn-primary inline-flex items-center justify-center px-8 py-4 focus-ring transition-all duration-500 relative z-10 ${
+                  showBlur ? 'scale-110 shadow-xl' : ''
+                }`}
               >
                 atiriyana@gmail.com
               </a>
