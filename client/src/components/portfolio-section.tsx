@@ -163,7 +163,7 @@ export default function PortfolioSection() {
       if (!section) return;
 
       const rect = section.getBoundingClientRect();
-      const inView = rect.top <= 100 && rect.bottom >= window.innerHeight - 100;
+      const inView = rect.top <= 0 && rect.bottom >= window.innerHeight;
       
       if (inView) {
         e.preventDefault();
@@ -175,12 +175,12 @@ export default function PortfolioSection() {
         setTimeout(() => {
           if (e.deltaY > 0) {
             // Scrolling down - exit to footer
-            window.scrollBy(0, 500);
+            window.scrollBy(0, window.innerHeight);
           } else {
             // Scrolling up - exit to hero
-            window.scrollBy(0, -500);
+            window.scrollBy(0, -window.innerHeight);
           }
-        }, 800);
+        }, 1000);
         
         setTimeout(() => {
           canScroll = true;
