@@ -277,7 +277,6 @@ export default function PortfolioSection() {
       <div className="max-w-[1200px] mx-auto p-6">
         <div className="mb-8">
           <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">Portfolio</h1>
-          <p className="text-white/80 text-lg">Interactive showcase of reports, presentations, and web projects</p>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-8 h-[70vh]">
