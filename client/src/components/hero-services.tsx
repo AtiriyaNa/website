@@ -48,7 +48,7 @@ export default function HeroServices() {
         
         setTimeout(() => {
           canScroll = true;
-        }, 800);
+        }, 400);
       }
     };
 
