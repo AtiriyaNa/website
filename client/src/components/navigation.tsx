@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import type { MouseEvent } from "react";
 import { Menu, X } from "lucide-react";
+import { SiLinkedin } from "react-icons/si";
 
 export default function Navigation() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -96,7 +97,18 @@ export default function Navigation() {
     <nav id="nav" className="nav-sticky fixed top-0 left-0 right-0 z-50">
       <div className="max-w-[1040px] mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
-          <div className="font-bold text-lg">Atiriya Narayan</div>
+          <div className="flex items-center gap-3">
+            <div className="font-bold text-lg">Atiriya Narayan</div>
+            <a 
+              href="https://www.linkedin.com/in/atiriyanarayan/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="focus-ring p-1 text-muted-foreground hover:text-accent transition-colors duration-200"
+              aria-label="LinkedIn Profile"
+            >
+              <SiLinkedin className="w-5 h-5" />
+            </a>
+          </div>
 
           <div className="hidden md:flex space-x-8">
             {navItems.map((item) => (
