@@ -124,10 +124,10 @@ export default function HeroServices() {
                   Book a 20-min intro
                 </a>
                 
-                {/* Pointing Arrow */}
+                {/* Prominent Pointing Arrow */}
                 {showArrow && (
                   <div 
-                    className={`absolute -top-20 -right-12 pointer-events-none transition-all duration-500 ${
+                    className={`absolute -top-32 -right-20 pointer-events-none transition-all duration-500 z-50 ${
                       showArrow ? 'opacity-100 scale-100' : 'opacity-0 scale-75'
                     }`}
                     style={{
@@ -135,14 +135,29 @@ export default function HeroServices() {
                     }}
                   >
                     <div className="relative">
-                      <div className="animate-bounce">
+                      {/* Glowing background circle */}
+                      <div className="absolute inset-0 bg-green-400 rounded-full blur-xl opacity-60 animate-pulse" style={{width: '120px', height: '120px', top: '-10px', left: '-10px'}}></div>
+                      
+                      {/* Main arrow with bounce and pulse */}
+                      <div className="relative animate-bounce">
                         <ArrowDownRight 
-                          className="w-16 h-16 text-green-500 drop-shadow-lg" 
-                          strokeWidth={2}
+                          className="w-24 h-24 text-green-500 drop-shadow-2xl animate-pulse" 
+                          strokeWidth={3}
+                          style={{
+                            filter: 'drop-shadow(0 0 20px rgba(34, 197, 94, 0.8))'
+                          }}
                         />
                       </div>
-                      <div className="absolute -top-6 left-1/2 transform -translate-x-1/2 text-sm font-bold text-white bg-green-500 px-3 py-1 rounded-full shadow-lg whitespace-nowrap">
-                        Click here!
+                      
+                      {/* Prominent call-to-action bubble */}
+                      <div className="absolute -top-12 left-1/2 transform -translate-x-1/2">
+                        <div className="relative bg-gradient-to-r from-green-500 to-green-600 text-white px-6 py-3 rounded-full shadow-2xl animate-pulse border-2 border-white">
+                          <div className="text-lg font-black whitespace-nowrap">
+                            CLICK HERE! 👆
+                          </div>
+                          {/* Speech bubble arrow */}
+                          <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-8 border-transparent border-t-green-600"></div>
+                        </div>
                       </div>
                     </div>
                   </div>
