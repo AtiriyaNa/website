@@ -69,36 +69,40 @@ const MiniGridPopover = ({
             top: `${rect.top}px`
           }}
         >
-          <div className="grid grid-cols-3 gap-2 p-3 rounded-xl border border-neutral-800 shadow-2xl max-h-80 overflow-y-auto bg-white/80">
-            {projects.slice(0, 8).map((project) => (
+          <div className="rounded-xl border border-neutral-800 shadow-2xl bg-white/80 overflow-hidden">
+            <div className="grid grid-cols-3 gap-2 p-3 max-h-80 overflow-y-auto">
+              {projects.slice(0, 9).map((project) => (
+                <button
+                  key={project.id}
+                  onClick={() => {
+                    onProjectSelect(project);
+                    onClose();
+                  }}
+                  className="aspect-square w-16 rounded-md overflow-hidden hover:scale-[1.03] transition-transform focus-visible:ring-2 focus-visible:ring-emerald-400"
+                >
+                  <img
+                    src={project.cover}
+                    alt=""
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </button>
+              ))}
+            </div>
+            
+            {/* View All link below grid */}
+            <div className="border-t border-neutral-200 px-3 py-2">
               <button
-                key={project.id}
                 onClick={() => {
-                  onProjectSelect(project);
+                  onViewAllClick();
                   onClose();
                 }}
-                className="aspect-square w-16 rounded-md overflow-hidden hover:scale-[1.03] transition-transform focus-visible:ring-2 focus-visible:ring-emerald-400"
+                className="text-xs text-neutral-600 hover:text-neutral-900 font-medium transition-colors"
               >
-                <img
-                  src={project.cover}
-                  alt=""
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                  decoding="async"
-                />
+                View all →
               </button>
-            ))}
-            
-            {/* View All button in 9th position */}
-            <button
-              onClick={() => {
-                onViewAllClick();
-                onClose();
-              }}
-              className="aspect-square w-16 rounded-md bg-neutral-100 hover:bg-neutral-200 border border-neutral-300 hover:border-neutral-400 flex items-center justify-center text-neutral-700 hover:text-neutral-900 text-xs font-medium transition-all hover:scale-[1.03] focus-visible:ring-2 focus-visible:ring-neutral-400"
-            >
-              View
-            </button>
+            </div>
           </div>
         </motion.div>
       )}
