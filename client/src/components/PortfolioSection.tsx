@@ -127,9 +127,9 @@ export default function PortfolioSection() {
           <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">Portfolio</h1>
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-8 min-h-[600px]">
-          {/* Left: Static Cards */}
-          <div className="flex-1 flex flex-col">
+        <div className={`flex flex-col ${selectedProject ? 'lg:flex-row' : ''} gap-8 min-h-[600px]`}>
+          {/* Static Cards */}
+          <div className={`${selectedProject ? 'flex-1' : 'w-full'} flex flex-col`}>
             <div className="flex-1 flex items-center justify-center">
               {/* Static category cards */}
               <div className="flex space-x-8 justify-center">
@@ -171,13 +171,15 @@ export default function PortfolioSection() {
             </div>
           </div>
 
-          {/* Right: Viewer Panel */}
-          <div className="lg:w-2/5">
-            <ViewerPanel
-              project={selectedProject}
-              onClose={() => setSelectedProject(null)}
-            />
-          </div>
+          {/* Right: Viewer Panel - Only show when project is selected */}
+          {selectedProject && (
+            <div className="lg:w-2/5">
+              <ViewerPanel
+                project={selectedProject}
+                onClose={() => setSelectedProject(null)}
+              />
+            </div>
+          )}
         </div>
       </div>
 
