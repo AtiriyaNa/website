@@ -10,50 +10,44 @@ export type Project = {
 export const DATA: Project[] = [
   // Reports
   { 
-    id: "dealflow", 
+    id: "report-1", 
     category: "reports", 
-    cover: "/portfolio-images/reports/dealflow-cover.jpg",
+    cover: "report-1_page-0007.jpg",
     images: [
-      "/portfolio-images/reports/dealflow-1.jpg",
-      "/portfolio-images/reports/dealflow-2.jpg",
-      "/portfolio-images/reports/dealflow-3.jpg"
+      "report-1_page-0007.jpg",
+      "report-1_page-0008.jpg",
+      "report-1_page-0010.jpg",
+      "report-1_page-0011.jpg",
+      "report-1_page-0014.jpg",
+      "report-1_page-0016.jpg"
     ] 
   },
   { 
-    id: "marketmap", 
+    id: "report-2", 
     category: "reports", 
-    cover: "/portfolio-images/reports/marketmap-cover.jpg",
+    cover: "report-2_page-0006.jpg",
     images: [
-      "/portfolio-images/reports/marketmap-1.jpg",
-      "/portfolio-images/reports/marketmap-2.jpg",
-      "/portfolio-images/reports/marketmap-3.jpg"
+      "report-2_page-0006.jpg",
+      "report-2_page-0007.jpg",
+      "report-2_page-0010.jpg",
+      "report-2_page-0013.jpg",
+      "report-2_page-0016.jpg",
+      "report-2_page-0017.jpg",
+      "report-2_page-0023.jpg"
     ] 
   },
   { 
-    id: "analytics", 
+    id: "report-3", 
     category: "reports", 
-    cover: "/portfolio-images/reports/analytics-cover.jpg",
+    cover: "report-3_page-0003.jpg",
     images: [
-      "/portfolio-images/reports/analytics-1.jpg",
-      "/portfolio-images/reports/analytics-2.jpg"
-    ] 
-  },
-  { 
-    id: "financial", 
-    category: "reports", 
-    cover: "/portfolio-images/reports/financial-cover.jpg",
-    images: [
-      "/portfolio-images/reports/financial-1.jpg",
-      "/portfolio-images/reports/financial-2.jpg"
-    ] 
-  },
-  { 
-    id: "dashboard", 
-    category: "reports", 
-    cover: "/portfolio-images/reports/dashboard-cover.jpg",
-    images: [
-      "/portfolio-images/reports/dashboard-1.jpg",
-      "/portfolio-images/reports/dashboard-2.jpg"
+      "report-3_page-0003.jpg",
+      "report-3_page-0004.jpg",
+      "report-3_page-0006.jpg",
+      "report-3_page-0012.jpg",
+      "report-3_page-0018.jpg",
+      "report-3_page-0027.jpg",
+      "report-3_page-0030.jpg"
     ] 
   },
 
