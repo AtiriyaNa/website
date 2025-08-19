@@ -183,7 +183,7 @@ export default function HeroServices() {
         </div>
       )}
       
-      <section ref={sectionRef} id="hero-services" className="min-h-screen flex items-center justify-center px-4 sm:px-6 border-t border-border py-8 sm:py-0">
+      <section ref={sectionRef} id="hero-services" className="min-h-screen flex items-center justify-center px-4 sm:px-6 border-t border-border pt-16 pb-8 sm:py-0">
       <div className="max-w-[1100px] mx-auto w-full">
         <div className="grid md:grid-cols-2 gap-8 sm:gap-12 md:gap-16 items-center min-h-full">
           
