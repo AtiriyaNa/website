@@ -19,6 +19,12 @@ const CategoryCard = ({ category, openness, onClick, onViewClick, isActive = fal
     applications: 'App'
   };
 
+  const categoryDescriptions = {
+    reports: 'Insights, Visualizations, Analytics & Reporting',
+    presentations: 'Pitch Decks, Thesis Building & Presentation Cleanup',
+    applications: 'Websites, Web Apps & Maintenance'
+  };
+
   return (
     <motion.div
       className="relative"
@@ -78,6 +84,13 @@ const CategoryCard = ({ category, openness, onClick, onViewClick, isActive = fal
               </div>
             );
           })}
+        </div>
+
+        {/* Category description text */}
+        <div className="absolute bottom-4 left-4 right-4">
+          <p className="text-white/90 text-sm font-medium text-center leading-relaxed">
+            {categoryDescriptions[category]}
+          </p>
         </div>
 
         {/* Transparent overlay for better click target */}
