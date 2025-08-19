@@ -8,10 +8,59 @@ export default function HeroServices() {
   const [activeService, setActiveService] = useState(0);
   const activeServiceRef = useRef(0);
 
-  // Temporarily disabled scroll-jacking to allow normal portfolio access
-  // useEffect(() => {
-  //   // Scroll-jacking disabled for troubleshooting
-  // }, []);
+  useEffect(() => {
+    if (!sectionRef.current) return;
+
+    let canScroll = true;
+
+    const handleWheel = (e: WheelEvent) => {
+      const section = sectionRef.current;
+      if (!section) return;
+
+      const rect = section.getBoundingClientRect();
+      const inView = rect.top <= 100 && rect.bottom >= window.innerHeight - 100;
+      
+      if (inView) {
+        e.preventDefault();
+        
+        if (!canScroll) return;
+        canScroll = false;
+        
+        if (e.deltaY > 0) {
+          // Scrolling down
+          if (activeServiceRef.current < 3) {
+            activeServiceRef.current += 1;
+            setActiveService(activeServiceRef.current);
+          } else {
+            // Snap to portfolio section
+            const portfolioSection = document.getElementById('portfolio');
+            if (portfolioSection) {
+              portfolioSection.scrollIntoView({ behavior: 'smooth' });
+            }
+          }
+        } else {
+          // Scrolling up
+          if (activeServiceRef.current > 0) {
+            activeServiceRef.current -= 1;
+            setActiveService(activeServiceRef.current);
+          } else {
+            // Exit and continue scroll
+            window.scrollBy(0, -500);
+          }
+        }
+        
+        setTimeout(() => {
+          canScroll = true;
+        }, 400);
+      }
+    };
+
+    document.addEventListener('wheel', handleWheel, { passive: false });
+
+    return () => {
+      document.removeEventListener('wheel', handleWheel);
+    };
+  }, []);
 
   const services = [
     {
@@ -87,7 +136,7 @@ export default function HeroServices() {
                         className={`w-7 h-7 transition-all duration-700 ease-out ${
                           isActive 
                             ? 'text-white' 
-                            : 'text-[#76dd85] group-hover:text-white'
+                            : 'text-accent group-hover:text-white'
                         }`} 
                         strokeWidth={1.5} 
                       />

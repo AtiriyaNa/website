@@ -1,15 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { scroll, animate } from "motion";
-import PortfolioPreview from "./PortfolioPreview";
-import PortfolioGrid from "./PortfolioGrid";
-
-interface PortfolioPage {
-  src: string;
-  alt: string;
-  width?: number;
-  height?: number;
-  placeholder?: string; // base64 tiny blur
-}
+import { ExternalLink, FileText, Image as ImageIcon, Globe } from "lucide-react";
 
 interface PortfolioItem {
   id: string;
@@ -29,181 +20,121 @@ interface PortfolioItem {
     x: number;
     y: number;
   };
-  pages?: PortfolioPage[]; // For PDFs and multi-image items
-  tags?: string[]; // For metadata display
 }
 
 const portfolioItems: PortfolioItem[] = [
   {
-    id: "saudi-arabia-sports-report",
-    title: "Saudi Arabia Sports Business & Tech Report",
+    id: "acme-dashboard-report",
+    title: "ACME Dashboard Analytics Report",
+    type: 'pdf',
+    thumbnail: {
+      type: 'preview',
+      src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=140",
+      alt: "Dashboard analytics report preview"
+    },
+    content: {
+      src: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf",
+      description: "Executive dashboard analytics that reduced reporting time by 75%"
+    },
+    position: { x: 20, y: 30 }
+  },
+  {
+    id: "board-pitch-deck",
+    title: "Series A Pitch Deck",
     type: 'pdf',
     thumbnail: {
       type: 'custom',
-      src: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=140",
-      alt: "Saudi Arabia sports landscape"
+      src: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=140",
+      alt: "Pitch deck thumbnail"
     },
     content: {
-      src: "/attached_assets/report-1_1755599430631.pdf",
-      description: "Comprehensive analysis of Saudi Arabia's $8.4B sports market and Vision 2030 transformation"
+      src: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf",
+      description: "Series A pitch deck that secured $2.5M funding"
     },
-    position: { x: 20, y: 30 },
-    pages: [
-      {
-        src: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=1200",
-        alt: "Saudi Arabia sports ecosystem overview",
-        width: 1600,
-        height: 1200
-      },
-      {
-        src: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=1200",
-        alt: "Vision 2030 and sports market growth",
-        width: 1600,
-        height: 1200
-      },
-      {
-        src: "https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=1200",
-        alt: "Investment overview and key metrics",
-        width: 1600,
-        height: 1200
-      }
-    ],
-    tags: ["Sports Business", "Saudi Arabia", "Market Analysis"]
+    position: { x: 250, y: 80 }
   },
   {
-    id: "global-sportstech-report",
-    title: "Global SportsTech Ecosystem Report 2025",
-    type: 'pdf',
+    id: "startup-microsite",
+    title: "Startup Launch Site",
+    type: 'web',
     thumbnail: {
-      type: 'custom',
-      src: "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=140",
-      alt: "Global sports technology ecosystem"
+      type: 'preview',
+      src: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=140",
+      alt: "Startup microsite preview"
     },
     content: {
-      src: "/attached_assets/report-2_1755599430639.pdf",
-      description: "8th edition covering $58B global SportsTech investment trends and emerging opportunities"
+      src: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+      url: "https://example.com",
+      description: "High-converting landing page that generated 500+ leads"
     },
-    position: { x: 280, y: 60 },
-    pages: [
-      {
-        src: "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=1200",
-        alt: "Global SportsTech ecosystem overview",
-        width: 1600,
-        height: 1200
-      },
-      {
-        src: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=1200",
-        alt: "Investment trends and funding analysis",
-        width: 1600,
-        height: 1200
-      },
-      {
-        src: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=1200",
-        alt: "Emerging leagues and tech-enabled venues",
-        width: 1600,
-        height: 1200
-      },
-      {
-        src: "https://images.unsplash.com/photo-1586953208448-b95a79798f07?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=1200",
-        alt: "APAC market growth and opportunities",
-        width: 1600,
-        height: 1200
-      }
-    ],
-    tags: ["SportsTech", "Global Market", "Investment Trends"]
+    position: { x: 150, y: 200 }
   },
   {
-    id: "india-sports-report",
-    title: "India Sports Business & Tech Report 2025",
-    type: 'pdf',
-    thumbnail: {
-      type: 'custom',
-      src: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=140&sat=-100&hue=30",
-      alt: "India sports market analysis"
-    },
-    content: {
-      src: "/attached_assets/report-3_1755599430639.pdf",
-      description: "Deep dive into India's emergence as the world's 2nd largest SportsTech market by investment"
-    },
-    position: { x: 80, y: 280 },
-    pages: [
-      {
-        src: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=1200&sat=-100&hue=30",
-        alt: "India sports business ecosystem",
-        width: 1600,
-        height: 1200
-      },
-      {
-        src: "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=1200&sat=-100&hue=30",
-        alt: "SportsTech investment breakdown",
-        width: 1600,
-        height: 1200
-      },
-      {
-        src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&h=1200&sat=-100&hue=30",
-        alt: "Market opportunities and key takeaways",
-        width: 1600,
-        height: 1200
-      }
-    ],
-    tags: ["India Market", "SportsTech", "Investment Analysis"]
-  },
-  {
-    id: "fintech-dashboard",
-    title: "FinTech Analytics Dashboard",
+    id: "financial-analysis",
+    title: "Financial Analysis Dashboard",
     type: 'image',
     thumbnail: {
       type: 'preview',
       src: "https://images.unsplash.com/photo-1607863680198-23d4b2565df0?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=140",
-      alt: "Financial analytics dashboard"
+      alt: "Financial analysis preview"
     },
     content: {
       src: "https://images.unsplash.com/photo-1607863680198-23d4b2565df0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-      description: "Real-time financial analytics platform with automated reporting and insights"
+      description: "Automated financial reporting that saved 20+ hours monthly"
     },
-    position: { x: 320, y: 190 },
-    tags: ["Dashboard", "Analytics", "FinTech"]
+    position: { x: 350, y: 150 }
   },
   {
-    id: "ecommerce-platform",
-    title: "E-commerce Platform",
+    id: "marketing-report",
+    title: "Marketing Performance Report",
+    type: 'pdf',
+    thumbnail: {
+      type: 'custom',
+      src: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=140",
+      alt: "Marketing report cover"
+    },
+    content: {
+      src: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf",
+      description: "Comprehensive marketing analysis with conversion insights"
+    },
+    position: { x: 50, y: 300 }
+  },
+  {
+    id: "saas-demo-site",
+    title: "SaaS Product Demo",
     type: 'web',
     thumbnail: {
       type: 'preview',
-      src: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=140",
-      alt: "E-commerce platform interface"
+      src: "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=140",
+      alt: "SaaS demo interface"
     },
     content: {
-      src: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+      src: "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
       url: "https://example.com/demo",
-      description: "Custom e-commerce solution with advanced analytics and conversion optimization"
+      description: "Interactive demo that increased trial signups by 67%"
     },
-    position: { x: 150, y: 340 },
-    tags: ["E-commerce", "Web App", "Conversion"]
+    position: { x: 300, y: 250 }
   },
   {
-    id: "data-viz-suite",
+    id: "data-visualization",
     title: "Data Visualization Suite",
     type: 'image',
     thumbnail: {
       type: 'custom',
-      src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=140",
-      alt: "Data visualization interface"
+      src: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=140",
+      alt: "Data visualization thumbnail"
     },
     content: {
-      src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-      description: "Interactive data visualization tools for business intelligence and reporting"
+      src: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+      description: "E-commerce analytics platform with 23% conversion improvement"
     },
-    position: { x: 200, y: 150 },
-    tags: ["Data Viz", "Business Intelligence", "Analytics"]
+    position: { x: 180, y: 350 }
   }
 ];
 
 export default function PortfolioSection() {
-  const [activeItemId, setActiveItemId] = useState<string | null>(null);
-  const [currentPageIndex, setCurrentPageIndex] = useState(0);
+  const [selectedItem, setSelectedItem] = useState<PortfolioItem | null>(null);
   const [items, setItems] = useState(portfolioItems);
-  const selectedItem = activeItemId ? items.find(item => item.id === activeItemId) || null : null;
   const [isDragging, setIsDragging] = useState(false);
   const [draggedItem, setDraggedItem] = useState<PortfolioItem | null>(null);
   const dropZoneRef = useRef<HTMLDivElement>(null);
@@ -319,8 +250,7 @@ export default function PortfolioSection() {
   const handleDrop = (e: React.DragEvent) => {
     e.preventDefault();
     if (draggedItem) {
-      setActiveItemId(draggedItem.id);
-      setCurrentPageIndex(0);
+      setSelectedItem(draggedItem);
       // Add smooth transition
       setTimeout(() => {
         setIsDragging(false);
@@ -333,21 +263,10 @@ export default function PortfolioSection() {
   };
 
   const handleThumbnailClick = (item: PortfolioItem) => {
-    setActiveItemId(item.id);
-    setCurrentPageIndex(0);
-    
-    // Add snap animation for better UX
-    if (!prefersReducedMotion) {
-      // Could add snap animation here
+    if (isMobile) {
+      setSelectedItem(item);
     }
   };
-
-  const handlePageChange = (index: number) => {
-    setCurrentPageIndex(index);
-  };
-
-  // Respect reduced motion preference
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const handleThumbnailMove = (itemId: string, newPosition: { x: number; y: number }) => {
     setItems(items.map(item => 
@@ -355,7 +274,83 @@ export default function PortfolioSection() {
     ));
   };
 
+  const getContentTypeIcon = (type: string) => {
+    switch (type) {
+      case 'pdf': return FileText;
+      case 'image': return ImageIcon;
+      case 'web': return Globe;
+      default: return FileText;
+    }
+  };
 
+  const renderPreview = () => {
+    if (!selectedItem) {
+      return (
+        <div className="h-full flex flex-col items-center justify-center text-center px-8">
+          <div className="w-20 h-20 rounded-full bg-white/20 mb-6 flex items-center justify-center">
+            <FileText className="w-10 h-10 text-white" />
+          </div>
+          <h3 className="text-3xl font-bold text-white mb-4">Portfolio Preview</h3>
+          <p className="text-white/80 text-lg">
+            {isMobile ? 'Tap' : 'Drag'} a portfolio item here to view it
+          </p>
+        </div>
+      );
+    }
+
+    const Icon = getContentTypeIcon(selectedItem.type);
+
+    return (
+      <div className="h-full flex flex-col">
+        <div className="flex items-center justify-between p-6 border-b border-white/20">
+          <div className="flex items-center space-x-3">
+            <Icon className="w-5 h-5 text-white" />
+            <h3 className="text-xl font-bold text-white">{selectedItem.title}</h3>
+          </div>
+          
+          {selectedItem.type === 'web' && selectedItem.content.url && (
+            <a
+              href={selectedItem.content.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center space-x-2 px-4 py-2 bg-white/20 rounded-lg text-white hover:bg-white/30 transition-colors"
+            >
+              <ExternalLink className="w-4 h-4" />
+              <span>Open Live Site</span>
+            </a>
+          )}
+        </div>
+
+        <div className="flex-1 p-6">
+          <p className="text-white/90 mb-6">{selectedItem.content.description}</p>
+          
+          {selectedItem.type === 'pdf' && (
+            <iframe
+              src={selectedItem.content.src}
+              className="w-full h-96 rounded-lg border border-white/20"
+              title={selectedItem.title}
+            />
+          )}
+          
+          {selectedItem.type === 'image' && (
+            <img
+              src={selectedItem.content.src}
+              alt={selectedItem.title}
+              className="w-full h-auto rounded-lg shadow-lg"
+            />
+          )}
+          
+          {selectedItem.type === 'web' && (
+            <img
+              src={selectedItem.content.src}
+              alt={selectedItem.title}
+              className="w-full h-auto rounded-lg shadow-lg"
+            />
+          )}
+        </div>
+      </div>
+    );
+  };
 
   return (
     <section ref={sectionRef} id="portfolio" className="min-h-screen pt-24 relative" style={{ backgroundColor: '#76dd85' }}>
@@ -366,36 +361,74 @@ export default function PortfolioSection() {
 
         <div ref={gridRef} className="grid lg:grid-cols-2 gap-8 h-[70vh]">
           {/* Preview Area */}
-          {/* Preview Area */}
           <div
             ref={dropZoneRef}
             onDragOver={handleDragOver}
             onDrop={handleDrop}
+            className={`bg-black/10 rounded-xl border-2 border-dashed transition-all duration-200 ${
+              isDragging 
+                ? 'border-white bg-white/10 scale-105' 
+                : 'border-white/40'
+            }`}
           >
-            <PortfolioPreview
-              selectedItem={selectedItem}
-              currentPageIndex={currentPageIndex}
-              onPageChange={handlePageChange}
-              isDropping={isDragging}
-            />
+            {renderPreview()}
           </div>
 
           {/* Thumbnails Grid */}
-          <PortfolioGrid
-            items={items}
-            draggedItem={draggedItem}
-            isDragging={isDragging}
-            isMobile={isMobile}
-            onDragStart={handleDragStart}
-            onDragEnd={handleDragEnd}
-            onThumbnailClick={handleThumbnailClick}
-            onItemMove={handleThumbnailMove}
-          />
+          <div className="relative bg-white/10 rounded-xl p-6 overflow-hidden">
+            <div className="absolute inset-0 p-6">
+              {items.map((item) => {
+                const Icon = getContentTypeIcon(item.type);
+                
+                return (
+                  <div
+                    key={item.id}
+                    draggable={!isMobile}
+                    onDragStart={(e) => handleDragStart(e, item)}
+                    onDragEnd={handleDragEnd}
+                    onClick={() => handleThumbnailClick(item)}
+                    className={`absolute cursor-pointer group transition-all duration-200 ${
+                      isMobile ? 'hover:scale-105' : ''
+                    } ${
+                      draggedItem?.id === item.id ? 'opacity-50' : 'hover:scale-110'
+                    }`}
+                    style={{
+                      left: `${item.position.x}px`,
+                      top: `${item.position.y}px`,
+                      width: '140px',
+                      height: '100px'
+                    }}
+                  >
+                    <div className="relative w-full h-full rounded-lg overflow-hidden bg-white shadow-lg group-hover:shadow-xl transition-all duration-200">
+                      <img
+                        src={item.thumbnail.src}
+                        alt={item.thumbnail.alt}
+                        className="w-full h-full object-cover"
+                        loading="lazy"
+                      />
+                      
+                      {/* Type indicator */}
+                      <div className="absolute top-2 right-2 w-6 h-6 bg-black/70 rounded-full flex items-center justify-center">
+                        <Icon className="w-3 h-3 text-white" />
+                      </div>
+                      
+                      {/* Title overlay */}
+                      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-2">
+                        <p className="text-white text-xs font-medium truncate">
+                          {item.title}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
         
         {isMobile && (
           <div className="mt-6 text-center">
-            <p className="text-white/70 text-sm">Tap any thumbnail to preview it</p>
+            <p className="text-white/70 text-sm">Tap any thumbnail to preview it on the left</p>
           </div>
         )}
       </div>
