@@ -154,6 +154,48 @@ export default function PortfolioSection() {
   }, []);
 
   useEffect(() => {
+    if (!sectionRef.current) return;
+
+    let canScroll = true;
+
+    const handleWheel = (e: WheelEvent) => {
+      const section = sectionRef.current;
+      if (!section) return;
+
+      const rect = section.getBoundingClientRect();
+      const inView = rect.top <= 100 && rect.bottom >= window.innerHeight - 100;
+      
+      if (inView) {
+        e.preventDefault();
+        
+        if (!canScroll) return;
+        canScroll = false;
+        
+        // Allow exit after a slight delay to pin the section
+        setTimeout(() => {
+          if (e.deltaY > 0) {
+            // Scrolling down - exit to footer
+            window.scrollBy(0, 500);
+          } else {
+            // Scrolling up - exit to hero
+            window.scrollBy(0, -500);
+          }
+        }, 800);
+        
+        setTimeout(() => {
+          canScroll = true;
+        }, 1000);
+      }
+    };
+
+    document.addEventListener('wheel', handleWheel, { passive: false });
+
+    return () => {
+      document.removeEventListener('wheel', handleWheel);
+    };
+  }, []);
+
+  useEffect(() => {
     if (!sectionRef.current || !titleRef.current || !gridRef.current) return;
 
     // Parallax effect on portfolio title - moves up faster
