@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Database, BarChart3, Presentation, Globe } from "lucide-react";
 import Lottie from "lottie-react";
-import arrowAnimation from "@assets/43hTf9EROm_1755611865232.lottie";
+import arrowAnimationUrl from "@assets/43hTf9EROm_1755611865232.lottie?url";
 
 export default function HeroServices() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -10,6 +10,15 @@ export default function HeroServices() {
   const [activeService, setActiveService] = useState(0);
   const activeServiceRef = useRef(0);
   const [showArrow, setShowArrow] = useState(false);
+  const [arrowAnimation, setArrowAnimation] = useState(null);
+
+  useEffect(() => {
+    // Load Lottie animation
+    fetch(arrowAnimationUrl)
+      .then(response => response.json())
+      .then(data => setArrowAnimation(data))
+      .catch(error => console.error('Error loading animation:', error));
+  }, []);
 
   useEffect(() => {
     // Listen for booking arrow trigger
@@ -127,7 +136,7 @@ export default function HeroServices() {
                 </a>
                 
                 {/* Pointing Lottie Arrow */}
-                {showArrow && (
+                {showArrow && arrowAnimation && (
                   <div 
                     className={`absolute -top-20 -right-12 pointer-events-none transition-all duration-500 ${
                       showArrow ? 'opacity-100 scale-100' : 'opacity-0 scale-75'
