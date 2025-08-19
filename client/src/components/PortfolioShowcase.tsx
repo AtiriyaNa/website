@@ -20,11 +20,11 @@ const DATA: PortfolioItem[] = [
     id: "saudi-sports-report", 
     title: "Saudi Arabia Sports Business & Tech Report", 
     category: "reports", 
-    cover: "/attached_assets/report-1_page-0001_1755601315981.jpg", 
+    cover: "/images/reports/report-1_page-0001_1755601315981.jpg", 
     pages: [
-      "/attached_assets/report-1_page-0008_1755601315992.jpg",
-      "/attached_assets/report-1_page-0010_1755601315992.jpg",
-      "/attached_assets/report-1_page-0011_1755601315993.jpg"
+      "/images/reports/report-1_page-0008_1755601315992.jpg",
+      "/images/reports/report-1_page-0010_1755601315992.jpg",
+      "/images/reports/report-1_page-0011_1755601315993.jpg"
     ],
     tags: ["Sports Business", "Saudi Arabia", "Market Analysis"]
   },
