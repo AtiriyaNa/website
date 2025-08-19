@@ -14,7 +14,13 @@ export function PortfolioShowcase() {
   const [selectedItem, setSelectedItem] = useState<HighlightSet | null>(null);
   const prevCategoryRef = useRef<Category>('reports');
   
-  const open = useSectionOpen(sectionRef);
+  let open = 0.5; // Simplified for testing
+  
+  try {
+    open = useSectionOpen(sectionRef);
+  } catch (error) {
+    console.error('useSectionOpen error:', error);
+  }
 
   // Calculate direction for slide animation
   const direction = useMemo(() => {
@@ -29,16 +35,27 @@ export function PortfolioShowcase() {
   }, [activeCategory]);
 
   // Get items for active category
-  const activeItems = useMemo(() => 
-    PORTFOLIO_DATA.filter(item => item.category === activeCategory),
-    [activeCategory]
-  );
+  const activeItems = useMemo(() => {
+    try {
+      return PORTFOLIO_DATA.filter(item => item.category === activeCategory);
+    } catch (error) {
+      console.error('Portfolio data error:', error);
+      return [];
+    }
+  }, [activeCategory]);
 
   // Reset selected item when changing categories
   const handleCategoryChange = (category: Category) => {
     setActiveCategory(category);
     setSelectedItem(null);
   };
+
+  console.log('PortfolioShowcase rendering:', {
+    activeCategory,
+    activeItems: activeItems.length,
+    open,
+    PORTFOLIO_DATA: PORTFOLIO_DATA.length
+  });
 
   return (
     <section 
