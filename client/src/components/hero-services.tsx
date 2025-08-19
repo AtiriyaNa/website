@@ -183,8 +183,8 @@ export default function HeroServices() {
                       <service.icon 
                         className={`w-7 h-7 transition-all duration-700 ease-out ${
                           isActive 
-                            ? 'text-white' 
-                            : 'text-accent group-hover:text-white'
+                            ? 'text-black' 
+                            : 'text-accent group-hover:text-black'
                         }`} 
                         strokeWidth={1.5} 
                       />
