@@ -7,6 +7,7 @@ import { CATEGORIES, getCategoryProjects, Project, Category } from '../data/port
 
 export default function PortfolioSection() {
   const [activeCategory, setActiveCategory] = useState<Category>('presentations'); // Start with middle
+  const [hoveredCategory, setHoveredCategory] = useState<Category | null>(null);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [imageViewerOpen, setImageViewerOpen] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
@@ -36,7 +37,12 @@ export default function PortfolioSection() {
     setImageViewerOpen(true);
   };
 
-  const activeProjects = getCategoryProjects(activeCategory);
+  const handleCardHover = (category: Category | null) => {
+    setHoveredCategory(category);
+  };
+
+  const currentActiveCategory = hoveredCategory || activeCategory;
+  const activeProjects = getCategoryProjects(currentActiveCategory);
 
   return (
     <section ref={sectionRef} id="portfolio" className="min-h-screen pt-24 relative" style={{ backgroundColor: '#76dd85' }}>
@@ -52,7 +58,7 @@ export default function PortfolioSection() {
               {/* Static category cards */}
               <div className="flex space-x-8 justify-center">
                 {CATEGORIES.map((category: Category) => {
-                  const isActive = category === activeCategory;
+                  const isActive = category === currentActiveCategory;
                   const categoryLabels = {
                     reports: 'Reports',
                     presentations: 'Presentations', 
@@ -68,6 +74,8 @@ export default function PortfolioSection() {
                         ref={(el) => {
                           if (el) cardRefs.current[category] = el;
                         }}
+                        onMouseEnter={() => handleCardHover(category)}
+                        onMouseLeave={() => handleCardHover(null)}
                       >
                         <CategoryCard
                           category={category}
@@ -100,7 +108,7 @@ export default function PortfolioSection() {
       <ImageViewerModal
         isOpen={imageViewerOpen}
         onClose={() => setImageViewerOpen(false)}
-        projects={activeProjects}
+        projects={getCategoryProjects(activeCategory)}
         category={activeCategory}
       />
     </section>
