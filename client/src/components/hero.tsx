@@ -1,16 +1,58 @@
+import { useEffect, useRef } from "react";
+import { scroll, animate } from "motion";
+
 export default function Hero() {
+  const heroRef = useRef<HTMLElement>(null);
+  const headlineRef = useRef<HTMLHeadingElement>(null);
+  const buttonsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!heroRef.current || !headlineRef.current || !buttonsRef.current) return;
+
+    // Parallax effect on hero headline - moves slower than scroll
+    const headlineAnimation = animate(
+      headlineRef.current,
+      { transform: ["translateY(0px)", "translateY(-50px)"] },
+      { ease: "linear" }
+    );
+
+    // Parallax effect on buttons - moves even slower
+    const buttonsAnimation = animate(
+      buttonsRef.current,
+      { transform: ["translateY(0px)", "translateY(-30px)"] },
+      { ease: "linear" }
+    );
+
+    // Track hero section scroll progress
+    const cancelHeadline = scroll(headlineAnimation, {
+      target: heroRef.current,
+      offset: ["start end", "end start"]
+    });
+
+    const cancelButtons = scroll(buttonsAnimation, {
+      target: heroRef.current,
+      offset: ["start end", "end start"]
+    });
+
+    return () => {
+      cancelHeadline();
+      cancelButtons();
+    };
+  }, []);
+
   return (
-    <section id="hero" className="pt-24 pb-20 px-6">
+    <section ref={heroRef} id="hero" className="pt-24 pb-20 px-6">
       <div className="max-w-[1040px] mx-auto">
         <div className="max-w-4xl">
           <h1 
+            ref={headlineRef}
             id="hero-headline"
             className="text-4xl md:text-5xl lg:text-6xl font-bold mb-8 fade-up leading-tight tracking-tight"
           >
             I help small teams turn messy data, deck ideas, and web concepts into <span style={{color: '#76dd85'}} className="font-semibold">crisp deliverables</span>—fast and on brand.
           </h1>
           
-          <div className="flex flex-col sm:flex-row items-center gap-4 fade-up relative">
+          <div ref={buttonsRef} className="flex flex-col sm:flex-row items-center gap-4 fade-up relative">
             <div className="relative">
               <a 
                 href="#contact" 

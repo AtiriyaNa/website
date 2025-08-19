@@ -1,6 +1,45 @@
 import { Database, BarChart3, Presentation, Globe } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { scroll, animate } from "motion";
 
 export default function Services() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const titleRef = useRef<HTMLDivElement>(null);
+  const cardsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!sectionRef.current || !titleRef.current || !cardsRef.current) return;
+
+    // Parallax effect on title section
+    const titleAnimation = animate(
+      titleRef.current,
+      { transform: ["translateY(0px)", "translateY(-40px)"] },
+      { ease: "linear" }
+    );
+
+    // Parallax effect on service cards - different speed
+    const cardsAnimation = animate(
+      cardsRef.current,
+      { transform: ["translateY(0px)", "translateY(-25px)"] },
+      { ease: "linear" }
+    );
+
+    // Track services section scroll progress
+    const cancelTitle = scroll(titleAnimation, {
+      target: sectionRef.current,
+      offset: ["start end", "end start"]
+    });
+
+    const cancelCards = scroll(cardsAnimation, {
+      target: sectionRef.current,
+      offset: ["start end", "end start"]
+    });
+
+    return () => {
+      cancelTitle();
+      cancelCards();
+    };
+  }, []);
   const services = [
     {
       icon: Database,
@@ -25,10 +64,10 @@ export default function Services() {
   ];
 
   return (
-    <section id="services" className="min-h-screen py-16 md:py-20 lg:h-screen relative border-t border-border">
+    <section ref={sectionRef} id="services" className="min-h-screen py-16 md:py-20 lg:h-screen relative border-t border-border">
       <div className="flex items-center justify-center h-full">
         <div className="w-full max-w-7xl px-4 md:px-6">
-          <div className="text-center mb-12 md:mb-16 lg:mb-20 fade-up">
+          <div ref={titleRef} className="text-center mb-12 md:mb-16 lg:mb-20 fade-up">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">Services</h2>
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
               Too busy to wrangle this? Hand it to an expert and get it off your plate.
@@ -36,7 +75,7 @@ export default function Services() {
           </div>
           
           {/* Mobile: Vertical stack, Desktop: Horizontal */}
-          <div className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-8 lg:gap-12">
+          <div ref={cardsRef} className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-8 lg:gap-12">
             {services.map((service, index) => (
               <div 
                 key={service.title} 

@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { scroll, animate } from "motion";
 import { ExternalLink, FileText, Image as ImageIcon, Globe } from "lucide-react";
 
 interface PortfolioItem {
@@ -138,6 +139,9 @@ export default function PortfolioSection() {
   const [draggedItem, setDraggedItem] = useState<PortfolioItem | null>(null);
   const dropZoneRef = useRef<HTMLDivElement>(null);
   const [isMobile, setIsMobile] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const checkMobile = () => {
@@ -147,6 +151,40 @@ export default function PortfolioSection() {
     checkMobile();
     window.addEventListener('resize', checkMobile);
     return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  useEffect(() => {
+    if (!sectionRef.current || !titleRef.current || !gridRef.current) return;
+
+    // Parallax effect on portfolio title - moves up faster
+    const titleAnimation = animate(
+      titleRef.current,
+      { transform: ["translateY(0px)", "translateY(-60px)"] },
+      { ease: "linear" }
+    );
+
+    // Parallax effect on grid - subtle upward movement
+    const gridAnimation = animate(
+      gridRef.current,
+      { transform: ["translateY(0px)", "translateY(-20px)"] },
+      { ease: "linear" }
+    );
+
+    // Create scroll animations
+    const cancelTitle = scroll(titleAnimation, {
+      target: sectionRef.current,
+      offset: ["start end", "end start"]
+    });
+
+    const cancelGrid = scroll(gridAnimation, {
+      target: sectionRef.current,
+      offset: ["start end", "end start"]
+    });
+
+    return () => {
+      cancelTitle();
+      cancelGrid();
+    };
   }, []);
 
   const handleDragStart = (e: React.DragEvent, item: PortfolioItem) => {
@@ -273,13 +311,13 @@ export default function PortfolioSection() {
   };
 
   return (
-    <section id="portfolio" className="min-h-screen pt-20" style={{ backgroundColor: '#76dd85' }}>
+    <section ref={sectionRef} id="portfolio" className="min-h-screen pt-20 relative" style={{ backgroundColor: '#76dd85' }}>
       <div className="max-w-[1200px] mx-auto p-6">
         <div className="mb-8">
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">Portfolio</h1>
+          <h1 ref={titleRef} className="text-5xl md:text-7xl font-bold text-white mb-4">Portfolio</h1>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-8 h-[70vh]">
+        <div ref={gridRef} className="grid lg:grid-cols-2 gap-8 h-[70vh]">
           {/* Preview Area */}
           <div
             ref={dropZoneRef}
