@@ -64,8 +64,8 @@ export function useGSAP() {
         // Set initial states - first card highlighted
         serviceCards.forEach((card, index) => {
           window.gsap.set(card, {
-            scale: index === 0 ? 1.02 : 0.95,
-            opacity: index === 0 ? 1 : 0.5,
+            scale: index === 0 ? 1.0 : 0.98,
+            opacity: index === 0 ? 1 : 0.4,
             transformOrigin: "center center"
           });
         });
@@ -95,8 +95,8 @@ export function useGSAP() {
                 const isActive = index === activeIndex;
                 
                 window.gsap.to(card, {
-                  scale: isActive ? 1.02 : 0.95,
-                  opacity: isActive ? 1 : 0.5,
+                  scale: isActive ? 1.0 : 0.98,
+                  opacity: isActive ? 1 : 0.4,
                   duration: 0.5,
                   ease: "power2.out"
                 });
