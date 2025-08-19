@@ -10,12 +10,19 @@ export default function Hero() {
             I help small teams turn messy data, deck ideas, and web concepts into crisp deliverables—fast and on brand.
           </h1>
           
-          <div className="flex flex-col sm:flex-row gap-4 fade-up">
+          <div className="flex flex-col sm:flex-row items-center gap-4 fade-up">
             <a 
               href="#contact" 
               className="btn-primary inline-flex items-center justify-center px-8 py-4 focus-ring"
             >
               Book a 20-min intro
+            </a>
+            <span className="text-muted-foreground hidden sm:block">|</span>
+            <a 
+              href="mailto:atiriyana@gmail.com" 
+              className="btn-primary inline-flex items-center justify-center px-8 py-4 focus-ring"
+            >
+              atiriyana@gmail.com
             </a>
           </div>
         </div>
