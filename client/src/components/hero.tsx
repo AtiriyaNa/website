@@ -49,7 +49,9 @@ export default function Hero() {
             id="hero-headline"
             className="text-4xl md:text-5xl lg:text-6xl font-bold mb-8 fade-up leading-tight tracking-tight"
           >
-            I help small teams turn messy data, deck ideas, and web concepts into <span style={{color: '#76dd85'}} className="font-semibold">crisp deliverables</span>—fast and on brand.
+            From chaos to on-brand—<span style={{color: '#76dd85'}} className="font-semibold">fast.</span>
+            Crisp decks. Clean data. Clear sites.
+            Trusted by founders, investors, and C-suite leaders.
           </h1>
           
           <div ref={buttonsRef} className="flex flex-col sm:flex-row items-center gap-4 fade-up relative">
