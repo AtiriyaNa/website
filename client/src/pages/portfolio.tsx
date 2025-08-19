@@ -1,9 +1,8 @@
 import { useEffect } from "react";
 import Navigation from "@/components/navigation";
 import Hero from "@/components/hero";
-import Services from "@/components/services";
 import PortfolioSection from "@/components/portfolio-section";
-import Process from "@/components/process";
+import Services from "@/components/process";
 import Contact from "@/components/contact";
 import { useGSAP } from "@/hooks/use-gsap";
 import { usePortfolio } from "@/hooks/use-portfolio";
@@ -23,7 +22,6 @@ export default function Portfolio() {
       <PortfolioSection />
       <Hero />
       <Services />
-      <Process />
       <Contact />
       
       {/* Footer */}

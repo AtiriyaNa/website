@@ -56,9 +56,9 @@ export function useGSAP() {
         });
       }
 
-      // Services scroll-jacking carousel
+      // Services scroll-jacking carousel (formerly Process)
       const servicesSection = document.getElementById('services');
-      const serviceCards = document.querySelectorAll('.service-card');
+      const serviceCards = document.querySelectorAll('.process-card');
       
       if (servicesSection && serviceCards.length > 0) {
         // Set initial states - first card highlighted
@@ -75,60 +75,10 @@ export function useGSAP() {
           scrollTrigger: {
             trigger: servicesSection,
             start: "top top",
-            end: "+=300%", // 3x the viewport height for 3 stages
-            pin: true, // Freeze the section
-            scrub: 1,
-            onUpdate: (self) => {
-              const progress = self.progress;
-              
-              // Determine which card should be highlighted based on progress
-              // 0-0.33: card 0, 0.33-0.66: card 1, 0.66-1: card 2
-              let activeIndex = 0;
-              if (progress > 0.66) {
-                activeIndex = 2;
-              } else if (progress > 0.33) {
-                activeIndex = 1;
-              }
-              
-              // Update each card's appearance
-              serviceCards.forEach((card, index) => {
-                const isActive = index === activeIndex;
-                
-                window.gsap.to(card, {
-                  scale: 1.0, // No scaling at all
-                  opacity: isActive ? 1 : 0.3,
-                  duration: 0.5,
-                  ease: "power2.out"
-                });
-              });
-            }
-          }
-        });
-      }
-
-      // Process scroll-jacking carousel
-      const processSection = document.getElementById('process');
-      const processCards = document.querySelectorAll('.process-card');
-      
-      if (processSection && processCards.length > 0) {
-        // Set initial states - first card highlighted
-        processCards.forEach((card, index) => {
-          window.gsap.set(card, {
-            scale: 1.0, // No scaling at all
-            opacity: index === 0 ? 1 : 0.3,
-            transformOrigin: "center center"
-          });
-        });
-
-        // Create scroll-jacking animation with pin
-        window.gsap.timeline({
-          scrollTrigger: {
-            trigger: processSection,
-            start: "top top",
             end: "+=400%", // 4x the viewport height for 4 stages
             pin: true, // Freeze the section
             scrub: 1,
-            onUpdate: (self) => {
+            onUpdate: (self: any) => {
               const progress = self.progress;
               
               // Determine which card should be highlighted based on progress
@@ -143,7 +93,7 @@ export function useGSAP() {
               }
               
               // Update each card's appearance
-              processCards.forEach((card, index) => {
+              serviceCards.forEach((card, index) => {
                 const isActive = index === activeIndex;
                 
                 window.gsap.to(card, {

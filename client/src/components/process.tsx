@@ -1,6 +1,6 @@
 import { Search, Edit, RotateCcw, Check } from "lucide-react";
 
-export default function Process() {
+export default function Services() {
   const steps = [
     {
       icon: Search,
@@ -25,10 +25,10 @@ export default function Process() {
   ];
 
   return (
-    <section id="process" className="h-screen relative overflow-hidden border-t border-border">
+    <section id="services" className="h-screen relative overflow-hidden border-t border-border">
       <div className="flex items-center justify-center h-full">
         <div className="w-full max-w-7xl px-6">
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-20 fade-up">Process</h2>
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-20 fade-up">Services</h2>
           
           <div className="flex items-center justify-center gap-12">
             {steps.map((step, index) => (
