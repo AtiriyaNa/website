@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { scroll, animate } from "motion";
 import Navigation from "@/components/navigation";
-import PortfolioSection from "@/components/portfolio-section";
+import PortfolioShowcase from "@/components/PortfolioShowcase";
 import HeroServices from "@/components/hero-services";
 import { useGSAP } from "@/hooks/use-gsap";
 import { usePortfolio } from "@/hooks/use-portfolio";
@@ -20,7 +20,7 @@ export default function Portfolio() {
     <div className="font-inter antialiased text-black bg-white">
       <Navigation />
       <HeroServices />
-      <PortfolioSection />
+      <PortfolioShowcase />
       
       {/* Footer */}
       <footer className="py-8 px-6">
