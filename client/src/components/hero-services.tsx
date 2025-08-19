@@ -29,6 +29,60 @@ export default function HeroServices() {
 
     let canScroll = true;
 
+    // Touch handling for mobile
+    let touchStartY = 0;
+    let touchStartTime = 0;
+    
+    const handleTouchStart = (e: TouchEvent) => {
+      touchStartY = e.touches[0].clientY;
+      touchStartTime = Date.now();
+    };
+    
+    const handleTouchEnd = (e: TouchEvent) => {
+      const touchEndY = e.changedTouches[0].clientY;
+      const touchEndTime = Date.now();
+      const touchDuration = touchEndTime - touchStartTime;
+      const touchDistance = touchStartY - touchEndY;
+      
+      // Only handle swipes that are fast enough and long enough
+      if (touchDuration < 500 && Math.abs(touchDistance) > 50) {
+        const section = sectionRef.current;
+        if (!section) return;
+        
+        const rect = section.getBoundingClientRect();
+        const inView = rect.top <= 100 && rect.bottom >= window.innerHeight - 100;
+        
+        if (inView && canScroll) {
+          canScroll = false;
+          
+          if (touchDistance > 0) {
+            // Swiping up (scroll down)
+            if (activeServiceRef.current < 3) {
+              activeServiceRef.current += 1;
+              setActiveService(activeServiceRef.current);
+            } else {
+              const portfolioSection = document.getElementById('portfolio');
+              if (portfolioSection) {
+                portfolioSection.scrollIntoView({ behavior: 'smooth' });
+              }
+            }
+          } else {
+            // Swiping down (scroll up)
+            if (activeServiceRef.current > 0) {
+              activeServiceRef.current -= 1;
+              setActiveService(activeServiceRef.current);
+            } else {
+              window.scrollBy(0, -500);
+            }
+          }
+          
+          setTimeout(() => {
+            canScroll = true;
+          }, 400);
+        }
+      }
+    };
+
     const handleWheel = (e: WheelEvent) => {
       const section = sectionRef.current;
       if (!section) return;
@@ -72,10 +126,14 @@ export default function HeroServices() {
     };
 
     document.addEventListener('wheel', handleWheel, { passive: false });
+    document.addEventListener('touchstart', handleTouchStart, { passive: true });
+    document.addEventListener('touchend', handleTouchEnd, { passive: true });
 
     return () => {
       window.removeEventListener('showBookingArrow', handleShowArrow);
       document.removeEventListener('wheel', handleWheel);
+      document.removeEventListener('touchstart', handleTouchStart);
+      document.removeEventListener('touchend', handleTouchEnd);
     };
   }, []);
 
@@ -111,17 +169,17 @@ export default function HeroServices() {
         </div>
       )}
       
-      <section ref={sectionRef} id="hero-services" className="h-screen flex items-center justify-center px-6 border-t border-border">
+      <section ref={sectionRef} id="hero-services" className="min-h-screen flex items-center justify-center px-4 sm:px-6 border-t border-border py-8 sm:py-0">
       <div className="max-w-[1100px] mx-auto w-full">
-        <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center h-full">
+        <div className="grid md:grid-cols-2 gap-8 sm:gap-12 md:gap-16 items-center min-h-full">
           
           {/* Left Column - Hero Content */}
-          <div ref={leftColRef} className="space-y-8 pr-0 md:pr-6">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
+          <div ref={leftColRef} className="space-y-6 sm:space-y-8 pr-0 md:pr-6">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
               I help small teams turn messy data, deck ideas, and web concepts into crisp deliverables — <span style={{color: '#76dd85'}} className="font-semibold">fast.</span>
             </h1>
             
-            <div className={`flex flex-col sm:flex-row items-start gap-6 transition-all duration-500 relative ${
+            <div className={`flex flex-col items-start gap-4 sm:gap-6 transition-all duration-500 relative ${
               showBlur ? 'z-50' : ''
             }`}>
               {/* Glowing container background */}
@@ -137,7 +195,7 @@ export default function HeroServices() {
               <div className="relative z-10">
                 <a 
                   href="#contact" 
-                  className={`btn-primary inline-flex items-center justify-center px-8 py-4 focus-ring transition-all duration-500 ${
+                  className={`btn-primary inline-flex items-center justify-center px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base focus-ring transition-all duration-500 w-full sm:w-auto ${
                     showBlur ? 'scale-110 shadow-xl' : ''
                   }`}
                   id="booking-button"
@@ -152,7 +210,7 @@ export default function HeroServices() {
               
               <a 
                 href="mailto:atiriyana@gmail.com" 
-                className={`btn-primary inline-flex items-center justify-center px-8 py-4 focus-ring transition-all duration-500 relative z-10 ${
+                className={`btn-primary inline-flex items-center justify-center px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base focus-ring transition-all duration-500 relative z-10 w-full sm:w-auto ${
                   showBlur ? 'scale-110 shadow-xl' : ''
                 }`}
               >
@@ -162,25 +220,25 @@ export default function HeroServices() {
           </div>
 
           {/* Right Column - Services */}
-          <div ref={rightColRef} className="space-y-6 pl-0 md:pl-6">
+          <div ref={rightColRef} className="space-y-4 sm:space-y-6 pl-0 md:pl-6 mt-8 md:mt-0">
             {services.map((service, index) => {
               const isActive = activeService === index;
               return (
                 <div 
                   key={service.title} 
-                  className={`flex items-start gap-6 group transition-all duration-700 ease-out ${
+                  className={`flex items-start gap-4 sm:gap-6 group transition-all duration-700 ease-out ${
                     isActive ? 'scale-105 opacity-100' : 'scale-100 opacity-60'
                   }`}
                   data-index={index}
                 >
                   <div className="flex-shrink-0">
-                    <div className={`w-14 h-14 rounded-full flex items-center justify-center transition-all duration-700 ease-out ${
+                    <div className={`w-12 sm:w-14 h-12 sm:h-14 rounded-full flex items-center justify-center transition-all duration-700 ease-out ${
                       isActive 
                         ? 'bg-accent border-2 border-accent scale-110' 
                         : 'bg-accent/10 border-2 border-accent/20 hover:bg-accent hover:border-accent'
                     }`}>
                       <service.icon 
-                        className={`w-7 h-7 transition-all duration-700 ease-out ${
+                        className={`w-6 sm:w-7 h-6 sm:h-7 transition-all duration-700 ease-out ${
                           isActive 
                             ? 'text-black' 
                             : 'text-accent group-hover:text-black'
@@ -191,13 +249,13 @@ export default function HeroServices() {
                   </div>
                   
                   <div className="flex-1 min-w-0">
-                    <h3 className={`font-bold mb-3 tracking-tight transition-all duration-700 ease-out ${
-                      isActive ? 'text-2xl lg:text-3xl text-green-500' : 'text-xl'
+                    <h3 className={`font-bold mb-2 sm:mb-3 tracking-tight transition-all duration-700 ease-out ${
+                      isActive ? 'text-xl sm:text-2xl lg:text-3xl text-green-500' : 'text-lg sm:text-xl'
                     }`}>
                       {service.title}
                     </h3>
                     <p className={`leading-relaxed transition-all duration-700 ease-out ${
-                      isActive ? 'text-gray-700 text-base' : 'text-muted-foreground text-sm'
+                      isActive ? 'text-gray-700 text-sm sm:text-base' : 'text-muted-foreground text-xs sm:text-sm'
                     }`}>
                       {service.description}
                     </p>

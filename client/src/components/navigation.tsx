@@ -95,22 +95,22 @@ export default function Navigation() {
 
   return (
     <nav id="nav" className="nav-sticky fixed top-0 left-0 right-0 z-50">
-      <div className="max-w-[1040px] mx-auto px-6 py-4">
+      <div className="max-w-[1040px] mx-auto px-4 sm:px-6 py-3 sm:py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="font-bold text-lg">Atiriya Narayan</div>
+            <div className="font-bold text-base sm:text-lg">Atiriya Narayan</div>
             <a 
               href="https://www.linkedin.com/in/atiriyanarayan/" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="focus-ring p-1 text-muted-foreground hover:text-accent transition-colors duration-200"
+              className="focus-ring p-1 text-muted-foreground hover:text-accent transition-colors duration-200 touch-manipulation"
               aria-label="LinkedIn Profile"
             >
-              <SiLinkedin className="w-5 h-5" />
+              <SiLinkedin className="w-4 sm:w-5 h-4 sm:h-5" />
             </a>
           </div>
 
-          <div className="hidden md:flex space-x-8">
+          <div className="hidden md:flex space-x-6 lg:space-x-8">
             {navItems.map((item) => (
               <a
                 key={item.href}
@@ -127,7 +127,7 @@ export default function Navigation() {
 
           <button
             onClick={() => setIsMobileMenuOpen((v) => !v)}
-            className="md:hidden focus-ring p-2"
+            className="md:hidden focus-ring p-2 touch-manipulation"
             aria-label="Toggle menu"
           >
             {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}

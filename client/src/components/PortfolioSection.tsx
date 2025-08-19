@@ -49,18 +49,18 @@ export default function PortfolioSection() {
   const activeProjects = getCategoryProjects(currentActiveCategory);
 
   return (
-    <section ref={sectionRef} id="portfolio" className="min-h-screen pt-24 relative" style={{ backgroundColor: '#76dd85' }}>
-      <div className="w-full px-6 h-full">
+    <section ref={sectionRef} id="portfolio" className="min-h-screen pt-20 sm:pt-24 relative" style={{ backgroundColor: '#76dd85' }}>
+      <div className="w-full px-4 sm:px-6 h-full">
         <div className="mb-8">
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">Portfolio</h1>
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold text-white mb-4">Portfolio</h1>
         </div>
 
-        <div className={`flex flex-col ${selectedProject ? 'lg:flex-row' : ''} gap-8 min-h-[600px]`}>
+        <div className={`flex flex-col ${selectedProject ? 'lg:flex-row' : ''} gap-6 sm:gap-8 min-h-[500px] sm:min-h-[600px]`}>
           {/* Static Cards */}
           <div className={`${selectedProject ? 'flex-1' : 'w-full'} flex flex-col`}>
             <div className="flex-1 flex items-center justify-center">
               {/* Static category cards */}
-              <div className="flex space-x-8 justify-center">
+              <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-8 justify-center items-center">
                 {CATEGORIES.map((category: Category) => {
                   const isActive = category === currentActiveCategory;
                   const categoryLabels = {
@@ -80,6 +80,8 @@ export default function PortfolioSection() {
                         }}
                         onMouseEnter={() => handleCardHover(category)}
                         onMouseLeave={() => handleCardHover(null)}
+                        onTouchStart={() => handleCardHover(category)}
+                        onTouchEnd={() => setTimeout(() => handleCardHover(null), 2000)}
                       >
                         <CategoryCard
                           category={category}
