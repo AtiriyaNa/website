@@ -13,6 +13,7 @@ export function PortfolioShowcase() {
   
   return (
     <section 
+      id="portfolio"
       className="relative py-20 bg-[#76dd85] min-h-screen"
       style={{ scrollMarginTop: '4rem' }}
     >

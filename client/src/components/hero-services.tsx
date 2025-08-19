@@ -32,11 +32,9 @@ export default function HeroServices() {
             activeServiceRef.current += 1;
             setActiveService(activeServiceRef.current);
           } else {
-            // Snap to portfolio section
-            const portfolioSection = document.getElementById('portfolio');
-            if (portfolioSection) {
-              portfolioSection.scrollIntoView({ behavior: 'smooth' });
-            }
+            // Allow natural scroll to portfolio section
+            canScroll = true;
+            return;
           }
         } else {
           // Scrolling up
