@@ -31,7 +31,7 @@ export default function Portfolio() {
               href="https://www.linkedin.com/in/atiriyanarayan/" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="focus-ring p-2 hover:text-accent transition-colors duration-200"
+              className="focus-ring p-2 text-muted-foreground hover:text-accent transition-colors duration-200"
               aria-label="LinkedIn Profile"
             >
               <SiLinkedin className="w-5 h-5" />

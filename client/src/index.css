@@ -70,7 +70,7 @@
   }
 
   .portfolio-item:hover {
-    @apply bg-gray-50/50;
+    @apply bg-gray-50/50 border-l-2 border-l-accent;
   }
 
   .portfolio-expanded {
@@ -80,7 +80,7 @@
 
   /* Button styles */
   .btn-primary {
-    @apply bg-accent text-accent-foreground font-medium rounded-lg transition-all duration-200 hover:bg-accent/90 hover:-translate-y-0.5;
+    @apply bg-accent text-accent-foreground font-medium rounded-lg transition-all duration-200 hover:bg-accent/90 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/20;
   }
 
   .btn-secondary {
@@ -109,6 +109,21 @@
   /* Form styles */
   .form-input {
     @apply border border-border rounded-lg px-4 py-3 transition-all duration-200 focus:border-accent focus:ring-4 focus:ring-accent/10;
+  }
+
+  /* Navigation active state */
+  .nav-link-active {
+    @apply text-accent;
+  }
+
+  /* Services accent */
+  .service-icon-accent {
+    @apply text-accent;
+  }
+
+  /* Portfolio selection */
+  .portfolio-selected {
+    @apply border-l-2 border-l-accent bg-accent/5;
   }
 
   /* Animation classes for GSAP */

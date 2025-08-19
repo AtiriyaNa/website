@@ -68,7 +68,7 @@ export default function Navigation() {
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item.href.substring(1))}
                 className={`link-underline focus-ring transition-colors duration-200 ${
-                  activeSection === item.href.substring(1) ? 'text-accent' : ''
+                  activeSection === item.href.substring(1) ? 'nav-link-active' : ''
                 }`}
               >
                 {item.label}
@@ -94,7 +94,7 @@ export default function Navigation() {
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href.substring(1))}
                   className={`block py-2 link-underline focus-ring transition-colors duration-200 ${
-                    activeSection === item.href.substring(1) ? 'text-accent' : ''
+                    activeSection === item.href.substring(1) ? 'nav-link-active' : ''
                   }`}
                 >
                   {item.label}

@@ -38,8 +38,8 @@ export default function Services() {
                 data-index={index}
               >
                 <div className="mb-8">
-                  <div className="w-20 h-20 bg-accent rounded-full mx-auto mb-6 flex items-center justify-center">
-                    <step.icon className="w-10 h-10" strokeWidth={1.5} />
+                  <div className="w-20 h-20 bg-accent/10 border-2 border-accent/20 rounded-full mx-auto mb-6 flex items-center justify-center hover:bg-accent hover:border-accent transition-all duration-200 group">
+                    <step.icon className="w-10 h-10 text-accent group-hover:text-white transition-colors duration-200" strokeWidth={1.5} />
                   </div>
                 </div>
                 
