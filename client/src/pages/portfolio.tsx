@@ -4,7 +4,6 @@ import Hero from "@/components/hero";
 import Services from "@/components/services";
 import PortfolioSection from "@/components/portfolio-section";
 import Process from "@/components/process";
-import About from "@/components/about";
 import Contact from "@/components/contact";
 import { useGSAP } from "@/hooks/use-gsap";
 import { usePortfolio } from "@/hooks/use-portfolio";
@@ -21,11 +20,10 @@ export default function Portfolio() {
   return (
     <div className="font-inter antialiased text-black bg-white">
       <Navigation />
+      <PortfolioSection />
       <Hero />
       <Services />
-      <PortfolioSection />
       <Process />
-      <About />
       <Contact />
       
       {/* Footer */}

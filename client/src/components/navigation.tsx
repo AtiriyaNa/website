@@ -3,14 +3,13 @@ import { Menu, X } from "lucide-react";
 
 export default function Navigation() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('hero');
+  const [activeSection, setActiveSection] = useState('portfolio');
 
   const navItems = [
+    { href: '#portfolio', label: 'Portfolio' },
     { href: '#hero', label: 'Hero' },
     { href: '#services', label: 'Services' },
-    { href: '#portfolio', label: 'Portfolio' },
     { href: '#process', label: 'Process' },
-    { href: '#about', label: 'About' },
     { href: '#contact', label: 'Contact' }
   ];
 
