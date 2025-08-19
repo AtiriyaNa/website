@@ -100,7 +100,7 @@ export default function PortfolioSection() {
 
   return (
     <section ref={sectionRef} id="portfolio" className="min-h-screen pt-24 relative" style={{ backgroundColor: '#76dd85' }}>
-      <div className="max-w-7xl mx-auto p-6 h-full">
+      <div className="w-full px-6 h-full">
         <div className="mb-8">
           <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">Portfolio</h1>
         </div>
