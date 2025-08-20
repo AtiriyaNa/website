@@ -183,7 +183,7 @@ export default function HeroServices() {
         </div>
       )}
       
-      <section ref={sectionRef} id="hero-services" className="min-h-screen flex items-center justify-center px-4 sm:px-6 border-t border-border pt-16 pb-8 sm:py-0">
+      <section ref={sectionRef} id="hero-services" className="min-h-screen flex items-center justify-center px-4 sm:px-6 border-t border-border pt-20 pb-8 sm:py-0">
       <div className="max-w-[1100px] mx-auto w-full">
         <div className="grid md:grid-cols-2 gap-8 sm:gap-12 md:gap-16 items-center min-h-full">
           
@@ -207,8 +207,8 @@ export default function HeroServices() {
               )}
               
               <div className="w-full sm:w-auto flex flex-row items-center gap-4 sm:gap-6 relative z-10">
-                <a 
-                  href="#contact" 
+                <a
+                  href="https://calendly.com/atiriyana/30min"
                   className={`btn-primary inline-flex items-center justify-center px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base focus-ring transition-all duration-500 w-full sm:w-auto ${
                     showBlur ? 'scale-110 shadow-xl' : ''
                   }`}
