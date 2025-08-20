@@ -192,6 +192,10 @@ export default function HeroServices() {
               I help small teams turn messy data, deck ideas, and web concepts into crisp deliverables — <span style={{color: '#76dd85'}} className="font-semibold">fast.</span>
             </h1>
             
+            <p className="text-muted-foreground text-sm sm:text-base">
+              Trusted by founders, investors, and the C-suite.
+            </p>
+            
             <div className={`flex flex-col sm:flex-row items-center sm:items-center gap-4 sm:gap-6 transition-all duration-500 relative ${
               showBlur ? 'z-50' : ''
             }`}>
