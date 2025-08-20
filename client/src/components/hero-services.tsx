@@ -159,7 +159,7 @@ export default function HeroServices() {
     },
     {
       icon: BarChart3,
-      title: "Reporting & Dashboards", 
+      title: "Research & Reporting", 
       description: "Recurring reports and live dashboards that make metrics obvious."
     },
     {
