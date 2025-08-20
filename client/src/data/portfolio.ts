@@ -149,48 +149,48 @@ export const DATA: Project[] = [
   { 
     id: "webapp", 
     category: "applications", 
-    cover: "/portfolio-images/applications/webapp-cover.jpg",
+    cover: "https://picsum.photos/400/600?random=1",
     images: [
-      "/portfolio-images/applications/webapp-1.jpg",
-      "/portfolio-images/applications/webapp-2.jpg",
-      "/portfolio-images/applications/webapp-3.jpg"
+      "https://picsum.photos/400/600?random=1",
+      "https://picsum.photos/400/600?random=2",
+      "https://picsum.photos/400/600?random=3"
     ] 
   },
   { 
     id: "saasapp", 
     category: "applications", 
-    cover: "/portfolio-images/applications/saasapp-cover.jpg",
+    cover: "https://picsum.photos/400/600?random=4",
     images: [
-      "/portfolio-images/applications/saasapp-1.jpg",
-      "/portfolio-images/applications/saasapp-2.jpg",
-      "/portfolio-images/applications/saasapp-3.jpg"
+      "https://picsum.photos/400/600?random=4",
+      "https://picsum.photos/400/600?random=5",
+      "https://picsum.photos/400/600?random=6"
     ] 
   },
   { 
     id: "mobile", 
     category: "applications", 
-    cover: "/portfolio-images/applications/mobile-cover.jpg",
+    cover: "https://picsum.photos/400/600?random=7",
     images: [
-      "/portfolio-images/applications/mobile-1.jpg",
-      "/portfolio-images/applications/mobile-2.jpg"
+      "https://picsum.photos/400/600?random=7",
+      "https://picsum.photos/400/600?random=8"
     ] 
   },
   { 
     id: "platform", 
     category: "applications", 
-    cover: "/portfolio-images/applications/platform-cover.jpg",
+    cover: "https://picsum.photos/400/600?random=9",
     images: [
-      "/portfolio-images/applications/platform-1.jpg",
-      "/portfolio-images/applications/platform-2.jpg"
+      "https://picsum.photos/400/600?random=9",
+      "https://picsum.photos/400/600?random=10"
     ] 
   },
   { 
     id: "dashboard-app", 
     category: "applications", 
-    cover: "/portfolio-images/applications/dashboard-app-cover.jpg",
+    cover: "https://picsum.photos/400/600?random=11",
     images: [
-      "/portfolio-images/applications/dashboard-app-1.jpg",
-      "/portfolio-images/applications/dashboard-app-2.jpg"
+      "https://picsum.photos/400/600?random=11",
+      "https://picsum.photos/400/600?random=12"
     ] 
   }
 ];

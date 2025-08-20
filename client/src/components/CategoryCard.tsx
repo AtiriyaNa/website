@@ -44,7 +44,7 @@ const CategoryCard = ({ category, openness, onClick, onViewClick, isActive = fal
           </h3>
         </div>
 
-        {/* View button in top right */}
+        {/* View/Contact button in top right */}
         <button
           onClick={(e) => {
             e.stopPropagation();
@@ -52,7 +52,7 @@ const CategoryCard = ({ category, openness, onClick, onViewClick, isActive = fal
           }}
           className="absolute top-3 right-3 z-20 px-3 py-1 bg-white/20 hover:bg-white/40 backdrop-blur-sm rounded-full text-white text-xs font-medium transition-all hover:scale-105"
         >
-          View
+          {category === 'applications' ? 'Contact' : 'View'}
         </button>
         {/* Bouquet effect */}
         <div className="absolute inset-4">

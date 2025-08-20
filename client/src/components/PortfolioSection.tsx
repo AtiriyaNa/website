@@ -32,8 +32,16 @@ export default function PortfolioSection() {
   };
 
   const handleViewClick = (category: Category) => {
-    setActiveCategory(category);
-    setImageViewerOpen(true);
+    if (category === 'applications') {
+      // Redirect to contact section
+      const contactSection = document.getElementById('contact');
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      setActiveCategory(category);
+      setImageViewerOpen(true);
+    }
   };
 
   const handleCardHover = (category: Category | null) => {
