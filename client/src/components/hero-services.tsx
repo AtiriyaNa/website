@@ -188,17 +188,9 @@ export default function HeroServices() {
           
           {/* Left Column - Hero Content */}
           <div ref={leftColRef} className="space-y-6 sm:space-y-8 pr-0 md:pr-6">
-            <div className="space-y-4">
-              <h1 className="sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[36px] text-left">
-                From chaos to on-brand—<span style={{color: '#76dd85'}} className="font-semibold">fast.</span>
-              </h1>
-              <div className="text-lg sm:text-xl md:text-2xl font-semibold text-gray-600 tracking-wide">
-                Crisp decks • Clean data • Clear sites
-              </div>
-              <p className="text-sm sm:text-base md:text-lg text-muted-foreground font-medium">
-                Trusted by founders, investors, and the C-suite.
-              </p>
-            </div>
+            <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
+              I help small teams turn messy data, deck ideas, and web concepts into crisp deliverables — <span style={{color: '#76dd85'}} className="font-semibold">fast.</span>
+            </h1>
             
             <div className={`flex flex-col sm:flex-row items-center sm:items-center gap-4 sm:gap-6 transition-all duration-500 relative ${
               showBlur ? 'z-50' : ''
