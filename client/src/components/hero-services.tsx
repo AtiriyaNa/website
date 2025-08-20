@@ -264,9 +264,7 @@ export default function HeroServices() {
                     </div>
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h3 className={`font-bold mb-2 sm:mb-3 tracking-tight transition-all duration-700 ease-out ${
-                      isActive ? 'text-xl sm:text-2xl lg:text-3xl' : 'text-lg sm:text-xl'
-                    }`}>
+                    <h3 className="font-bold mb-2 sm:mb-3 tracking-tight transition-all duration-700 ease-out sm:text-2xl lg:text-3xl text-[19px]">
                       {service.title}
                     </h3>
                     <p className={`leading-relaxed transition-all duration-700 ease-out ${
