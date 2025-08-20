@@ -33,11 +33,27 @@ export default function PortfolioSection() {
 
   const handleViewClick = (category: Category) => {
     if (category === 'applications') {
-      // Redirect to contact section
-      const contactSection = document.getElementById('contact');
-      if (contactSection) {
-        contactSection.scrollIntoView({ behavior: 'smooth' });
+      // Same behavior as navigation Contact link
+      const target = document.getElementById("hero-services");
+      if (!target) return;
+      
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      
+      try {
+        const y = target.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({
+          top: y,
+          behavior: prefersReducedMotion ? "auto" : "smooth",
+        });
+      } catch (err) {
+        console.error("scroll failed:", err);
+        target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
       }
+      
+      // Trigger arrow display after scroll
+      setTimeout(() => {
+        window.dispatchEvent(new CustomEvent('showBookingArrow'));
+      }, 800); // Wait for scroll to complete
     } else {
       setActiveCategory(category);
       setImageViewerOpen(true);
