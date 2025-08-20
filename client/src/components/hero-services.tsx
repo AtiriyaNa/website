@@ -182,7 +182,6 @@ export default function HeroServices() {
           <div className="absolute inset-0 bg-black/10 backdrop-blur-[1px]"></div>
         </div>
       )}
-      
       <section ref={sectionRef} id="hero-services" className="min-h-screen flex items-center justify-center px-4 sm:px-6 border-t border-border pt-20 pb-8 sm:py-0">
       <div className="max-w-[1100px] mx-auto w-full">
         <div className="grid md:grid-cols-2 gap-8 sm:gap-12 md:gap-16 items-center min-h-full">
@@ -245,9 +244,7 @@ export default function HeroServices() {
               return (
                 <div 
                   key={service.title} 
-                  className={`flex items-start gap-4 sm:gap-6 group transition-all duration-700 ease-out rounded-xl p-4 -m-4 ${
-                    isActive ? 'scale-105 opacity-100 bg-white/5 backdrop-blur-sm' : 'scale-100 opacity-60'
-                  }`}
+                  className="flex items-start gap-4 sm:gap-6 group transition-all duration-700 ease-out rounded-xl p-4 -m-4 scale-105 opacity-100 bg-white/5 backdrop-blur-sm pl-[25px] pr-[25px]"
                   data-index={index}
                 >
                   <div className="flex-shrink-0">
@@ -266,7 +263,6 @@ export default function HeroServices() {
                       />
                     </div>
                   </div>
-                  
                   <div className="flex-1 min-w-0">
                     <h3 className={`font-bold mb-2 sm:mb-3 tracking-tight transition-all duration-700 ease-out ${
                       isActive ? 'text-xl sm:text-2xl lg:text-3xl' : 'text-lg sm:text-xl'
