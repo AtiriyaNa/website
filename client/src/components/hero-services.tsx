@@ -252,13 +252,13 @@ export default function HeroServices() {
                   data-index={index}
                 >
                   <div className="flex-shrink-0">
-                    <div className={`w-12 sm:w-14 h-12 sm:h-14 rounded-full flex items-center justify-center transition-all duration-700 ease-out ${
+                    <div className={`w-10 sm:w-12 h-10 sm:h-12 rounded-full flex items-center justify-center transition-all duration-700 ease-out ${
                       isActive 
                         ? 'bg-accent border-2 border-accent scale-110' 
                         : 'bg-accent/10 border-2 border-accent/20 hover:bg-accent hover:border-accent'
                     }`}>
                       <service.icon 
-                        className={`w-6 sm:w-7 h-6 sm:h-7 transition-all duration-700 ease-out ${
+                        className={`w-5 sm:w-6 h-5 sm:h-6 transition-all duration-700 ease-out ${
                           isActive 
                             ? 'text-black' 
                             : 'text-accent group-hover:text-black'
