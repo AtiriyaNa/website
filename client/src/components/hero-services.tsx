@@ -189,7 +189,7 @@ export default function HeroServices() {
           {/* Left Column - Hero Content */}
           <div ref={leftColRef} className="space-y-6 sm:space-y-8 pr-0 md:pr-6">
             <div className="space-y-4">
-              <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
+              <h1 className="sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[36px] text-left">
                 From chaos to on-brand—<span style={{color: '#76dd85'}} className="font-semibold">fast.</span>
               </h1>
               <div className="text-lg sm:text-xl md:text-2xl font-semibold text-gray-600 tracking-wide">
